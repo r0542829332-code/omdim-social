@@ -1,0 +1,63 @@
+name: פרסום פרקים לפייסבוק ואינסטגרם
+
+on:
+  schedule:
+    - cron: "17 16 * * *"   # כל יום ב-16:17 UTC (18:17 שעון ישראל בחורף)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "make = בדיקה בלבד, publish = פרסום"
+        default: "publish"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FEED_URL: ${{ vars.FEED_URL }}
+      SHOW_URL: ${{ vars.SHOW_URL }}
+      MAX_PER_RUN: ${{ vars.MAX_PER_RUN || '2' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: התקנות
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - name: יצירת סרטונים
+        run: python post.py make
+      - name: העלאת הסרטונים לכתובת ציבורית (בשביל אינסטגרם)
+        run: |
+          gh release view media >/dev/null 2>&1 || gh release create media --title "media" --notes "סרטונים אוטומטיים"
+          ls out/*.mp4 >/dev/null 2>&1 && gh release upload media out/*.mp4 --clobber || echo "אין סרטונים חדשים"
+      - name: פרסום
+        if: ${{ github.event.inputs.mode != 'make' }}
+        run: python post.py publish
+      - name: שמירת מצב
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "עדכון מצב פרסום" && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out/
+          retention-days: 7
