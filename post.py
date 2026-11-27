@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""
+פרסום אוטומטי של פרקי "עומדים על הרגליים" מספוטיפיי לפייסבוק ולאינסטגרם.
+
+רץ ב-GitHub Actions (ללא דפדפן). בכל ריצה:
+  1. קורא את פיד ה-RSS של התוכנית (Spotify for Creators).
+  2. בוחר את הפרקים הוותיקים ביותר שעוד לא פורסמו (MAX_PER_RUN בכל ריצה).
+  3. יוצר סרטון 9:16 (כריכה + גל קול + כותרת בעברית + קטע שמע מהפרק).
+  4. כותב כיתוב בעברית בעזרת Gemini (ואם אין - תבנית קבועה).
+  5. מפרסם לעמוד הפייסבוק ול-Instagram Reels דרך ה-API הרשמי של Meta.
+  6. שומר ב-state.json מה פורסם, כדי לא לפרסם פעמיים.
+
+מצבים:
+  python post.py make     - רק מייצר סרטונים וכיתובים לתיקייה out/ (בדיקה, בלי פרסום)
+  python post.py publish  - מייצר ומפרסם
+"""
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from bidi.algorithm import get_display
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "out"
+STATE = ROOT / "state.json"
+FONT = ROOT / "fonts" / "Heebo.ttf"
+if not FONT.exists():
+    FONT = ROOT / "Heebo.ttf"
+
+FEED_URL = os.environ.get("FEED_URL", "").strip()
+SHOW_URL = os.environ.get("SHOW_URL", "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob").strip()
+MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
+CLIP_SECONDS = int(os.environ.get("CLIP_SECONDS", "45"))
+CLIP_START = int(os.environ.get("CLIP_START", "20"))
+TITLE_FILTER = os.environ.get("TITLE_FILTER", "עומדים על הרגליים")
+
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
+FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
+GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0"
+
+# כתובת ציבורית שממנה אינסטגרם מוריד את הסרטון (נקבעת ב-workflow)
+PUBLIC_BASE = os.environ.get("PUBLIC_BASE", "").rstrip("/")
+
+UA = {"User-Agent": "Mozilla/5.0 (omdim-social-bot)"}
+
+
+# ---------- עזר ----------
+def log(*a):
+    print(*a, flush=True)
+
+
+def http(url, data=None, headers=None, timeout=120):
+    h = dict(UA)
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def graph_post(path, fields, base=GRAPH):
+    fields = dict(fields)
+    fields["access_token"] = FB_TOKEN
+    body = urllib.parse.urlencode(fields).encode()
+    try:
+        return json.loads(http(f"{base}/{path}", data=body))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Graph {path}: {e.code} {e.read().decode()[:500]}")
+
+
+def graph_get(path, params):
+    params = dict(params)
+    params["access_token"] = FB_TOKEN
+    return json.loads(http(f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}"))
+
+
+def load_state():
+    if STATE.exists():
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    return {"facebook": [], "instagram": []}
+
+
+def save_state(s):
+    STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def clean(text):
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+# ---------- 1. פיד ----------
+def read_feed():
+    if not FEED_URL:
+        sys.exit("חסר FEED_URL (כתובת ה-RSS של התוכנית)")
+    root = ET.fromstring(http(FEED_URL))
+    ns = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
+    show_img = ""
+    im = root.find("channel/itunes:image", ns)
+    if im is not None:
+        show_img = im.get("href", "")
+    items = []
+    for it in root.findall("channel/item"):
+        enc = it.find("enclosure")
+        img = it.find("itunes:image", ns)
+        items.append({
+            "guid": (it.findtext("guid") or it.findtext("link") or "").strip(),
+            "title": clean(it.findtext("title")),
+            "desc": clean(it.findtext("description")),
+            "link": (it.findtext("link") or "").strip(),
+            "audio": enc.get("url") if enc is not None else "",
+            "image": (img.get("href") if img is not None else "") or show_img,
+            "date": it.findtext("pubDate") or "",
+        })
+    items.reverse()  # מהישן לחדש
+    return [i for i in items if i["audio"] and TITLE_FILTER in i["title"]]
+
+
+# ---------- 2. כיתוב ----------
+def caption_for(ep):
+    link = ep["link"] or SHOW_URL
+    base_tags = "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #בריאות #גיל_הזהב #הליכה_בטוחה"
+    if GEMINI_KEY:
+        prompt = (
+            "כתוב פוסט קצר בעברית לפייסבוק ולאינסטגרם, שמזמין להאזין לפרק חדש מספר השמע "
+            "'עומדים על הרגליים' של רם שמריהו מנשה (תרגול יציבות, שיווי משקל והליכה בטוחה, בהשראת צ׳יקונג וטאי צ׳י). "
+            "3 עד 5 שורות, חם ואישי, בלי הבטחות רפואיות, עם שאלה אחת לקהל בסוף. בלי האשטגים ובלי קישורים - אני אוסיף אותם.\n\n"
+            f"כותרת הפרק: {ep['title']}\nתיאור הפרק: {ep['desc'][:800]}"
+        )
+        body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
+        for attempt, model in enumerate([GEMINI_MODEL, GEMINI_MODEL, "gemini-3.5-flash", "gemini-flash-lite-latest"]):
+            try:
+                r = json.loads(http(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}))
+                text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if text:
+                    return f"{text}\n\n🎧 להאזנה בספוטיפיי: {link}\n\n{base_tags}"
+            except Exception as e:
+                log(f"Gemini ({model}) נכשל:", e)
+                time.sleep(5 * (attempt + 1))
+        log("משתמש בכיתוב מתבנית")
+    return (f"🎧 פרק חדש בספר השמע \"עומדים על הרגליים\"\n{ep['title']}\n\n"
+            f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n\n{base_tags}")
+
+
+# ---------- 3. סרטון ----------
+def wrap_rtl(draw, text, font, max_w):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if draw.textlength(get_display(t), font=font) <= max_w:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def overlay_png(title, path):
+    W, H = 1080, 1920
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    f_big = ImageFont.truetype(str(FONT), 76, layout_engine=ImageFont.Layout.BASIC)
+    f_big.set_variation_by_name("Bold")
+    f_small = ImageFont.truetype(str(FONT), 46, layout_engine=ImageFont.Layout.BASIC)
+    f_small.set_variation_by_name("Medium")
+    f_cta = ImageFont.truetype(str(FONT), 52, layout_engine=ImageFont.Layout.BASIC)
+    f_cta.set_variation_by_name("Bold")
+
+    def center(text, font, y, fill=(255, 255, 255, 255)):
+        vis = get_display(text)
+        w = d.textlength(vis, font=font)
+        d.text(((W - w) / 2, y), vis, font=font, fill=fill, stroke_width=3, stroke_fill=(0, 0, 0, 180))
+
+    center("ספר שמע · עומדים על הרגליים", f_small, 150, (255, 214, 140, 255))
+    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
+    y = 250
+    for line in wrap_rtl(d, t, f_big, W - 140)[:3]:
+        center(line, f_big, y)
+        y += 100
+    center("האזינו לפרק המלא בספוטיפיי", f_cta, 1660, (30, 215, 96, 255))
+    center("רם שמריהו מנשה", f_small, 1750, (230, 230, 230, 255))
+    img.save(path)
+
+
+def make_video(ep, idx):
+    OUT.mkdir(exist_ok=True)
+    stem = f"ep_{idx:03d}"
+    audio, cover, ov, mp4 = OUT / f"{stem}.mp3", OUT / f"{stem}.jpg", OUT / f"{stem}_ov.png", OUT / f"{stem}.mp4"
+    if mp4.exists():
+        return mp4
+    audio.write_bytes(http(ep["audio"], timeout=300))
+    cover.write_bytes(http(ep["image"]) if ep["image"] else (ROOT / "cover.jpg").read_bytes())
+    overlay_png(ep["title"], ov)
+    flt = (
+        "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];"
+        "[1:v]scale=820:820[fg];"
+        "[0:a]showwaves=s=900x240:mode=cline:scale=sqrt:colors=#FFD68C:rate=30,format=rgba[wave];"
+        "[bg][fg]overlay=(W-w)/2:560[a];"
+        "[a][wave]overlay=(W-w)/2:1410[b];"
+        "[b][2:v]overlay=0:0,format=yuv420p[v]"
+    )
+    cmd = ["ffmpeg", "-y", "-v", "error",
+           "-ss", str(CLIP_START), "-t", str(CLIP_SECONDS), "-i", str(audio),
+           "-loop", "1", "-i", str(cover), "-loop", "1", "-i", str(ov),
+           "-filter_complex", flt, "-map", "[v]", "-map", "0:a",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+           "-shortest", "-movflags", "+faststart", str(mp4)]
+    subprocess.run(cmd, check=True)
+    audio.unlink(missing_ok=True)
+    return mp4
+
+
+# ---------- 4. פרסום ----------
+def post_facebook(mp4, caption):
+    with open(mp4, "rb") as f:
+        data = f.read()
+    boundary = "----omdim" + str(int(time.time()))
+    parts = []
+    for k, v in {"description": caption, "access_token": FB_TOKEN}.items():
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode())
+    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"{mp4.name}\"\r\n"
+                 f"Content-Type: video/mp4\r\n\r\n".encode() + data + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    try:
+        r = http(f"{GRAPH_VIDEO}/{FB_PAGE_ID}/videos", data=b"".join(parts),
+                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, timeout=600)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Facebook: {e.code} {e.read().decode()[:500]}")
+    return json.loads(r).get("id")
+
+
+def post_instagram(mp4, caption):
+    if not PUBLIC_BASE:
+        raise RuntimeError("חסר PUBLIC_BASE - אינסטגרם צריך כתובת ציבורית לסרטון")
+    url = f"{PUBLIC_BASE}/{mp4.name}"
+    c = graph_post(f"{IG_USER_ID}/media", {"media_type": "REELS", "video_url": url,
+                                            "caption": caption[:2200], "share_to_feed": "true"})
+    cid = c["id"]
+    for _ in range(60):  # עד 10 דקות
+        time.sleep(10)
+        st = graph_get(cid, {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram processing error: {st}")
+    else:
+        raise RuntimeError("Instagram: הסרטון לא סיים עיבוד בזמן")
+    return graph_post(f"{IG_USER_ID}/media_publish", {"creation_id": cid}).get("id")
+
+
+# ---------- ראשי ----------
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "make"
+    state = load_state()
+    eps = read_feed()
+    log(f"בפיד {len(eps)} פרקים")
+    targets = []
+    if mode == "publish":
+        if FB_PAGE_ID and FB_TOKEN:
+            targets.append("facebook")
+        if IG_USER_ID and FB_TOKEN:
+            targets.append("instagram")
+        if not targets:
+            sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
+    todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
+    todo = todo[:MAX_PER_RUN]
+    if not todo:
+        log("אין פרקים חדשים לפרסום")
+        return
+    errors = []
+    for ep in todo:
+        idx = eps.index(ep) + 1
+        log(f"--- {ep['title']}")
+        mp4 = make_video(ep, idx)
+        cap = caption_for(ep)
+        (OUT / f"{mp4.stem}.txt").write_text(cap, encoding="utf-8")
+        if mode != "publish":
+            log(f"נוצר {mp4.name} (מצב בדיקה, בלי פרסום)")
+            continue
+        for t in targets:
+            if ep["guid"] in state.get(t, []):
+                continue
+            try:
+                pid = post_facebook(mp4, cap) if t == "facebook" else post_instagram(mp4, cap)
+                state.setdefault(t, []).append(ep["guid"])
+                save_state(state)
+                log(f"פורסם ב-{t}: {pid}")
+            except Exception as e:
+                errors.append(f"{t}: {ep['title']}: {e}")
+                log("שגיאה:", errors[-1])
+    if errors:
+        sys.exit("\n".join(errors))
+
+
+if __name__ == "__main__":
+    main()
