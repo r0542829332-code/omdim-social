@@ -52,6 +52,10 @@ IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
 GRAPH = "https://graph.facebook.com/v21.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0"
 
+YT_CLIENT_ID = os.environ.get("YT_CLIENT_ID", "").strip()
+YT_CLIENT_SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip()
+YT_REFRESH = os.environ.get("YT_REFRESH_TOKEN", "").strip()
+
 # כתובת ציבורית שממנה אינסטגרם מוריד את הסרטון (נקבעת ב-workflow)
 PUBLIC_BASE = os.environ.get("PUBLIC_BASE", "").rstrip("/")
 
@@ -141,17 +145,17 @@ def caption_for(ep):
             f"כותרת הפרק: {ep['title']}\nתיאור הפרק: {ep['desc'][:800]}"
         )
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
-        for attempt, model in enumerate([GEMINI_MODEL, GEMINI_MODEL, "gemini-3.5-flash", "gemini-flash-lite-latest"]):
+        for attempt, model in enumerate([GEMINI_MODEL, "gemini-flash-lite-latest"]):
             try:
                 r = json.loads(http(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                    data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}))
+                    data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}, timeout=30))
                 text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
                 if text:
                     return f"{text}\n\n🎧 להאזנה בספוטיפיי: {link}\n\n{base_tags}"
             except Exception as e:
                 log(f"Gemini ({model}) נכשל:", e)
-                time.sleep(5 * (attempt + 1))
+                time.sleep(3)
         log("משתמש בכיתוב מתבנית")
     return (f"🎧 פרק חדש בספר השמע \"עומדים על הרגליים\"\n{ep['title']}\n\n"
             f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n\n{base_tags}")
@@ -267,6 +271,35 @@ def post_instagram(mp4, caption):
     return graph_post(f"{IG_USER_ID}/media_publish", {"creation_id": cid}).get("id")
 
 
+def yt_access_token():
+    body = urllib.parse.urlencode({"client_id": YT_CLIENT_ID, "client_secret": YT_CLIENT_SECRET,
+                                   "refresh_token": YT_REFRESH, "grant_type": "refresh_token"}).encode()
+    return json.loads(http("https://oauth2.googleapis.com/token", data=body))["access_token"]
+
+
+def post_youtube(mp4, title, caption):
+    tok = yt_access_token()
+    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
+    meta = {"snippet": {"title": f"{t} | עומדים על הרגליים #Shorts"[:100],
+                        "description": caption[:4900], "categoryId": "26",
+                        "defaultLanguage": "he", "tags": ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"]},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    data = mp4.read_bytes()
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            loc = r.headers["Location"]
+        up = urllib.request.Request(loc, data=data, method="PUT", headers={"Content-Type": "video/mp4"})
+        with urllib.request.urlopen(up, timeout=600) as r:
+            return json.loads(r.read()).get("id")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"YouTube: {e.code} {e.read().decode()[:400]}")
+
+
 # ---------- ראשי ----------
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "make"
@@ -279,6 +312,8 @@ def main():
             targets.append("facebook")
         if IG_USER_ID and FB_TOKEN:
             targets.append("instagram")
+        if YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH:
+            targets.append("youtube")
         if not targets:
             sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
@@ -291,8 +326,9 @@ def main():
         idx = eps.index(ep) + 1
         log(f"--- {ep['title']}")
         mp4 = make_video(ep, idx)
-        cap = caption_for(ep)
-        (OUT / f"{mp4.stem}.txt").write_text(cap, encoding="utf-8")
+        cap_file = OUT / f"{mp4.stem}.txt"
+        cap = cap_file.read_text(encoding="utf-8") if cap_file.exists() else caption_for(ep)
+        cap_file.write_text(cap, encoding="utf-8")
         if mode != "publish":
             log(f"נוצר {mp4.name} (מצב בדיקה, בלי פרסום)")
             continue
@@ -300,7 +336,12 @@ def main():
             if ep["guid"] in state.get(t, []):
                 continue
             try:
-                pid = post_facebook(mp4, cap) if t == "facebook" else post_instagram(mp4, cap)
+                if t == "facebook":
+                    pid = post_facebook(mp4, cap)
+                elif t == "instagram":
+                    pid = post_instagram(mp4, cap)
+                else:
+                    pid = post_youtube(mp4, ep["title"], cap)
                 state.setdefault(t, []).append(ep["guid"])
                 save_state(state)
                 log(f"פורסם ב-{t}: {pid}")
