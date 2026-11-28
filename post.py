@@ -108,9 +108,10 @@ def clean(text):
 
 # ---------- 1. פיד ----------
 def read_feed():
-    if not FEED_URL:
+    if not FEED_URL and not (ROOT / "docs" / "feed.xml").exists():
         sys.exit("חסר FEED_URL (כתובת ה-RSS של התוכנית)")
-    root = ET.fromstring(http(FEED_URL))
+    local = ROOT / "docs" / "feed.xml"  # הפיד שלנו ב-GitHub: קוראים מהקובץ, בלי לחכות לעדכון האתר
+    root = ET.fromstring(local.read_bytes() if local.exists() else http(FEED_URL))
     ns = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
     show_img = ""
     im = root.find("channel/itunes:image", ns)

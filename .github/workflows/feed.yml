@@ -1,0 +1,45 @@
+name: עדכון פיד הפודקאסט
+
+# רץ כשהמשימה בענן דוחפת פרק חדש לתיקייה incoming/, או ידנית.
+on:
+  push:
+    branches: [main]
+    paths: ["incoming/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "add = הוספת פרקים מ-incoming, import = ייבוא חד-פעמי מהפיד הישן, build = בנייה מחדש בלבד"
+        default: "add"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: התקנות
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: עדכון הפיד
+        run: python feed.py ${{ github.event.inputs.mode || 'add' }}
+      - name: שמירה
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add -A episodes.json docs incoming
+          git diff --cached --quiet || (git commit -m "עדכון פיד הפודקאסט" && git push)
+      - name: הפעלת הפרסום בפייסבוק ובאינסטגרם
+        if: ${{ github.event.inputs.mode != 'import' && github.event.inputs.mode != 'build' }}
+        run: gh workflow run post.yml -f mode=publish
