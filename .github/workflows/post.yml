@@ -19,11 +19,12 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       FEED_URL: ${{ vars.FEED_URL || 'https://r0542829332-code.github.io/omdim-social/feed.xml' }}
       SHOW_URL: ${{ vars.SHOW_URL }}
-      MAX_PER_RUN: ${{ vars.MAX_PER_RUN || '2' }}
+      MAX_PER_RUN: "3"
+      MAX_FULL_PER_RUN: "2"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

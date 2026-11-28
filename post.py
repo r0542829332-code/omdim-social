@@ -38,7 +38,8 @@ if not FONT.exists():
 
 FEED_URL = os.environ.get("FEED_URL", "").strip()
 SHOW_URL = os.environ.get("SHOW_URL", "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob").strip()
-MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "2"))
+MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "3"))
+MAX_FULL_PER_RUN = int(os.environ.get("MAX_FULL_PER_RUN", "2"))  # פרקים מלאים ליוטיוב בכל ריצה
 CLIP_SECONDS = int(os.environ.get("CLIP_SECONDS", "45"))
 CLIP_START = int(os.environ.get("CLIP_START", "20"))
 TITLE_FILTER = os.environ.get("TITLE_FILTER", "עומדים על הרגליים")
@@ -234,6 +235,24 @@ def make_video(ep, idx):
     return mp4
 
 
+def make_full_video(ep, idx):
+    """סרטון ארוך ליוטיוב: הכריכה וכל הפרק."""
+    OUT.mkdir(exist_ok=True)
+    stem = f"full_{idx:03d}"
+    audio, cover, mp4 = OUT / f"{stem}.mp3", OUT / f"{stem}.jpg", OUT / f"{stem}.mp4"
+    if mp4.exists():
+        return mp4
+    audio.write_bytes(http(ep["audio"], timeout=300))
+    cover.write_bytes(http(ep["image"]) if ep["image"] else (ROOT / "cover.jpg").read_bytes())
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "1", "-i", str(cover), "-i", str(audio),
+                    "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-r", "1",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(mp4)],
+                   check=True)
+    audio.unlink(missing_ok=True)
+    return mp4
+
+
 # ---------- 4. פרסום ----------
 def post_facebook(mp4, caption):
     with open(mp4, "rb") as f:
@@ -278,10 +297,11 @@ def yt_access_token():
     return json.loads(http("https://oauth2.googleapis.com/token", data=body))["access_token"]
 
 
-def post_youtube(mp4, title, caption):
+def post_youtube(mp4, title, caption, full=False):
     tok = yt_access_token()
     t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
-    meta = {"snippet": {"title": f"{t} | עומדים על הרגליים #Shorts"[:100],
+    yt_title = f"{t} | עומדים על הרגליים – ספר שמע מלא" if full else f"{t} | עומדים על הרגליים #Shorts"
+    meta = {"snippet": {"title": yt_title[:100],
                         "description": caption[:4900], "categoryId": "26",
                         "defaultLanguage": "he", "tags": ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"]},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
@@ -320,8 +340,7 @@ def main():
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
     todo = todo[:MAX_PER_RUN]
     if not todo:
-        log("אין פרקים חדשים לפרסום")
-        return
+        log("אין פרקים חדשים לסרטונים קצרים")
     errors = []
     for ep in todo:
         idx = eps.index(ep) + 1
@@ -348,6 +367,24 @@ def main():
                 log(f"פורסם ב-{t}: {pid}")
             except Exception as e:
                 errors.append(f"{t}: {ep['title']}: {e}")
+                log("שגיאה:", errors[-1])
+    # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
+    if mode == "publish" and "youtube" in targets:
+        full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])][:MAX_FULL_PER_RUN]
+        for ep in full_todo:
+            try:
+                mp4 = make_full_video(ep, eps.index(ep) + 1)
+                desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n"
+                        f"🎧 להאזנה לכל הפרקים בספוטיפיי, לפי הסדר: https://open.spotify.com/playlist/5VSE3M9XYJgpyexes8HXko\n"
+                        f"🎧 התוכנית בספוטיפיי: {SHOW_URL}\n\n"
+                        "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #גיל_הזהב")
+                vid = post_youtube(mp4, ep["title"], desc, full=True)
+                state.setdefault("youtube_full", []).append(ep["guid"])
+                save_state(state)
+                log(f"פרק מלא ביוטיוב: {vid}")
+                mp4.unlink(missing_ok=True)
+            except Exception as e:
+                errors.append(f"youtube_full: {ep['title']}: {e}")
                 log("שגיאה:", errors[-1])
     if errors:
         sys.exit("\n".join(errors))
