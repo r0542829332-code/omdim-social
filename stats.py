@@ -162,6 +162,16 @@ def main():
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+    # גרסה בעברית בלי עמודת השגיאות, בשביל הגיליון בגוגל (IMPORTDATA)
+    he = ["תאריך", "עוקבים בפייסבוק", "צפיות בפייסבוק 28 יום", "צפיות וידאו בפייסבוק 28 יום",
+          "עוקבים באינסטגרם", "פוסטים באינסטגרם", "חשיפה באינסטגרם 28 יום", "צפיות באינסטגרם 28 יום",
+          "מנויים ביוטיוב", "צפיות ביוטיוב (סך הכול)", "סרטונים ביוטיוב",
+          "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)"]
+    with (OUT / "sheet.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(he)
+        for r in rows:
+            w.writerow([r.get(k, "") for k in FIELDS[:-1]])
     print(json.dumps(row, ensure_ascii=False, indent=1))
 
 
