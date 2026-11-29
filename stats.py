@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""
+איסוף נתוני התקדמות יומי לערוץ "עומדים על הרגליים" – בלי דפדפן.
+
+קורא נתונים מפייסבוק, מאינסטגרם, מיוטיוב, מהפיד ומאפל פודקאסטים,
+ומוסיף שורה אחת ליום לקובץ stats/history.csv (אם כבר יש שורה מהיום, היא מתעדכנת).
+גם שומר את הפוסטים המתוזמנים בעמוד הפייסבוק ב-stats/scheduled.json.
+ערך שלא הצלחנו לקרוא נשאר ריק, והסיבה נרשמת בעמודה errors.
+
+ספוטיפיי לא מאפשר לקרוא מספרי האזנות מבחוץ, ולכן אין כאן נתון כזה.
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "stats"
+GRAPH = "https://graph.facebook.com/v21.0"
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
+FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
+YT_CID = os.environ.get("YT_CLIENT_ID", "").strip()
+YT_SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip()
+YT_REFRESH = os.environ.get("YT_REFRESH_TOKEN", "").strip()
+
+FIELDS = [
+    "date", "fb_followers", "fb_post_impressions_28d", "fb_video_views_28d",
+    "ig_followers", "ig_posts", "ig_reach_28d", "ig_views_28d",
+    "yt_subscribers", "yt_views_total", "yt_videos",
+    "feed_episodes", "apple_listed", "fb_scheduled_14d", "errors",
+]
+errors = []
+
+
+def get(url, params=None, headers=None, data=None):
+    if params:
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    r = urllib.request.Request(url, data=data, headers=headers or {})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            return json.loads(resp.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} {e.read().decode()[:200]}")
+
+
+def safe(name, fn):
+    try:
+        return fn()
+    except Exception as e:  # נתון אחד שנכשל לא עוצר את השאר
+        errors.append(f"{name}: {str(e)[:120]}")
+        return None
+
+
+def graph(path, **params):
+    params["access_token"] = FB_TOKEN
+    return get(f"{GRAPH}/{path}", params)
+
+
+def insight_sum(obj_id, metric, days=28, **extra):
+    """סכום של מדד יומי ב-28 הימים האחרונים."""
+    until = int(dt.datetime.now(dt.timezone.utc).timestamp())
+    since = until - days * 86400
+    data = graph(f"{obj_id}/insights", metric=metric, period="day", since=since, until=until, **extra)
+    total = 0
+    for m in data.get("data", []):
+        for v in m.get("values", []):
+            if isinstance(v.get("value"), (int, float)):
+                total += v["value"]
+    return total
+
+
+def ig_total(metric):
+    until = int(dt.datetime.now(dt.timezone.utc).timestamp())
+    since = until - 28 * 86400
+    data = graph(f"{IG_USER_ID}/insights", metric=metric, period="day", metric_type="total_value",
+                 since=since, until=until)
+    for m in data.get("data", []):
+        return (m.get("total_value") or {}).get("value")
+    return None
+
+
+def yt_stats():
+    body = urllib.parse.urlencode({"client_id": YT_CID, "client_secret": YT_SECRET,
+                                   "refresh_token": YT_REFRESH, "grant_type": "refresh_token"}).encode()
+    tok = get("https://oauth2.googleapis.com/token", data=body)["access_token"]
+    d = get("https://www.googleapis.com/youtube/v3/channels",
+            {"part": "statistics", "mine": "true"}, headers={"Authorization": f"Bearer {tok}"})
+    return d["items"][0]["statistics"]
+
+
+def scheduled_posts():
+    posts = graph(f"{FB_PAGE_ID}/scheduled_posts", fields="message,scheduled_publish_time", limit=100)
+    items = posts.get("data", [])
+    (OUT / "scheduled.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    now = dt.datetime.now(dt.timezone.utc)
+    days = set()
+    for p in items:
+        t = p.get("scheduled_publish_time")
+        if isinstance(t, (int, float)):
+            t = dt.datetime.fromtimestamp(t, dt.timezone.utc)
+        else:
+            t = dt.datetime.fromisoformat(str(t).replace("+0000", "+00:00"))
+        if now <= t <= now + dt.timedelta(days=14):
+            days.add(t.date())
+    return len(days)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date().isoformat()
+    row = {k: "" for k in FIELDS}
+    row["date"] = today
+
+    if FB_TOKEN and FB_PAGE_ID:
+        page = safe("fb_page", lambda: graph(FB_PAGE_ID, fields="followers_count,fan_count")) or {}
+        row["fb_followers"] = page.get("followers_count", page.get("fan_count", ""))
+        row["fb_post_impressions_28d"] = safe("fb_impressions", lambda: insight_sum(FB_PAGE_ID, "page_posts_impressions"))
+        row["fb_video_views_28d"] = safe("fb_video_views", lambda: insight_sum(FB_PAGE_ID, "page_video_views"))
+        row["fb_scheduled_14d"] = safe("fb_scheduled", scheduled_posts)
+    else:
+        errors.append("fb: חסרים מפתחות")
+
+    if FB_TOKEN and IG_USER_ID:
+        ig = safe("ig_user", lambda: graph(IG_USER_ID, fields="followers_count,media_count")) or {}
+        row["ig_followers"] = ig.get("followers_count", "")
+        row["ig_posts"] = ig.get("media_count", "")
+        row["ig_reach_28d"] = safe("ig_reach", lambda: ig_total("reach"))
+        row["ig_views_28d"] = safe("ig_views", lambda: ig_total("views"))
+
+    if YT_CID and YT_REFRESH:
+        s = safe("youtube", yt_stats) or {}
+        row["yt_subscribers"] = s.get("subscriberCount", "")
+        row["yt_views_total"] = s.get("viewCount", "")
+        row["yt_videos"] = s.get("videoCount", "")
+
+    feed = (ROOT / "docs" / "feed.xml")
+    if feed.exists():
+        row["feed_episodes"] = feed.read_text(encoding="utf-8").count("<item>")
+
+    def apple():
+        d = get("https://itunes.apple.com/search", {"term": "עומדים על הרגליים", "media": "podcast", "country": "IL"})
+        return 1 if any(re.search("רם|Menashe|עומדים", r.get("collectionName", "") + r.get("artistName", ""))
+                        for r in d.get("results", [])) else 0
+    row["apple_listed"] = safe("apple", apple)
+
+    row = {k: ("" if v is None else v) for k, v in row.items()}
+    row["errors"] = " | ".join(errors)
+
+    path = OUT / "history.csv"
+    rows = []
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("date") != today]
+    rows.append(row)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print(json.dumps(row, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
