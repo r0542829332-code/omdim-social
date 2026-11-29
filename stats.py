@@ -120,7 +120,7 @@ def main():
     if FB_TOKEN and FB_PAGE_ID:
         page = safe("fb_page", lambda: graph(FB_PAGE_ID, fields="followers_count,fan_count")) or {}
         row["fb_followers"] = page.get("followers_count", page.get("fan_count", ""))
-        row["fb_post_impressions_28d"] = safe("fb_impressions", lambda: insight_sum(FB_PAGE_ID, "page_posts_impressions"))
+        row["fb_post_impressions_28d"] = safe("fb_impressions", lambda: insight_sum(FB_PAGE_ID, "page_media_view"))
         row["fb_video_views_28d"] = safe("fb_video_views", lambda: insight_sum(FB_PAGE_ID, "page_video_views"))
         row["fb_scheduled_14d"] = safe("fb_scheduled", scheduled_posts)
     else:
