@@ -83,7 +83,7 @@
       url: it.querySelector('enclosure')?.getAttribute('url') || '',
       date: new Date(it.querySelector('pubDate')?.textContent || 0),
       dur: (it.getElementsByTagName('itunes:duration')[0]?.textContent || '').replace(/^00:/, '')
-    })).filter(i => i.url);
+    })).filter(i => i.url && /^(עומדים על הרגליים\s*[–-]\s*)?(פרק|מפגש) \d+/.test(i.title));
     items.sort((a, b) => a.date - b.date);
     box.innerHTML = '';
     for (const i of items) {
