@@ -139,6 +139,16 @@ def main():
         row["yt_views_total"] = s.get("viewCount", "")
         row["yt_videos"] = s.get("videoCount", "")
 
+    if row["yt_videos"] in ("", None):
+        # בלי הרשאת קריאה: הפיד הציבורי של הערוץ מראה עד 15 סרטונים אחרונים
+        def yt_public():
+            r = urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=UCp42msKfLL-Tm70Fm-X0PCQ",
+                                       headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(r, timeout=60) as resp:
+                n = resp.read().decode("utf-8", "ignore").count("<entry>")
+            return f"{n}+" if n >= 15 else n
+        row["yt_videos"] = safe("yt_public", yt_public)
+
     feed = (ROOT / "docs" / "feed.xml")
     if feed.exists():
         row["feed_episodes"] = feed.read_text(encoding="utf-8").count("<item>")
