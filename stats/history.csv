@@ -5,3 +5,9 @@ date,fb_followers,fb_post_impressions_28d,fb_video_views_28d,ig_followers,ig_pos
     ""message"": ""Request had insufficient authentication scopes."",
     ""errors"": [
   "
+2026-11-30,8,0,0,19,14,,,,,15+,55,1,6,"ig_reach: 400 {""error"":{""message"":""(#10) Application does not have permission for this action"",""code"":10,""type"":""OAuthException"","" | ig_views: 400 {""error"":{""message"":""(#10) Application does not have permission for this action"",""code"":10,""type"":""OAuthException"","" | youtube: 403 {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scopes."",
+    ""errors"": [
+  "
