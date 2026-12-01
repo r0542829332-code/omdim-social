@@ -34,7 +34,7 @@ def main():
     out_dir = ROOT / "incoming"
     out_dir.mkdir(exist_ok=True)
     out = out_dir / f"{nn}.mp3"
-    title = f"עומדים על הרגליים – {name}"
+    title = name  # בלי שם הספר בכותרת (כללי Apple); שם הספר נשמר במטא-דאטה של הקובץ
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
         for p in parts:
             f.write(f"file '{p.resolve()}'\n")

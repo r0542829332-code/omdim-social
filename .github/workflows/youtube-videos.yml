@@ -1,0 +1,54 @@
+name: הכנת סרטונים ליוטיוב
+
+# מכין לכל פרק סרטון מלא (כריכה + גל קול) ו-Short של 45 שניות, ושומר אותם כ-artifacts.
+# לא מעלה ליוטיוב. מורידים מ-Actions ← הריצה ← Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "כמה מכונות במקביל"
+        default: "8"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.p.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: p
+        run: |
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0
+          echo "groups=$(python youtube_video.py plan ${{ github.event.inputs.shards || '8' }})" >> "$GITHUB_OUTPUT"
+
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJson(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: התקנות
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - name: יצירת סרטונים
+        run: python youtube_video.py make "${{ matrix.group }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube-${{ strategy.job-index }}
+          path: yt/
+          retention-days: 30
+          compression-level: 0

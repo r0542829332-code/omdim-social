@@ -38,6 +38,12 @@ OLD_FEED = os.environ.get("OLD_FEED_URL", "https://anchor.fm/s/f5558ea8/podcast/
 SHOW_URL = "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob"
 BOOK_URL = ("https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-"
             "%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836")
+HOME_URL = f"https://{OWNER}.github.io/{NAME}/"
+TRANSCRIPTS = ROOT / "docs" / "transcripts"
+BOOK_PREFIX = "עומדים על הרגליים – "
+SESSIONS_TOTAL = 48
+# מילות מפתח לערוץ (תגית itunes:keywords). רשימה קצרה ועניינית, בלי דחיסה.
+KEYWORDS = "שיווי משקל,מניעת נפילות,צ'יקונג,טאי צ'י,גיל הזהב,תרגול עדין,הליכה בטוחה,ספר שמע"
 NS = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
 UA = {"User-Agent": "Mozilla/5.0 (omdim-feed)"}
 
@@ -150,11 +156,32 @@ def cmd_import():
 
 
 # ---------- פרק חדש ----------
-def default_description(title):
-    t = html.escape(title.replace("עומדים על הרגליים – ", ""))
-    link = html.escape(BOOK_URL)
-    return (f"<p>{t} – מתוך הספר הקולי \"עומדים על הרגליים\" מאת רם שמריהו מנשה.</p>"
-            f"<p>לרכישת הספר: <a href=\"{link}\">{link}</a></p>")
+def default_description(title, it=None):
+    """תיאור טבעי לפרק בספר "עומדים על הרגליים". בלי הבטחות רפואיות, עם ההבהרה הקבועה."""
+    it = it or {}
+    e = html.escape
+    t = title.replace(BOOK_PREFIX, "")
+    blurb = it.get("blurb") or f"{t}."
+    if it.get("season") == 2:
+        where = f"מפגש {it['episode']} מתוך {SESSIONS_TOTAL} בספר השמע"
+    else:
+        where = "פרק מבוא מתוך ספר השמע"
+    return (f"<p>{e(blurb)}</p>"
+            f"<p>{where} \"עומדים על הרגליים\" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל "
+            "ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב "
+            "ובקצב שלכם.</p>"
+            f"<p>כל המפגשים לפי הסדר, ותמלולים: <a href=\"{e(HOME_URL)}\">{e(HOME_URL)}</a><br>"
+            f"הספר המודפס: <a href=\"{e(BOOK_URL)}\">bookpod.co.il</a></p>"
+            "<p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>")
+
+
+def transcript_links(it):
+    """קישורי תמלול לפרק, אם התמלול כבר נוצר ב-docs/transcripts/."""
+    out = []
+    for ext, typ in (("vtt", "text/vtt"), ("txt", "text/plain")):
+        if (TRANSCRIPTS / f"{it['guid']}.{ext}").exists():
+            out.append((f"{HOME_URL}transcripts/{it['guid']}.{ext}", typ))
+    return out
 
 
 def cmd_add():
@@ -177,16 +204,18 @@ def cmd_add():
         WORK.mkdir(exist_ok=True)
         dst.write_bytes(mp3.read_bytes())
         files.append(dst)
+        title = m["title"].replace(BOOK_PREFIX, "")  # בלי שם הספר בכל כותרת (כללי Apple)
+        item = {"season": 2, "episode": int(m["section"]), "book": "omdim"}
         db["items"].append({
-            "guid": guid, "title": m["title"],
-            "description": m.get("description") or default_description(m["title"]),
+            "guid": guid, "title": title,
+            "description": m.get("description") or default_description(title, item), **item,
             "pubDate": email.utils.formatdate(time.time() + len(added), usegmt=True),
             "audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size,
             "duration": duration_of(dst), "image": db["channel"].get("episode_image", ""),
             "episodeType": "full", "section": m["section"],
         })
         have.add(guid)
-        added.append(m["title"])
+        added.append(title)
     upload(files)
     save(db)
     build()
@@ -207,11 +236,12 @@ def build():
     e = html.escape
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" '
-           'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+           'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+           'xmlns:podcast="https://podcastindex.org/namespace/1.0">',
            "<channel>",
            f"<title>{cdata(c['title'])}</title>",
            f"<description>{cdata(c['description'])}</description>",
-           f"<link>{e(SHOW_URL)}</link>",
+           f"<link>{e(HOME_URL)}</link>",
            f'<atom:link href="{e(FEED_URL)}" rel="self" type="application/rss+xml"/>',
            f"<language>{e(c['language'])}</language>",
            f"<copyright>{cdata(c['author'])}</copyright>",
@@ -219,6 +249,7 @@ def build():
            f"<itunes:author>{cdata(c['author'])}</itunes:author>",
            f"<itunes:summary>{cdata(c['description'])}</itunes:summary>",
            "<itunes:type>episodic</itunes:type>",
+           f"<itunes:keywords>{e(KEYWORDS)}</itunes:keywords>",
            f"<itunes:explicit>{c.get('explicit', 'false')}</itunes:explicit>",
            f'<itunes:category text="{e(c["category"])}"/>']
     if c.get("email"):
@@ -227,7 +258,7 @@ def build():
     if c.get("image"):
         out.append(f'<itunes:image href="{e(c["image"])}"/>')
         out.append(f"<image><url>{e(c['image'])}</url><title>{cdata(c['title'])}</title>"
-                   f"<link>{e(SHOW_URL)}</link></image>")
+                   f"<link>{e(HOME_URL)}</link></image>")
     for it in reversed(db["items"]):  # החדש ראשון
         out += ["<item>",
                 f"<title>{cdata(it['title'])}</title>",
@@ -239,6 +270,12 @@ def build():
                 f"<itunes:duration>{e(it['duration'])}</itunes:duration>",
                 "<itunes:explicit>false</itunes:explicit>",
                 f"<itunes:episodeType>{e(it.get('episodeType', 'full'))}</itunes:episodeType>"]
+        if it.get("season"):
+            out.append(f"<itunes:season>{int(it['season'])}</itunes:season>")
+        if it.get("episode"):
+            out.append(f"<itunes:episode>{int(it['episode'])}</itunes:episode>")
+        for url, typ in transcript_links(it):
+            out.append(f'<podcast:transcript url="{e(url)}" type="{typ}" language="he"/>')
         if it.get("image"):
             out.append(f'<itunes:image href="{e(it["image"])}"/>')
         out.append("</item>")

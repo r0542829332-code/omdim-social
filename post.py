@@ -132,7 +132,12 @@ def read_feed():
             "date": it.findtext("pubDate") or "",
         })
     items.reverse()  # מהישן לחדש
-    return [i for i in items if i["audio"] and TITLE_FILTER in i["title"]]
+    # פרקי הספר מסומנים ב-episodes.json (book=omdim). הכותרות כבר לא מתחילות בשם הספר.
+    book = set()
+    db = ROOT / "episodes.json"
+    if db.exists():
+        book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") == "omdim"}
+    return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])]
 
 
 # ---------- 2. כיתוב ----------
@@ -218,7 +223,7 @@ def make_video(ep, idx):
     flt = (
         "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];"
         "[1:v]scale=820:820[fg];"
-        "[0:a]showwaves=s=900x240:mode=cline:scale=sqrt:colors=#FFD68C:rate=30,format=rgba[wave];"
+        "[0:a]showwaves=s=900x240:mode=cline:draw=full:scale=sqrt:colors=#FFD68C:rate=30,format=rgba[wave];"
         "[bg][fg]overlay=(W-w)/2:560[a];"
         "[a][wave]overlay=(W-w)/2:1410[b];"
         "[b][2:v]overlay=0:0,format=yuv420p[v]"

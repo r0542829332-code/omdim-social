@@ -1,0 +1,81 @@
+name: תמלול פרקים
+
+# רץ אחרי כל עדכון של הפיד (פרק חדש), או ידנית. מתמלל רק פרקים שעוד אין להם תמלול.
+on:
+  workflow_run:
+    workflows: ["עדכון פיד הפודקאסט"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "כמה מכונות במקביל"
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transcribe
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.p.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "groups=$(python3 transcribe.py plan ${{ github.event.inputs.shards || '4' }})" >> "$GITHUB_OUTPUT"
+
+  transcribe:
+    needs: plan
+    if: ${{ needs.plan.outputs.groups != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJson(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-ivrit-turbo-ct2
+      - name: התקנות
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper==1.1.1
+      - name: תמלול
+        run: python transcribe.py run "${{ matrix.group }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tr-${{ strategy.job-index }}
+          path: docs/transcripts/
+          retention-days: 3
+
+  save:
+    needs: [plan, transcribe]
+    if: ${{ always() && needs.plan.outputs.groups != '[]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tr-*
+          path: docs/transcripts
+          merge-multiple: true
+      - name: דפי תמלול ועדכון הפיד
+        run: |
+          python3 transcribe.py index
+          python3 feed.py build
+      - name: שמירה
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || (git commit -m "תמלולים חדשים" && git pull --rebase -q && git push)

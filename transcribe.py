@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""
+תמלול פרקי "עומדים על הרגליים" לעברית, בחינם, על המכונה של GitHub Actions (faster-whisper).
+
+  python transcribe.py plan [N]          - מדפיס JSON של עד N קבוצות פרקים שעוד אין להם תמלול (בשביל matrix)
+  python transcribe.py run "<guid,guid>" - מתמלל את הפרקים האלה ושומר ל-docs/transcripts/<guid>.vtt + .txt
+  python transcribe.py index             - בונה דף HTML לכל תמלול ודף מרכז docs/transcripts/index.html
+
+המודל: ivrit-ai/whisper-large-v3-turbo-ct2 (מותאם לעברית). אפשר להחליף עם WHISPER_MODEL.
+תמלול אוטומטי עלול לכלול טעויות, וזה כתוב גם בדפי התמלול.
+"""
+import html
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "docs" / "transcripts"
+MODEL = os.environ.get("WHISPER_MODEL", "ivrit-ai/whisper-large-v3-turbo-ct2")
+HOME = "https://r0542829332-code.github.io/omdim-social/"
+
+
+def items():
+    db = json.loads((ROOT / "episodes.json").read_text(encoding="utf-8"))
+    return [i for i in db["items"] if i.get("book") == "omdim"]
+
+
+def todo():
+    return [i for i in items() if not (OUT / f"{i['guid']}.vtt").exists()]
+
+
+def cmd_plan(n="8"):
+    t = [i["guid"] for i in todo()]
+    n = max(1, min(int(n), len(t) or 1))
+    groups = [",".join(t[k::n]) for k in range(n) if t[k::n]]
+    print(json.dumps(groups))
+
+
+def ts(sec, sep="."):
+    ms = int(round(sec * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d}{sep}{ms:03d}"
+
+
+def cmd_run(guids):
+    from faster_whisper import WhisperModel
+    want = set(filter(None, guids.split(",")))
+    model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
+    OUT.mkdir(parents=True, exist_ok=True)
+    tmp = ROOT / "work"
+    tmp.mkdir(exist_ok=True)
+    for it in items():
+        if it["guid"] not in want:
+            continue
+        print("מתמלל:", it["title"], flush=True)
+        mp3 = tmp / f"{it['guid']}.mp3"
+        req = urllib.request.Request(it["audio"], headers={"User-Agent": "omdim-transcribe"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            mp3.write_bytes(r.read())
+        wav = mp3.with_suffix(".wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", str(wav)], check=True)
+        segs, _ = model.transcribe(str(wav), language="he", beam_size=5, vad_filter=True,
+                                   condition_on_previous_text=False)
+        vtt, txt = ["WEBVTT", ""], []
+        for s in segs:
+            text = s.text.strip()
+            if not text:
+                continue
+            vtt += [f"{ts(s.start)} --> {ts(s.end)}", text, ""]
+            txt.append(text)
+        (OUT / f"{it['guid']}.vtt").write_text("\n".join(vtt), encoding="utf-8")
+        (OUT / f"{it['guid']}.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+        mp3.unlink(missing_ok=True)
+        wav.unlink(missing_ok=True)
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<style>body{{margin:0;font-family:Heebo,Arial,sans-serif;background:#f7f4ee;color:#1f2a24;line-height:1.75;font-size:19px}}
+.wrap{{max-width:760px;margin:0 auto;padding:24px 16px 60px}}a{{color:#2f6b4f}}h1{{font-size:28px;line-height:1.3}}
+.note{{color:#5b6b61;font-size:16px}}li{{margin:6px 0}}audio{{width:100%}}</style></head>
+<body><div class="wrap">{body}
+<p class="note">התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>
+<p class="note"><a href="{home}">לדף הבית של "עומדים על הרגליים"</a></p></div></body></html>
+"""
+
+
+def cmd_index():
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for it in items():
+        txt = OUT / f"{it['guid']}.txt"
+        if not txt.exists():
+            continue
+        e = html.escape
+        paras = "".join(f"<p>{e(l)}</p>" for l in txt.read_text(encoding="utf-8").splitlines() if l.strip())
+        name = f"{it['guid']}.html"
+        body = (f"<h1>תמלול: {e(it['title'])}</h1>"
+                f"<p class=\"note\">מתוך ספר השמע \"עומדים על הרגליים\" מאת רם שמריהו מנשה – תרגול עדין "
+                f"לשיווי משקל ולמניעת נפילות. התמלול נעשה אוטומטית ועלול לכלול טעויות.</p>"
+                f"<audio controls preload=\"none\" src=\"{e(it['audio'])}\"></audio>{paras}"
+                f"<p><a href=\"index.html\">לכל התמלולים</a></p>")
+        (OUT / name).write_text(PAGE.format(title=e(f"תמלול: {it['title']} | עומדים על הרגליים"),
+                                            desc=e(f"תמלול מלא של {it['title']} מתוך ספר השמע עומדים על הרגליים: תרגול עדין לשיווי משקל."),
+                                            canon=f"{HOME}transcripts/{name}", body=body, home=HOME), encoding="utf-8")
+        rows.append(f"<li><a href=\"{name}\">{e(it['title'])}</a></li>")
+    body = ("<h1>תמלולים – עומדים על הרגליים</h1>"
+            "<p class=\"note\">התמלולים נעשו אוטומטית ועלולים לכלול טעויות.</p>"
+            + (f"<ol>{''.join(rows)}</ol>" if rows else "<p>התמלולים בדרך.</p>"))
+    (OUT / "index.html").write_text(PAGE.format(title="תמלולים – עומדים על הרגליים", desc="תמלולים של מפגשי התרגול בספר השמע עומדים על הרגליים.",
+                                                canon=f"{HOME}transcripts/", body=body, home=HOME), encoding="utf-8")
+    print(f"דפי תמלול: {len(rows)}")
+
+
+if __name__ == "__main__":
+    cmd, *args = sys.argv[1:] or ["plan"]
+    {"plan": cmd_plan, "run": cmd_run, "index": cmd_index}[cmd](*args)

@@ -1,475 +1,482 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:podcast="https://podcastindex.org/namespace/1.0">
 <channel>
 <title><![CDATA[רם מנשה – ספרי שמע לשיווי משקל ובריאות]]></title>
 <description><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. כרגע: "עומדים על הרגליים" – 48 מפגשים קצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי. לספר המודפס: https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836]]></description>
-<link>https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob</link>
+<link>https://r0542829332-code.github.io/omdim-social/</link>
 <atom:link href="https://r0542829332-code.github.io/omdim-social/feed.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Sun, 29 Nov 2026 08:46:56 GMT</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 08:13:27 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. כרגע: "עומדים על הרגליים" – 48 מפגשים קצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי. לספר המודפס: https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836]]></itunes:summary>
 <itunes:type>episodic</itunes:type>
+<itunes:keywords>שיווי משקל,מניעת נפילות,צ&#x27;יקונג,טאי צ&#x27;י,גיל הזהב,תרגול עדין,הליכה בטוחה,ספר שמע</itunes:keywords>
 <itunes:explicit>false</itunes:explicit>
 <itunes:category text="Health &amp; Fitness"/>
 <itunes:owner><itunes:name><![CDATA[רם שמריהו מנשה]]></itunes:name><itunes:email>omdimpodcast@gmail.com</itunes:email></itunes:owner>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/show.jpg"/>
-<image><url>https://github.com/r0542829332-code/omdim-social/releases/download/audio/show.jpg</url><title><![CDATA[רם מנשה – ספרי שמע לשיווי משקל ובריאות]]></title><link>https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob</link></image>
+<image><url>https://github.com/r0542829332-code/omdim-social/releases/download/audio/show.jpg</url><title><![CDATA[רם מנשה – ספרי שמע לשיווי משקל ובריאות]]></title><link>https://r0542829332-code.github.io/omdim-social/</link></image>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 16: קומי אורי]]></title>
-<description><![CDATA[<p>מפגש 16: קומי אורי – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></description>
-<itunes:summary><![CDATA[<p>מפגש 16: קומי אורי – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></itunes:summary>
+<title><![CDATA[מפגש 16: קומי אורי]]></title>
+<description><![CDATA[<p>&quot;קומי אורי&quot;: מזדקפים, עומדים יציב וממשיכים בדרך.</p><p>מפגש 16 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>&quot;קומי אורי&quot;: מזדקפים, עומדים יציב וממשיכים בדרך.</p><p>מפגש 16 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">39a86e87-70ad-5885-a7a2-b792fe160323</guid>
 <pubDate>Sat, 28 Nov 2026 15:51:43 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/omdim_16.mp3" length="4595645" type="audio/mpeg"/>
 <itunes:duration>00:09:19</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>16</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 15: הקשת]]></title>
-<description><![CDATA[<p>מפגש 15: הקשת – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></description>
-<itunes:summary><![CDATA[<p>מפגש 15: הקשת – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></itunes:summary>
+<title><![CDATA[מפגש 15: הקשת]]></title>
+<description><![CDATA[<p>תרגול &quot;הקשת&quot;: תנועה עדינה מתוך עמידה יציבה.</p><p>מפגש 15 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>תרגול &quot;הקשת&quot;: תנועה עדינה מתוך עמידה יציבה.</p><p>מפגש 15 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">734fed1d-f125-5cb3-b45d-eaa3a048880a</guid>
 <pubDate>Sat, 28 Nov 2026 15:51:42 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/omdim_15.mp3" length="4760179" type="audio/mpeg"/>
 <itunes:duration>00:09:39</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>15</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 14: נפלתי, קמתי]]></title>
-<description><![CDATA[<p>מפגש 14: נפלתי, קמתי – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></description>
-<itunes:summary><![CDATA[<p>מפגש 14: נפלתי, קמתי – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>]]></itunes:summary>
+<title><![CDATA[מפגש 14: נפלתי, קמתי]]></title>
+<description><![CDATA[<p>על הפחד מנפילה, ועל הדרך לחזור לתרגל בביטחון.</p><p>מפגש 14 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>על הפחד מנפילה, ועל הדרך לחזור לתרגל בביטחון.</p><p>מפגש 14 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">e932b907-9650-53a2-9ec9-721bde67bcfb</guid>
 <pubDate>Sat, 28 Nov 2026 15:51:41 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/omdim_14.mp3" length="4473153" type="audio/mpeg"/>
 <itunes:duration>00:09:03</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>14</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 13: גל ראשון: מעבירים משקל]]></title>
-<description><![CDATA[<p>מפגש 13 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 13 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 13: גל ראשון: מעבירים משקל]]></title>
+<description><![CDATA[<p>פתיחת השלב הבא: העברת משקל רכה ורציפה, כמו גל.</p><p>מפגש 13 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>פתיחת השלב הבא: העברת משקל רכה ורציפה, כמו גל.</p><p>מפגש 13 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">35dae43c-7564-4a3a-a6f0-22b375d41c3f</guid>
 <pubDate>Fri, 27 Nov 2026 16:08:46 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_1b9dc24b6034.mp3" length="7033006" type="audio/mpeg"/>
 <itunes:duration>00:14:23</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>13</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_1b9dc24b6034.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 12: סיום השלב הראשון]]></title>
-<description><![CDATA[<p>מפגש 12 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 12 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 12: סיום השלב הראשון]]></title>
+<description><![CDATA[<p>סיכום השלב הראשון בתרגול וחזרה על מה שלמדנו עד כה.</p><p>מפגש 12 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>סיכום השלב הראשון בתרגול וחזרה על מה שלמדנו עד כה.</p><p>מפגש 12 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">600ca5df-60c6-4fac-a04f-c6018bb1aa50</guid>
 <pubDate>Fri, 27 Nov 2026 16:08:00 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5dd5b60baabb.mp3" length="5941912" type="audio/mpeg"/>
 <itunes:duration>00:12:06</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>12</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5dd5b60baabb.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 11: השמחה]]></title>
-<description><![CDATA[<p>מפגש 11 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 11 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 11: השמחה]]></title>
+<description><![CDATA[<p>תרגול בתחושה טובה ועם חיוך: על השמחה בדרך.</p><p>מפגש 11 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>תרגול בתחושה טובה ועם חיוך: על השמחה בדרך.</p><p>מפגש 11 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">4c5e7e12-de20-441b-8db0-b808072ec2e1</guid>
 <pubDate>Fri, 27 Nov 2026 16:07:13 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_bbb1b7b7cfcb.mp3" length="5234494" type="audio/mpeg"/>
 <itunes:duration>00:10:38</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>11</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_bbb1b7b7cfcb.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 10: חצי צעד]]></title>
-<description><![CDATA[<p>מפגש 10 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 10 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 10: חצי צעד]]></title>
+<description><![CDATA[<p>צעדים קטנים ומדודים: חצי צעד בכל פעם.</p><p>מפגש 10 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>צעדים קטנים ומדודים: חצי צעד בכל פעם.</p><p>מפגש 10 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">3d880371-37ef-45ee-8c85-c6a326379dfd</guid>
 <pubDate>Fri, 27 Nov 2026 16:06:27 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_ab4430f4167b.mp3" length="5055611" type="audio/mpeg"/>
 <itunes:duration>00:10:15</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>10</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_ab4430f4167b.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 9: העיניים]]></title>
-<description><![CDATA[<p>מפגש 9 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 9 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 9: העיניים]]></title>
+<description><![CDATA[<p>התפקיד של העיניים והמבט בשמירה על שיווי המשקל.</p><p>מפגש 9 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>התפקיד של העיניים והמבט בשמירה על שיווי המשקל.</p><p>מפגש 9 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">91a72fa0-6d95-4924-add2-d748b0bcc106</guid>
 <pubDate>Fri, 27 Nov 2026 16:05:44 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5d7ca0376612.mp3" length="4594600" type="audio/mpeg"/>
 <itunes:duration>00:09:18</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>9</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5d7ca0376612.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 8: השיעור של אהרון: לנוח]]></title>
-<description><![CDATA[<p>מפגש 8 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 8 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 8: השיעור של אהרון: לנוח]]></title>
+<description><![CDATA[<p>גם מנוחה היא חלק מהתרגול: השיעור של אהרון.</p><p>מפגש 8 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>גם מנוחה היא חלק מהתרגול: השיעור של אהרון.</p><p>מפגש 8 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">53942f52-bc58-42e6-8ec5-d7f2be86c223</guid>
 <pubDate>Fri, 27 Nov 2026 16:04:58 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_b67acd8319c0.mp3" length="4870898" type="audio/mpeg"/>
 <itunes:duration>00:09:52</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>8</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_b67acd8319c0.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 7: בסיס צר, לב רחב]]></title>
-<description><![CDATA[<p>מפגש 7 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 7 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 7: בסיס צר, לב רחב]]></title>
+<description><![CDATA[<p>עמידה על בסיס צר יותר, בהדרגה ובביטחון.</p><p>מפגש 7 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>עמידה על בסיס צר יותר, בהדרגה ובביטחון.</p><p>מפגש 7 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">13c11243-fdb3-4615-acec-bdededea92e6</guid>
 <pubDate>Fri, 27 Nov 2026 16:04:15 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_4e43a965b901.mp3" length="4468957" type="audio/mpeg"/>
 <itunes:duration>00:09:02</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>7</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_4e43a965b901.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 6: ידיים כענן]]></title>
-<description><![CDATA[<p>מפגש 6 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 6 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 6: ידיים כענן]]></title>
+<description><![CDATA[<p>תנועת ידיים רכה בהשראת התרגיל המוכר מהטאי צ&#x27;י, &quot;ידיים כענן&quot;.</p><p>מפגש 6 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>תנועת ידיים רכה בהשראת התרגיל המוכר מהטאי צ&#x27;י, &quot;ידיים כענן&quot;.</p><p>מפגש 6 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">0eabd2d5-f0f3-4705-b0de-e5501b8eef12</guid>
 <pubDate>Fri, 27 Nov 2026 16:03:31 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_c2f0ba6d9866.mp3" length="5020026" type="audio/mpeg"/>
 <itunes:duration>00:10:11</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>6</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_c2f0ba6d9866.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 5: רגל אחת בכל פעם]]></title>
-<description><![CDATA[<p>מפגש 5 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 5 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 5: רגל אחת בכל פעם]]></title>
+<description><![CDATA[<p>העברת משקל הדרגתית מרגל לרגל, בעדינות ועם תמיכה.</p><p>מפגש 5 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>העברת משקל הדרגתית מרגל לרגל, בעדינות ועם תמיכה.</p><p>מפגש 5 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">3f718236-ed73-4daf-9d8c-c66e4a3328a6</guid>
 <pubDate>Fri, 27 Nov 2026 16:02:49 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_07dffb67b711.mp3" length="4479824" type="audio/mpeg"/>
 <itunes:duration>00:09:04</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>5</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_07dffb67b711.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 4: להרים את הראש]]></title>
-<description><![CDATA[<p>מפגש 4 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 4 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 4: להרים את הראש]]></title>
+<description><![CDATA[<p>על יציבה זקופה ומבט קדימה בזמן עמידה והליכה.</p><p>מפגש 4 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>על יציבה זקופה ומבט קדימה בזמן עמידה והליכה.</p><p>מפגש 4 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">62b78a2d-ef42-4391-b49e-1b43e047055f</guid>
 <pubDate>Fri, 27 Nov 2026 16:02:03 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_b550ee2c11ce.mp3" length="4802693" type="audio/mpeg"/>
 <itunes:duration>00:09:44</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>4</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_b550ee2c11ce.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 3: הנשימה]]></title>
-<description><![CDATA[<p>מפגש 3 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 3 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 3: הנשימה]]></title>
+<description><![CDATA[<p>נשימה רגועה ונינוחה כחלק מהתרגול.</p><p>מפגש 3 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>נשימה רגועה ונינוחה כחלק מהתרגול.</p><p>מפגש 3 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">a6db6554-3e32-4417-9597-16014d93e78d</guid>
 <pubDate>Fri, 27 Nov 2026 16:01:23 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_cd74c547e68e.mp3" length="4309278" type="audio/mpeg"/>
 <itunes:duration>00:08:42</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>3</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_cd74c547e68e.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 2: השורש]]></title>
-<description><![CDATA[<p>מפגש 2 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 2 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 2: השורש]]></title>
+<description><![CDATA[<p>תרגול עמידה יציבה: מרגישים את כפות הרגליים על הרצפה, כמו שורש.</p><p>מפגש 2 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>תרגול עמידה יציבה: מרגישים את כפות הרגליים על הרצפה, כמו שורש.</p><p>מפגש 2 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">67516cbb-11d6-42ec-8c8b-d48d3094b624</guid>
 <pubDate>Fri, 27 Nov 2026 16:00:34 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_ac26878bba27.mp3" length="4658063" type="audio/mpeg"/>
 <itunes:duration>00:09:26</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>2</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_ac26878bba27.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – מפגש 1: הצעד הראשון]]></title>
-<description><![CDATA[<p>מפגש 1 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></description>
-<itunes:summary><![CDATA[<p>מפגש 1 מתוך 48 בספר "עומדים על הרגליים" מאת רם שמריהו מנשה – תרגול יציבות, שיווי משקל והליכה בטוחה, מפגש אחר מפגש.</p>
-]]></itunes:summary>
+<title><![CDATA[מפגש 1: הצעד הראשון]]></title>
+<description><![CDATA[<p>המפגש הראשון בתרגול: מתחילים בעדינות, ליד כיסא יציב.</p><p>מפגש 1 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>המפגש הראשון בתרגול: מתחילים בעדינות, ליד כיסא יציב.</p><p>מפגש 1 מתוך 48 בספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">46f5ecb4-24dc-4153-89e7-b242ce51256c</guid>
 <pubDate>Fri, 27 Nov 2026 15:59:17 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_88e7173bf5b5.mp3" length="7671561" type="audio/mpeg"/>
 <itunes:duration>00:15:42</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>2</itunes:season>
+<itunes:episode>1</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_88e7173bf5b5.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 13: פתיחת שלב ראשון: שורשים ויציבות]]></title>
-<description><![CDATA[<p>פרק 13: פתיחת שלב ראשון: שורשים ויציבות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 13: פתיחת שלב ראשון: שורשים ויציבות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 13: פתיחת שלב ראשון: שורשים ויציבות]]></title>
+<description><![CDATA[<p>פתיחת השלב הראשון בתרגול: שורשים ויציבות.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>פתיחת השלב הראשון בתרגול: שורשים ויציבות.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">03fc7f06-8bcb-4727-b810-50998201bfd6</guid>
 <pubDate>Fri, 27 Nov 2026 15:35:14 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_3c35340624a3.mp3" length="3325078" type="audio/mpeg"/>
 <itunes:duration>00:03:03</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>17</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_3c35340624a3.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 12: גמישות מחשבתית: להקשיב לגוף]]></title>
-<description><![CDATA[<p>פרק 12: גמישות מחשבתית: להקשיב לגוף – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 12: גמישות מחשבתית: להקשיב לגוף – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 12: גמישות מחשבתית: להקשיב לגוף]]></title>
+<description><![CDATA[<p>על הקשבה לגוף בזמן התרגול: לעצור, להתאים את התרגיל ולהמשיך בקצב שלכם.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>על הקשבה לגוף בזמן התרגול: לעצור, להתאים את התרגיל ולהמשיך בקצב שלכם.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">acfb1a1d-194d-4a12-9ce8-b20767185aea</guid>
 <pubDate>Fri, 27 Nov 2026 15:33:48 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_8c3662b710a5.mp3" length="1769102" type="audio/mpeg"/>
 <itunes:duration>00:01:26</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>16</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_8c3662b710a5.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 11: אהרון: הסיפור]]></title>
-<description><![CDATA[<p>פרק 11: אהרון: הסיפור – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 11: אהרון: הסיפור – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 11: אהרון: הסיפור]]></title>
+<description><![CDATA[<p>הסיפור של אהרון, שמלווה את הספר לאורך הדרך.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>הסיפור של אהרון, שמלווה את הספר לאורך הדרך.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">e61b4844-0741-4aeb-b02c-3fefb3740b49</guid>
 <pubDate>Thu, 26 Nov 2026 07:39:35 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_38efa6fbc9b3.mp3" length="2458944" type="audio/mpeg"/>
 <itunes:duration>00:02:33</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>15</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_38efa6fbc9b3.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 10: שמחה והליכה]]></title>
-<description><![CDATA[<p>פרק 10: שמחה והליכה – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 10: שמחה והליכה – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 10: שמחה והליכה]]></title>
+<description><![CDATA[<p>על שמחה, תנועה והליכה, ולמה כדאי לתרגל במצב רוח טוב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>על שמחה, תנועה והליכה, ולמה כדאי לתרגל במצב רוח טוב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">d70fff22-f686-4700-9a7e-866ea8aab554</guid>
 <pubDate>Thu, 26 Nov 2026 07:38:38 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_194cccc15e0c.mp3" length="2792636" type="audio/mpeg"/>
 <itunes:duration>00:02:54</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>14</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_194cccc15e0c.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 9: הרפואה הסינית בפשטות (חלק ב)]]></title>
-<description><![CDATA[<p>פרק 9: הרפואה הסינית בפשטות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 9: הרפואה הסינית בפשטות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 9: הרפואה הסינית בפשטות (חלק ב)]]></title>
+<description><![CDATA[<p>רקע קצר ופשוט על הרעיונות מהעולם הסיני שמהם צמחו הצ&#x27;יקונג והטאי צ&#x27;י.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>רקע קצר ופשוט על הרעיונות מהעולם הסיני שמהם צמחו הצ&#x27;יקונג והטאי צ&#x27;י.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">58bc9fc7-68aa-47bd-afd1-44661194bfca</guid>
 <pubDate>Thu, 26 Nov 2026 07:37:39 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_c1e96ed85bb2.mp3" length="2251582" type="audio/mpeg"/>
 <itunes:duration>00:02:20</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>13</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_c1e96ed85bb2.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 9: הרפואה הסינית בפשטות (חלק א)]]></title>
-<description><![CDATA[<p>פרק 9: הרפואה הסינית בפשטות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 9: הרפואה הסינית בפשטות – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 9: הרפואה הסינית בפשטות (חלק א)]]></title>
+<description><![CDATA[<p>רקע קצר ופשוט על הרעיונות מהעולם הסיני שמהם צמחו הצ&#x27;יקונג והטאי צ&#x27;י.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>רקע קצר ופשוט על הרעיונות מהעולם הסיני שמהם צמחו הצ&#x27;יקונג והטאי צ&#x27;י.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">a0fbb9f6-76b6-4884-bf59-07a7de668b66</guid>
 <pubDate>Thu, 26 Nov 2026 07:36:40 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_84272a766e84.mp3" length="2553406" type="audio/mpeg"/>
 <itunes:duration>00:02:39</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>12</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_84272a766e84.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 8: הגוף מתחדש כל יום]]></title>
-<description><![CDATA[<p>פרק 8: הגוף מתחדש כל יום – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 8: הגוף מתחדש כל יום – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 8: הגוף מתחדש כל יום]]></title>
+<description><![CDATA[<p>למה כדאי לתרגל קצת בכל יום, גם בגיל מבוגר.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>למה כדאי לתרגל קצת בכל יום, גם בגיל מבוגר.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">4b5df1de-8ef3-4007-af60-d78a10be143b</guid>
 <pubDate>Thu, 26 Nov 2026 07:35:40 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_bdfeae824548.mp3" length="3254983" type="audio/mpeg"/>
 <itunes:duration>00:03:23</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>11</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_bdfeae824548.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 7: חלק א': הגוף מתחדש – רופא כל בשר]]></title>
-<description><![CDATA[<p>פרק 7: חלק א': הגוף מתחדש – רופא כל בשר – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 7: חלק א': הגוף מתחדש – רופא כל בשר – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 7: חלק א': הגוף מתחדש – רופא כל בשר]]></title>
+<description><![CDATA[<p>פתיחת החלק הראשון של הספר: על היכולת של הגוף להתחזק ולהסתגל בעזרת תרגול קבוע.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>פתיחת החלק הראשון של הספר: על היכולת של הגוף להתחזק ולהסתגל בעזרת תרגול קבוע.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">20df2c87-dde8-482b-aa1a-af3b1d58d004</guid>
 <pubDate>Tue, 24 Nov 2026 23:10:04 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_6a9eef0bc7d4.mp3" length="2652133" type="audio/mpeg"/>
 <itunes:duration>00:02:45</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>10</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_6a9eef0bc7d4.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 6: מבחני התחלה: איפה אני היום]]></title>
-<description><![CDATA[<p>פרק 6: מבחני התחלה: איפה אני היום – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 6: מבחני התחלה: איפה אני היום – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 6: מבחני התחלה: איפה אני היום]]></title>
+<description><![CDATA[<p>מבחנים פשוטים כדי לדעת מאיפה מתחילים, ולראות את ההתקדמות לאורך הדרך.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>מבחנים פשוטים כדי לדעת מאיפה מתחילים, ולראות את ההתקדמות לאורך הדרך.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">1a01806e-20cd-43f0-bce3-999021746db0</guid>
 <pubDate>Mon, 23 Nov 2026 11:30:09 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_80404e715f32.mp3" length="3450841" type="audio/mpeg"/>
 <itunes:duration>00:03:35</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>9</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_80404e715f32.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 5: בטיחות: לפני שמתחילים (חלק ג)]]></title>
-<description><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק ג – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק ג – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 5: בטיחות: לפני שמתחילים (חלק ג)]]></title>
+<description><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">f1627398-aced-4da1-bb9a-28f3a2c337bf</guid>
 <pubDate>Mon, 23 Nov 2026 11:29:17 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_2178db993ae1.mp3" length="3231935" type="audio/mpeg"/>
 <itunes:duration>00:03:21</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>8</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_2178db993ae1.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 5: בטיחות: לפני שמתחילים (חלק ב)]]></title>
-<description><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק ב – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק ב – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 5: בטיחות: לפני שמתחילים (חלק ב)]]></title>
+<description><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">f8cb0c85-431f-40b0-96c4-f11de657c750</guid>
 <pubDate>Mon, 23 Nov 2026 11:28:27 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_709b842918a8.mp3" length="3258431" type="audio/mpeg"/>
 <itunes:duration>00:03:23</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>7</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_709b842918a8.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 5: בטיחות: לפני שמתחילים (חלק א)]]></title>
-<description><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק א – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 5: בטיחות: לפני שמתחילים, חלק א – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 5: בטיחות: לפני שמתחילים (חלק א)]]></title>
+<description><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>כללי בטיחות לפני שמתחילים לתרגל שיווי משקל בבית: איפה עומדים, מה מכינים מראש ומתי עוצרים.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">ef5c40b3-709a-4d01-8a2c-36b544f92503</guid>
 <pubDate>Mon, 23 Nov 2026 11:27:35 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_e72ee149931d.mp3" length="3263807" type="audio/mpeg"/>
 <itunes:duration>00:03:23</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>6</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_e72ee149931d.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 4: איך להשתמש בספר הזה (חלק ב)]]></title>
-<description><![CDATA[<p>פרק 4: איך להשתמש בספר הזה, חלק ב – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 4: איך להשתמש בספר הזה, חלק ב – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 4: איך להשתמש בספר הזה (חלק ב)]]></title>
+<description><![CDATA[<p>איך מתרגלים עם הספר: מפגש אחד ביום, לפי הסדר, בקצב שלכם וליד כיסא יציב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>איך מתרגלים עם הספר: מפגש אחד ביום, לפי הסדר, בקצב שלכם וליד כיסא יציב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">28e7ba4b-090b-47e7-abd4-6bb450b58f7a</guid>
 <pubDate>Sun, 22 Nov 2026 09:08:26 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_9e05c06a74dc.mp3" length="2361019" type="audio/mpeg"/>
 <itunes:duration>00:02:27</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>5</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_9e05c06a74dc.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 4: איך להשתמש בספר הזה (חלק א)]]></title>
-<description><![CDATA[<p>פרק 4: איך להשתמש בספר הזה, חלק א – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 4: איך להשתמש בספר הזה, חלק א – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 4: איך להשתמש בספר הזה (חלק א)]]></title>
+<description><![CDATA[<p>איך מתרגלים עם הספר: מפגש אחד ביום, לפי הסדר, בקצב שלכם וליד כיסא יציב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>איך מתרגלים עם הספר: מפגש אחד ביום, לפי הסדר, בקצב שלכם וליד כיסא יציב.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">2a134d93-1742-41b8-99f3-c1789c3a2453</guid>
 <pubDate>Sun, 22 Nov 2026 09:07:34 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_01f14bd9ecdd.mp3" length="2377531" type="audio/mpeg"/>
 <itunes:duration>00:02:28</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>4</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_01f14bd9ecdd.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 3: פתח דבר: אמא]]></title>
-<description><![CDATA[<p>פרק 3: פתח דבר: אמא – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 3: פתח דבר: אמא – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 3: פתח דבר: אמא]]></title>
+<description><![CDATA[<p>פתח הדבר של הספר: הסיפור האישי על אמא, שממנו נולד הרעיון לתרגול.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>פתח הדבר של הספר: הסיפור האישי על אמא, שממנו נולד הרעיון לתרגול.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">6e845f87-24b3-4ca3-9097-a743ed5bb98a</guid>
 <pubDate>Sun, 22 Nov 2026 09:06:39 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_476cd4b2ba9f.mp3" length="1551165" type="audio/mpeg"/>
 <itunes:duration>00:01:36</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>3</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_476cd4b2ba9f.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 2: הבהרה חשובה לפני הכול]]></title>
-<description><![CDATA[<p>פרק 2: הבהרה חשובה לפני הכול – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 2: הבהרה חשובה לפני הכול – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 2: הבהרה חשובה לפני הכול]]></title>
+<description><![CDATA[<p>הבהרה חשובה לפני שמתחילים לתרגל: מה כדאי לדעת על התרגול ועל הבטיחות בו.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>הבהרה חשובה לפני שמתחילים לתרגל: מה כדאי לדעת על התרגול ועל הבטיחות בו.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">4ed271d1-6416-4682-9e07-66a19690a656</guid>
 <pubDate>Sun, 22 Nov 2026 09:05:48 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5e0f62826662.mp3" length="1566159" type="audio/mpeg"/>
 <itunes:duration>00:01:37</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>2</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5e0f62826662.jpg"/>
 </item>
 <item>
-<title><![CDATA[עומדים על הרגליים – פרק 1: שער הספר והקדשה]]></title>
-<description><![CDATA[<p>פרק 1: שער הספר והקדשה – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></description>
-<itunes:summary><![CDATA[<p>פרק 1: שער הספר והקדשה – מתוך הספר הקולי "עומדים על הרגליים" מאת רם שמריהו מנשה.</p><p>לרכישת הספר: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836</a></p>
-]]></itunes:summary>
+<title><![CDATA[פרק 1: שער הספר והקדשה]]></title>
+<description><![CDATA[<p>פתיחת ספר השמע: שער הספר וההקדשה.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></description>
+<itunes:summary><![CDATA[<p>פתיחת ספר השמע: שער הספר וההקדשה.</p><p>פרק מבוא מתוך ספר השמע "עומדים על הרגליים" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href="https://r0542829332-code.github.io/omdim-social/">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>]]></itunes:summary>
 <guid isPermaLink="false">8c707a24-5761-46a5-9f0d-a9632d763f81</guid>
 <pubDate>Sun, 22 Nov 2026 09:04:31 GMT</pubDate>
 <enclosure url="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_12da716f4305.mp3" length="450627" type="audio/mpeg"/>
 <itunes:duration>00:00:28</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
+<itunes:season>1</itunes:season>
+<itunes:episode>1</itunes:episode>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_12da716f4305.jpg"/>
 </item>
 <item>

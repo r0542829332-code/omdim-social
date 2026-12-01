@@ -10,6 +10,7 @@
 """
 import base64
 import json
+import re
 import os
 import sys
 import urllib.error
@@ -59,7 +60,8 @@ def main():
         print("אין פרטי Spotify API - מדלג על הפלייליסט")
         return
     db = json.loads((ROOT / "episodes.json").read_text(encoding="utf-8"))
-    wanted = [i["title"].strip() for i in db["items"] if i.get("section")]  # רק פרקים שנוספו דרך GitHub
+    norm = lambda t: re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", t.strip())  # עם או בלי שם הספר
+    wanted = [norm(i["title"]) for i in db["items"] if i.get("section")]  # רק פרקים שנוספו דרך GitHub
     if not wanted:
         print("אין פרקים חדשים לפלייליסט")
         return
@@ -67,7 +69,7 @@ def main():
     show = {}
     for ep in paged(f"{API}/shows/{SHOW_ID}/episodes?market=IL&limit=50", tok):
         if ep:
-            show[ep["name"].strip()] = ep["uri"]
+            show[norm(ep["name"])] = ep["uri"]
     in_pl = set()
     for it in paged(f"{API}/playlists/{PLAYLIST_ID}/tracks?limit=100&fields=items(track(uri)),next", tok):
         if it.get("track"):
