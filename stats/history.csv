@@ -11,9 +11,4 @@ date,fb_followers,fb_post_impressions_28d,fb_video_views_28d,ig_followers,ig_pos
     ""message"": ""Request had insufficient authentication scopes."",
     ""errors"": [
   "
-2026-12-01,8,71,4,19,17,22,55,,,15+,55,1,5,"youtube: 403 {
-  ""error"": {
-    ""code"": 403,
-    ""message"": ""Request had insufficient authentication scopes."",
-    ""errors"": [
-  "
+2026-12-01,8,71,4,19,17,22,55,41,13584,673,55,1,5,
