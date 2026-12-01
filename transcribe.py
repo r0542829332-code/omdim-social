@@ -48,6 +48,7 @@ def ts(sec, sep="."):
 
 
 def cmd_run(guids):
+    import numpy
     from faster_whisper import WhisperModel
     want = set(filter(None, guids.split(",")))
     model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
@@ -62,9 +63,11 @@ def cmd_run(guids):
         req = urllib.request.Request(it["audio"], headers={"User-Agent": "omdim-transcribe"})
         with urllib.request.urlopen(req, timeout=600) as r:
             mp3.write_bytes(r.read())
-        wav = mp3.with_suffix(".wav")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", str(wav)], check=True)
-        segs, _ = model.transcribe(str(wav), language="he", beam_size=5, vad_filter=True,
+        wav = mp3.with_suffix(".raw")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000",
+                        "-f", "f32le", str(wav)], check=True)
+        audio = numpy.frombuffer(wav.read_bytes(), dtype=numpy.float32)  # בלי PyAV (גרסאות חדשות לא תואמות)
+        segs, _ = model.transcribe(audio, language="he", beam_size=5, vad_filter=True,
                                    condition_on_previous_text=False)
         vtt, txt = ["WEBVTT", ""], []
         for s in segs:
