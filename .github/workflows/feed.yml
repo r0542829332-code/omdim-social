@@ -40,6 +40,12 @@ jobs:
           git config user.email "feed-bot@users.noreply.github.com"
           git add -A episodes.json docs incoming
           git diff --cached --quiet || (git commit -m "עדכון פיד הפודקאסט" && git push)
+      - name: עדכון מיידי ב-Podcast Index (ומשם ל-Pocket Casts, Castbox, Podcast Addict ועוד)
+        continue-on-error: true
+        run: |
+          sleep 60  # זמן לעדכון GitHub Pages
+          curl -s -A "omdim-social-feed/1.0 (+https://r0542829332-code.github.io/omdim-social/)" \
+            "https://api.podcastindex.org/api/1.0/hub/pubnotify?url=https://r0542829332-code.github.io/omdim-social/feed.xml"
       - name: הפעלת הפרסום בפייסבוק ובאינסטגרם
         if: ${{ github.event.inputs.mode != 'import' && github.event.inputs.mode != 'build' }}
         run: gh workflow run post.yml -f mode=publish
