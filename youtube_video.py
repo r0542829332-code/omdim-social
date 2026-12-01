@@ -15,6 +15,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -96,6 +97,19 @@ def meta(it):
             f"תיאור:\n{desc}\n\nכל המפגשים: {HOME}\n\n#שיווי_משקל #מניעת_נפילות #צ׳יקונג #גיל_הזהב\n")
 
 
+def get(url, tries=4):
+    """הורדה עם ניסיונות חוזרים (קישורי ההורדה של GitHub נכשלים לפעמים לרגע)."""
+    for n in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "omdim-yt"})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return r.read()
+        except Exception:
+            if n == tries - 1:
+                raise
+            time.sleep(10 * (n + 1))
+
+
 def cmd_make(guids):
     want = set(filter(None, guids.split(",")))
     OUT.mkdir(exist_ok=True)
@@ -105,12 +119,15 @@ def cmd_make(guids):
         print("מכין:", it["title"], flush=True)
         s = stem(it)
         audio, cover = OUT / f"{s}.mp3", OUT / f"{s}.jpg"
-        req = urllib.request.Request(it["audio"], headers={"User-Agent": "omdim-yt"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            audio.write_bytes(r.read())
+        try:
+            audio.write_bytes(get(it["audio"]))
+        except Exception as e:
+            print("  ההורדה נכשלה:", e, flush=True)
+            continue
         cover.write_bytes((ROOT / "cover.jpg").read_bytes())
         make_full(it, audio, cover)
         # Short: אותו סרטון קצר שמתפרסם בפייסבוק, 45 שניות מתוך הפרק
+        post.http = lambda url, **kw: audio.read_bytes() if url == it["audio"] else get(url)
         short = post.make_video({"audio": it["audio"], "image": "", "title": it["title"]}, 0)
         short.rename(OUT / f"{s}_short.mp4")
         (OUT / f"{s}.txt").write_text(meta(it), encoding="utf-8")

@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -47,6 +48,20 @@ def ts(sec, sep="."):
     return f"{h:02d}:{m:02d}:{s:02d}{sep}{ms:03d}"
 
 
+def download(url, path, tries=4):
+    """הורדה עם ניסיונות חוזרים (קישורי ההורדה של GitHub נכשלים לפעמים לרגע)."""
+    for n in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "omdim-transcribe"})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                path.write_bytes(r.read())
+            return True
+        except Exception as e:
+            print(f"  ניסיון {n + 1}: {e}", flush=True)
+            time.sleep(10 * (n + 1))
+    return False
+
+
 def cmd_run(guids):
     import numpy
     from faster_whisper import WhisperModel
@@ -60,9 +75,9 @@ def cmd_run(guids):
             continue
         print("מתמלל:", it["title"], flush=True)
         mp3 = tmp / f"{it['guid']}.mp3"
-        req = urllib.request.Request(it["audio"], headers={"User-Agent": "omdim-transcribe"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            mp3.write_bytes(r.read())
+        if not download(it["audio"], mp3):
+            print("  ההורדה נכשלה, ננסה בריצה הבאה", flush=True)
+            continue
         wav = mp3.with_suffix(".raw")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000",
                         "-f", "f32le", str(wav)], check=True)
