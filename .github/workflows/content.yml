@@ -1,0 +1,59 @@
+name: פוסט תוכן יומי
+
+# פוסט אחד ביום מתוך content_queue.json (30 פוסטים, יחס 4:1 תוכן/מוצרים). אושר ע"י רם ב-1.12.2026.
+# כל יום ב-08:37 UTC (10:37 שעון ישראל בחורף). לא מפרסם לקבוצות פייסבוק.
+on:
+  schedule:
+    - cron: "37 8 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "make = בדיקה בלבד, publish = פרסום"
+        default: "publish"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - name: הכנת התמונה
+        run: python content_post.py make
+      - name: העלאת התמונה לכתובת ציבורית (בשביל אינסטגרם)
+        run: |
+          gh release view media >/dev/null 2>&1 || gh release create media --title "media" --notes "סרטונים אוטומטיים"
+          gh release upload media out/content_*.jpg --clobber
+          sleep 5
+      - name: פרסום
+        if: ${{ github.event.inputs.mode != 'make' }}
+        run: python content_post.py publish
+      - name: שמירת מצב
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "עדכון מצב פוסטי תוכן" && git pull --rebase -q && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: content
+          path: out/
+          retention-days: 7

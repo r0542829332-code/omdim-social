@@ -24,7 +24,7 @@ jobs:
       FEED_URL: ${{ vars.FEED_URL || 'https://r0542829332-code.github.io/omdim-social/feed.xml' }}
       SHOW_URL: ${{ vars.SHOW_URL }}
       MAX_PER_RUN: "3"
-      MAX_FULL_PER_RUN: "0"   # פרקים מלאים עולים ליוטיוב דרך פיד ה-RSS (YouTube Music)
+      MAX_FULL_PER_RUN: "2"   # 2 פרקים מלאים ביום (אושר ע"י רם 1.12.2026). מכסת יוטיוב: 1,600 יחידות להעלאה מתוך 10,000 ביום
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

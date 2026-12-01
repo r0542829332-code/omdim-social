@@ -240,21 +240,51 @@ def make_video(ep, idx):
     return mp4
 
 
+def overlay_wide(title, path):
+    """כותרת לסרטון המלא (1280x720)."""
+    W, H = 1280, 720
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    big = ImageFont.truetype(str(FONT), 54, layout_engine=ImageFont.Layout.BASIC)
+    big.set_variation_by_name("Bold")
+    small = ImageFont.truetype(str(FONT), 32, layout_engine=ImageFont.Layout.BASIC)
+    small.set_variation_by_name("Medium")
+
+    def right(text, f, y, fill):
+        vis = get_display(text)
+        d.text((W - 60 - d.textlength(vis, font=f), y), vis, font=f, fill=fill, stroke_width=2, stroke_fill=(0, 0, 0, 160))
+
+    right("ספר שמע · עומדים על הרגליים", small, 110, (255, 214, 140, 255))
+    y = 170
+    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
+    for line in wrap_rtl(d, t, big, 640)[:3]:
+        right(line, big, y, (255, 255, 255, 255))
+        y += 72
+    right("רם שמריהו מנשה", small, y + 20, (230, 230, 230, 255))
+    img.save(path)
+
+
 def make_full_video(ep, idx):
-    """סרטון ארוך ליוטיוב: הכריכה וכל הפרק."""
+    """סרטון ארוך ליוטיוב: הכריכה, כותרת וגל קול לאורך כל הפרק."""
     OUT.mkdir(exist_ok=True)
     stem = f"full_{idx:03d}"
-    audio, cover, mp4 = OUT / f"{stem}.mp3", OUT / f"{stem}.jpg", OUT / f"{stem}.mp4"
+    audio, cover, ov, mp4 = OUT / f"{stem}.mp3", OUT / f"{stem}.jpg", OUT / f"{stem}_ov.png", OUT / f"{stem}.mp4"
     if mp4.exists():
         return mp4
-    audio.write_bytes(http(ep["audio"], timeout=300))
-    cover.write_bytes(http(ep["image"]) if ep["image"] else (ROOT / "cover.jpg").read_bytes())
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "1", "-i", str(cover), "-i", str(audio),
-                    "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p",
-                    "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-r", "1",
+    audio.write_bytes(http(ep["audio"], timeout=600))
+    cover.write_bytes((ROOT / "cover.jpg").read_bytes())
+    overlay_wide(ep["title"], ov)
+    flt = ("[1:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=30:5,eq=brightness=-0.3[bg];"
+           "[1:v]scale=420:420[fg];"
+           "[0:a]showwaves=s=1160x150:mode=cline:draw=full:scale=sqrt:colors=#FFD68C:rate=15,format=rgba[wave];"
+           "[bg][fg]overlay=60:90[a];[a][2:v]overlay=0:0[b];[b][wave]overlay=60:545,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-loop", "1", "-i", str(cover),
+                    "-loop", "1", "-i", str(ov), "-filter_complex", flt, "-map", "[v]", "-map", "0:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-r", "15",
                     "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(mp4)],
                    check=True)
-    audio.unlink(missing_ok=True)
+    for f in (audio, ov):
+        f.unlink(missing_ok=True)
     return mp4
 
 
