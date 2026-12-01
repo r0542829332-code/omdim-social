@@ -28,6 +28,8 @@ IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
 YT_CID = os.environ.get("YT_CLIENT_ID", "").strip()
 YT_SECRET = os.environ.get("YT_CLIENT_SECRET", "").strip()
 YT_REFRESH = os.environ.get("YT_REFRESH_TOKEN", "").strip()
+YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()  # מפתח לקריאה בלבד של נתונים ציבוריים
+YT_CHANNEL = "UCp42msKfLL-Tm70Fm-X0PCQ"
 
 FIELDS = [
     "date", "fb_followers", "fb_post_impressions_28d", "fb_video_views_28d",
@@ -86,6 +88,10 @@ def ig_total(metric):
 
 
 def yt_stats():
+    if YT_API_KEY:
+        d = get("https://www.googleapis.com/youtube/v3/channels",
+                {"part": "statistics", "id": YT_CHANNEL, "key": YT_API_KEY})
+        return d["items"][0]["statistics"]
     body = urllib.parse.urlencode({"client_id": YT_CID, "client_secret": YT_SECRET,
                                    "refresh_token": YT_REFRESH, "grant_type": "refresh_token"}).encode()
     tok = get("https://oauth2.googleapis.com/token", data=body)["access_token"]
@@ -133,7 +139,7 @@ def main():
         row["ig_reach_28d"] = safe("ig_reach", lambda: ig_total("reach"))
         row["ig_views_28d"] = safe("ig_views", lambda: ig_total("views"))
 
-    if YT_CID and YT_REFRESH:
+    if YT_API_KEY or (YT_CID and YT_REFRESH):
         s = safe("youtube", yt_stats) or {}
         row["yt_subscribers"] = s.get("subscriberCount", "")
         row["yt_views_total"] = s.get("viewCount", "")
