@@ -98,7 +98,7 @@ def cmd_run(guids):
 
 
 PAGE = """<!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<html lang="he" dir="rtl"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
