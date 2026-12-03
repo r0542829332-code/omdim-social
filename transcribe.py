@@ -108,7 +108,7 @@ PAGE = """<!DOCTYPE html>
 .note{{color:#5b6b61;font-size:16px}}li{{margin:6px 0}}audio{{width:100%}}</style></head>
 <body><div class="wrap">{body}
 <p class="note">התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>
-<p class="note"><a href="{home}">לדף הבית של "עומדים על הרגליים"</a></p></div></body></html>
+<p class="note"><a href="{home}">לדף הבית של "עומדים על הרגליים"</a> · <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">לספר המודפס בבוקפוד</a> · <a href="https://open.spotify.com/playlist/5VSE3M9XYJgpyexes8HXko">להאזנה בספוטיפיי</a></p></div></body></html>
 """
 
 
@@ -136,7 +136,19 @@ def cmd_index():
             + (f"<ol>{''.join(rows)}</ol>" if rows else "<p>התמלולים בדרך.</p>"))
     (OUT / "index.html").write_text(PAGE.format(title="תמלולים – עומדים על הרגליים", desc="תמלולים של מפגשי התרגול בספר השמע עומדים על הרגליים.",
                                                 canon=f"{HOME}transcripts/", body=body, home=HOME), encoding="utf-8")
+    write_sitemap()
     print(f"דפי תמלול: {len(rows)}")
+
+
+def write_sitemap():
+    """מפת אתר ו-robots.txt, כדי שגוגל ימצא את דף הבית ואת כל דפי התמלול."""
+    import datetime
+    docs = ROOT / "docs"
+    today = datetime.date.today().isoformat()
+    urls = [HOME, f"{HOME}transcripts/"] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
+    body = "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n", encoding="utf-8")
+    (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
