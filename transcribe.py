@@ -145,7 +145,7 @@ def write_sitemap():
     import datetime
     docs = ROOT / "docs"
     today = datetime.date.today().isoformat()
-    urls = [HOME, f"{HOME}transcripts/"] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
+    urls = [HOME, f"{HOME}links/", f"{HOME}transcripts/"] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
     body = "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n", encoding="utf-8")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n", encoding="utf-8")
