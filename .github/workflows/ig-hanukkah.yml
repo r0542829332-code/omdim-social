@@ -1,0 +1,53 @@
+name: חנוכה באינסטגרם
+
+# יצירת תמונות עם Gemini (ידנית) ופוסט חנוכה אחד ביום באינסטגרם, 6–12.12.2026. ביקש רם 3.12.2026.
+on:
+  schedule:
+    - cron: "41 17 * * *"   # 19:41 שעון ישראל; GitHub עלול לאחר, הפוסט נבחר לפי התאריך
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "images = יצירת תמונות, publish = פרסום הפוסט של היום"
+        default: "images"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-hanukkah
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: יצירת תמונות עם Gemini
+        if: ${{ github.event.inputs.mode == 'images' }}
+        run: python ig_hanukkah/make_images.py
+      - name: העלאת התמונות לכתובת ציבורית
+        run: |
+          mkdir -p up
+          for f in ig_hanukkah/*.jpg; do [ -e "$f" ] && cp "$f" "up/hanukkah_$(basename $f)"; done
+          ls up/*.jpg >/dev/null 2>&1 && gh release upload media up/*.jpg --clobber || echo "אין תמונות"
+      - name: פרסום הפוסט של היום
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.mode == 'publish' }}
+        run: pip install -q python-bidi==0.6.6 Pillow==11.1.0 && python ig_hanukkah/publish.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add ig_hanukkah state.json
+          git diff --cached --quiet || (git commit -m "חנוכה באינסטגרם" && git pull --rebase -q && git push)
