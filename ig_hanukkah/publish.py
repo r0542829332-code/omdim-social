@@ -13,6 +13,8 @@ done = state.setdefault("ig_hanukkah", [])
 for p in json.loads((D / "posts.json").read_text(encoding="utf-8")):
     if p["date"] != today or p["date"] in done:
         continue
+    if not (D / p["img"]).exists():
+        print("אין עדיין תמונה לפוסט של היום - מדלג"); continue
     url = f"{post.PUBLIC_BASE}/hanukkah_{p['img']}"
     c = post.graph_post(f"{post.IG_USER_ID}/media", {"image_url": url, "caption": p["caption"] + TAIL})
     for _ in range(30):
