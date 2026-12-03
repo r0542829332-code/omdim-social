@@ -46,6 +46,4 @@ jobs:
           sleep 60  # זמן לעדכון GitHub Pages
           curl -s -A "omdim-social-feed/1.0 (+https://r0542829332-code.github.io/omdim-social/)" \
             "https://api.podcastindex.org/api/1.0/hub/pubnotify?url=https://r0542829332-code.github.io/omdim-social/feed.xml"
-      - name: הפעלת הפרסום בפייסבוק ובאינסטגרם
-        if: ${{ github.event.inputs.mode != 'import' && github.event.inputs.mode != 'build' }}
-        run: gh workflow run post.yml -f mode=publish
+      # הפרסום בפייסבוק ובאינסטגרם רץ רק פעם ביום (post.yml, 18:17), פרק אחד בכל פעם. ביקש רם 3.12.2026.
