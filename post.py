@@ -374,6 +374,14 @@ def main():
             sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
     todo = todo[:MAX_PER_RUN]
+    # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
+    import datetime as _dt
+    _today = (_dt.datetime.utcnow() + _dt.timedelta(hours=2)).date().isoformat()
+    if mode == "publish" and state.get("last_post_date") == _today:
+        log("כבר פורסם פוסט היום - מדלג")
+        todo = []
+    elif mode == "publish" and todo:
+        state["last_post_date"] = _today
     if not todo:
         log("אין פרקים חדשים לסרטונים קצרים")
     errors = []
