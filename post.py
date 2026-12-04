@@ -50,6 +50,16 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
+ZCHUT = "זכות, לא בושה"
+
+
+def book_name(title):
+    return ZCHUT if title.startswith(ZCHUT) else "עומדים על הרגליים"
+
+
+def strip_book(title):
+    return re.sub(r"^(עומדים על הרגליים|זכות, לא בושה)\s*[–-]\s*", "", title)
+
 GRAPH = "https://graph.facebook.com/v21.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0"
 
@@ -136,13 +146,17 @@ def read_feed():
     book = set()
     db = ROOT / "episodes.json"
     if db.exists():
-        book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") == "omdim"}
+        book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") in ("omdim", "zchut")}
     return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])]
 
 
 # ---------- 2. כיתוב ----------
 def caption_for(ep):
     link = ep["link"] or SHOW_URL
+    if ep["title"].startswith(ZCHUT):  # ספר השמע "זכות, לא בושה" (סל שיקום) - כיתוב קבוע, בלי Gemini
+        return (f"🎧 פרק חדש בספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\"\n{strip_book(ep['title'])}\n\n"
+                f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n📖 הספר המלא לקריאה חינם: https://r0542829332-code.github.io/omdim-social/zchut/\n\n"
+                "המידע כללי ואינו ייעוץ רפואי או משפטי. במצוקה רגשית: ער\"ן 1201.\n\n#סל_שיקום #בריאות_הנפש #זכויות #שיקום_בקהילה #זכות_לא_בושה")
     base_tags = "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #בריאות #גיל_הזהב #הליכה_בטוחה"
     if GEMINI_KEY:
         prompt = (
@@ -200,8 +214,8 @@ def overlay_png(title, path):
         w = d.textlength(vis, font=font)
         d.text(((W - w) / 2, y), vis, font=font, fill=fill, stroke_width=3, stroke_fill=(0, 0, 0, 180))
 
-    center("ספר שמע · עומדים על הרגליים", f_small, 150, (255, 214, 140, 255))
-    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
+    center(f"ספר שמע · {book_name(title)}", f_small, 150, (255, 214, 140, 255))
+    t = strip_book(title)
     y = 250
     for line in wrap_rtl(d, t, f_big, W - 140)[:3]:
         center(line, f_big, y)
@@ -254,9 +268,9 @@ def overlay_wide(title, path):
         vis = get_display(text)
         d.text((W - 60 - d.textlength(vis, font=f), y), vis, font=f, fill=fill, stroke_width=2, stroke_fill=(0, 0, 0, 160))
 
-    right("ספר שמע · עומדים על הרגליים", small, 110, (255, 214, 140, 255))
+    right(f"ספר שמע · {book_name(title)}", small, 110, (255, 214, 140, 255))
     y = 170
-    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
+    t = strip_book(title)
     for line in wrap_rtl(d, t, big, 640)[:3]:
         right(line, big, y, (255, 255, 255, 255))
         y += 72
@@ -334,11 +348,12 @@ def yt_access_token():
 
 def post_youtube(mp4, title, caption, full=False):
     tok = yt_access_token()
-    t = re.sub(r"^עומדים על הרגליים\s*[–-]\s*", "", title)
-    yt_title = f"{t} | עומדים על הרגליים – ספר שמע מלא" if full else f"{t} | עומדים על הרגליים #Shorts"
+    t = strip_book(title)
+    bn = book_name(title)
+    yt_title = f"{t} | {bn} – ספר שמע מלא" if full else f"{t} | {bn} #Shorts"
     meta = {"snippet": {"title": yt_title[:100],
                         "description": caption[:4900], "categoryId": "26",
-                        "defaultLanguage": "he", "tags": ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"]},
+                        "defaultLanguage": "he", "tags": (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     data = mp4.read_bytes()
     req = urllib.request.Request(
@@ -373,7 +388,14 @@ def main():
         if not targets:
             sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
+    # חלוקה שווה בין שני הספרים (ביקש רם 4.12.2026): לסירוגין - פעם "עומדים", פעם "זכות, לא בושה"
+    zz = [e for e in todo if e["title"].startswith(ZCHUT)]; oo = [e for e in todo if not e["title"].startswith(ZCHUT)]
+    if zz and oo:
+        first, second = (zz, oo) if state.get("last_book") != "zchut" else (oo, zz)
+        todo = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
     todo = todo[:MAX_PER_RUN]
+    if todo and mode == "publish":
+        state["last_book"] = "zchut" if todo[0]["title"].startswith(ZCHUT) else "omdim"
     # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
     import datetime as _dt
     _today = (_dt.datetime.utcnow() + _dt.timedelta(hours=2)).date().isoformat()

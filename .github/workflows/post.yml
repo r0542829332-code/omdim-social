@@ -38,6 +38,7 @@ jobs:
       PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -195,6 +195,24 @@ def cmd_add():
             log("חסר קובץ שמע עבור", meta.name)
             continue
         # GUID קבוע לפי מספר המפגש: גם אם אותו מפגש נשלח פעמיים, הוא לא ייכנס פעמיים
+        if m.get("book") == "zchut":  # ספר השמע "זכות, לא בושה" (ביקש רם 4.12.2026: באותו ערוץ)
+            guid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"zchut/{m['n']}"))
+            if guid in have:
+                log("כבר בפיד:", m["title"]); continue
+            name = f"zchut_{int(m['n']):02d}.mp3"
+            dst = WORK / name
+            WORK.mkdir(exist_ok=True)
+            dst.write_bytes(mp3.read_bytes())
+            files.append(dst)
+            db["items"].append({
+                "guid": guid, "title": m["title"], "description": m["description"],
+                "season": 3, "episode": int(m["n"]), "book": "zchut",
+                "pubDate": email.utils.formatdate(time.time() + len(added), usegmt=True),
+                "audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size,
+                "duration": duration_of(dst), "image": db["channel"].get("episode_image", ""),
+                "episodeType": "full"})
+            have.add(guid); added.append(m["title"])
+            continue
         guid = m.get("guid") or str(uuid.uuid5(uuid.NAMESPACE_URL, f"omdim/{m['section']}/{m.get('part', 0)}"))
         if guid in have:
             log("כבר בפיד:", m["title"])

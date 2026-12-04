@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       FEED_URL: https://r0542829332-code.github.io/omdim-social/feed.xml
     steps:
       - uses: actions/checkout@v4

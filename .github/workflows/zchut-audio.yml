@@ -1,0 +1,49 @@
+name: ספר שמע – זכות, לא בושה (הכנה והקראה)
+
+# כל יום 10:07 שעון ישראל (לפני ההקראה של "עומדים על הרגליים" ב-11:23):
+# 1) מכין את החלק הבא לאישור של רם (את המייל שולחת המשימה היומית של Claude).
+# 2) מקריא את החלק שרם אישר - עד 5 בקשות הקראה ביום (חצי מהמכסה; החצי השני ל"עומדים על הרגליים").
+# 3) חלק שהוקרא במלואו נכנס לפיד (ספוטיפיי), ומשם לפוסט היומי ברשתות.
+on:
+  schedule:
+    - cron: "7 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: zchut-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      TTS_MAX_CALLS: "5"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: הכנת החלק הבא לאישור
+        run: python zchut/audio/zchut_audio.py prepare
+      - name: הקראה
+        continue-on-error: true
+        run: python zchut/audio/zchut_audio.py tts
+      - name: שמירה ושליחה לפיד
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add zchut/audio/status.json zchut/audio/text incoming 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "זכות, לא בושה – ספר שמע"
+            git pull --rebase -q && git push
+            if ls incoming/zchut_*.json >/dev/null 2>&1; then gh workflow run feed.yml -f mode=add || true; fi
+          fi

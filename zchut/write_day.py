@@ -60,6 +60,15 @@ def main():
     rules = plan.split("## רשימת הפרקים")[0]
     prev = content[content.rfind("# פרק"):content.find("# אחרית דבר")][:6000]
     toc = "\n".join(l for l in content.splitlines() if l.startswith("# "))
+    # סיפורים אמיתיים שרם שלח במייל (המשימה היומית של Claude שומרת אותם כאן). כל סיפור: "## סיפור N" ואחריו הטקסט של רם.
+    inbox = D / "stories_inbox.md"
+    used = json.loads((D / "stories_used.json").read_text(encoding="utf-8")) if (D / "stories_used.json").exists() else []
+    stories = ""
+    if inbox.exists():
+        for block in re.split(r"^## ", inbox.read_text(encoding="utf-8"), flags=re.M)[1:]:
+            sid = block.splitlines()[0].strip()
+            if sid not in used:
+                stories += f"[{sid}]\n{block.split(chr(10), 1)[-1].strip()}\n\n"
 
     # ---- שלב 1: כתיבה ----
     p1 = (f"אתה כותב פרק חדש בספר העברי \"זכות, לא בושה – המדריך הפשוט לסל שיקום\" מאת רם שמריהו מנשה.\n\n{rules}\n"
@@ -67,7 +76,11 @@ def main():
           f"המשימה: כתוב את \"{target}\" – כ-1,800 עד 2,200 מילים.\n"
           "חפש בגוגל ובדוק כל עובדה רק באתרים רשמיים: gov.il, health.gov.il, me.health.gov.il, btl.gov.il, kolzchut.org.il, "
           "mevaker.gov.il, main.knesset.gov.il. אל תכתוב סכום, אחוז, מספר ימים או תנאי זכאות שלא מצאת במקור רשמי.\n"
-          "פלט: רק טקסט הפרק בתחביר של הקובץ. שורה ראשונה בדיוק: \"# " + target.split(" – ")[0] + " – ...\" (כותרת קצרה). "
+          "סיפורים (ביקש רם 4.12.2026): שלב בפרק סיפור אחד להמחשה, בשם בדוי, עם הכותרת \"## סיפור להמחשה: ...\" ושורה אחרונה \"מה לומדים מזה:\". "
+          "בלי פרטים על אנשים אמיתיים ובלי עובדות שלא נבדקו.\n"
+          + (f"בנוסף, אלה סיפורים אמיתיים שרם עצמו כתב. אם אחד מהם מתאים לנושא הפרק, שלב אותו תחת \"## מהניסיון של רם\", "
+             f"בגוף ראשון, נאמן לגמרי למה שרם כתב (מותר רק לתקן ניסוח ופיסוק, אסור להוסיף פרטים), וכתוב בסוף הפלט שורה \"@@סיפור: <המזהה>\".\n{stories}\n" if stories else "")
+          + "פלט: רק טקסט הפרק בתחביר של הקובץ. שורה ראשונה בדיוק: \"# " + target.split(" – ")[0] + " – ...\" (כותרת קצרה). "
           "אחרי הפרק, שורה \"@@מקורות\" ואחריה רשימת המקורות שבהם השתמשת, כל אחד בשורה: \"- שם האתר: שם העמוד\".")
     draft, s1 = gemini(p1)
     if not draft or not draft.lstrip().startswith("# פרק"):
@@ -89,6 +102,8 @@ def main():
     if checked.startswith("@@בדיקה"):
         report, checked = checked.split("\n", 1)
     checked = checked[checked.find("# פרק"):]
+    used_sid = re.findall(r"@@סיפור:\s*(.+)", draft + "\n" + checked)
+    checked = re.sub(r"^@@סיפור:.*$", "", checked, flags=re.M)
     chapter, _, srcs = checked.partition("@@מקורות")
     chapter = re.sub(r"\n{3,}", "\n\n", chapter.strip())
     if "> צעד קטן להיום" not in chapter:
@@ -104,6 +119,8 @@ def main():
     if src_lines:
         content = content.rstrip("\n") + "\n" + "\n".join(src_lines) + "\n"
     (D / "content.txt").write_text(content, encoding="utf-8")
+    if used_sid:
+        (D / "stories_used.json").write_text(json.dumps(used + [x.strip().strip("[]") for x in used_sid], ensure_ascii=False), encoding="utf-8")
     title = chapter.splitlines()[0][2:].strip()
     (D / "today.json").write_text(json.dumps({"date": TODAY.isoformat(), "title": title, "words": words,
                                                  "check": report.replace("@@בדיקה:", "").strip(),
