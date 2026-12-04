@@ -37,6 +37,7 @@ jobs:
       SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
       GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,6 +60,10 @@ jobs:
         if: ${{ github.event.inputs.mode != 'make' }}
         continue-on-error: true
         run: python playlist.py
+      - name: פרסום בערוץ הטלגרם (פרק אחד ביום)
+        if: ${{ github.event.inputs.mode != 'make' }}
+        continue-on-error: true
+        run: python telegram_post.py
       - name: שמירת מצב
         if: always()
         run: |
