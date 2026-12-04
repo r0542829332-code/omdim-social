@@ -36,7 +36,24 @@ def pick(state):
     return None, None, None
 
 
+def check():
+    """בדיקה בלבד, בלי לפרסם: האם המפתחות עובדים."""
+    if TH:
+        try:
+            with urllib.request.urlopen(f"https://graph.threads.net/v1.0/me?fields=username&access_token={TH}", timeout=30) as r:
+                print("Threads: המפתח תקין, החשבון:", json.loads(r.read()).get("username"))
+        except urllib.error.HTTPError as e:
+            print("Threads: המפתח לא עובד:", e.read().decode("utf-8", "ignore")[:200])
+    else:
+        print("Threads: אין מפתח THREADS_TOKEN")
+    if TG:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{TG}/getMe", timeout=30) as r:
+            print("טלגרם: תקין" if json.loads(r.read()).get("ok") else "טלגרם: לא תקין")
+
+
 def main():
+    if os.environ.get("CHECK_ONLY"):
+        return check()
     state = post.load_state()
     key, it, f = pick(state)
     if not key:
