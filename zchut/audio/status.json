@@ -2,10 +2,14 @@
  "parts": {
   "01": {
    "title": "פתח דבר: למה יש לך טלפון נייד?",
-   "status": "approved",
+   "status": "done",
    "emailed_at": "2026-12-04",
    "thread": "1a242f8821daf092",
    "approved_at": "2026-12-04"
+  },
+  "02": {
+   "title": "פרק 1: מה זה סל שיקום, ולמי מגיע",
+   "status": "pending"
   }
  }
 }
