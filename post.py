@@ -234,8 +234,14 @@ def make_video(ep, idx):
     audio.write_bytes(http(ep["audio"], timeout=300))
     cover.write_bytes(http(ep["image"]) if ep["image"] else (ROOT / "cover.jpg").read_bytes())
     overlay_png(ep["title"], ov)
+    # רקע מ-Gemini (נוצר פעם בשבוע דרך המנוי של רם ונשמר ב-backgrounds/<ספר>/). אם אין - הכריכה המטושטשת.
+    bgdir = ROOT / "backgrounds" / ("zchut" if ep["title"].startswith(ZCHUT) else "omdim")
+    bgs = sorted(bgdir.glob("*.jpg")) if bgdir.exists() else []
+    bg_in = str(bgs[idx % len(bgs)]) if bgs else str(cover)
+    bg_f = ("[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.18[bg];" if bgs else
+            "[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];")
     flt = (
-        "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];"
+        bg_f +
         "[1:v]scale=820:820[fg];"
         "[0:a]showwaves=s=900x240:mode=cline:draw=full:scale=sqrt:colors=#FFD68C:rate=30,format=rgba[wave];"
         "[bg][fg]overlay=(W-w)/2:560[a];"
@@ -244,7 +250,7 @@ def make_video(ep, idx):
     )
     cmd = ["ffmpeg", "-y", "-v", "error",
            "-ss", str(CLIP_START), "-t", str(CLIP_SECONDS), "-i", str(audio),
-           "-loop", "1", "-i", str(cover), "-loop", "1", "-i", str(ov),
+           "-loop", "1", "-i", str(cover), "-loop", "1", "-i", str(ov), "-loop", "1", "-i", bg_in,
            "-filter_complex", flt, "-map", "[v]", "-map", "0:a",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
