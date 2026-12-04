@@ -1,0 +1,62 @@
+name: כתיבה יומית – זכות, לא בושה (Gemini)
+
+# כל בוקר: Gemini כותב פרק חדש עם חיפוש במקורות רשמיים, ואז בודק כל טענה על זכויות מול מקור רשמי.
+# אחר כך: Word ו-PDF חדשים (בקישור קבוע), ועמוד הספר החינמי באתר מתעדכן.
+on:
+  schedule:
+    - cron: "43 3 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "לכתוב גם אם כבר נכתב פרק היום (1 = כן)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zchut
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      FORCE: ${{ github.event.inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: כתיבת פרק ובדיקת זכויות
+        id: w
+        run: |
+          python zchut/write_day.py
+          [ -f zchut/today.json ] && echo "new=1" >> "$GITHUB_OUTPUT" || true
+      - name: בניית Word ו-PDF
+        if: steps.w.outputs.new == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-writer poppler-utils fontconfig >/dev/null
+          pip install -q python-docx
+          cd zchut && python make.py | tee make.log
+          P=$(grep -o "PAGES [0-9]*" make.log | cut -d' ' -f2)
+          python write_day.py log "$P"
+          gh release view zchut >/dev/null 2>&1 || gh release create zchut --title "זכות, לא בושה" --notes "הגרסה העדכנית של הספר"
+          cp book.docx "zchut-latest.docx"; cp book.pdf "zchut-latest.pdf"
+          gh release upload zchut zchut-latest.docx zchut-latest.pdf --clobber
+      - name: עמוד הספר החינמי באתר
+        if: always()
+        run: |
+          mkdir -p docs/zchut
+          python zchut/site.py zchut/content.txt docs/zchut/index.html zchut/site_tpl.html
+      - name: שמירה
+        if: always()
+        run: |
+          rm -f zchut/today.json
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add zchut/content.txt zchut/plan.md zchut/status.json docs/zchut 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "זכות, לא בושה – פרק חדש" && git pull --rebase -q && git push)

@@ -1,0 +1,81 @@
+<title>זכות, לא בושה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm, trustworthy free guide
+   IDEA a printed public-service handbook you are handed at a clinic, opened to read
+   PICTURE the cover band: a large doorway shape opening onto light, title beside it
+   COLOUR warm paper white, deep green ink #0f4d3f leading, sun yellow #f2b632 accent
+   TYPE Frank Ruhl Libre for titles + Assistant for text
+   LAYOUT cover band full width; then contents column beside reading column on wide screens, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#101614);--ink:light-dark(#1c2421,#e7ece9);--soft:light-dark(#5a6662,#a8b4af);--green:light-dark(#0f4d3f,#5fc0a2);--deep:light-dark(#0f4d3f,#0c2b24);--sun:#f2b632;--panel:light-dark(#eef3ef,#17211e);--line:light-dark(#d5ddd8,#2a3733)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 Assistant,Arial,sans-serif;overflow-x:clip;margin:0}
+.cover{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.cover h1{font:900 clamp(40px,6vw,68px)/1.05 "Frank Ruhl Libre",serif;margin:0 0 12px;letter-spacing:-.01em}
+.sub{font-size:21px;margin:0 0 18px;color:#d8ece5}
+.by{font-size:17px;margin:0 0 22px;color:#fff}
+.note{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 14px;font-size:15px;color:#eef7f3}
+.door{width:100%;max-width:340px;justify-self:center}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-block:40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:15px;line-height:1.45}
+nav h2{font:700 18px "Frank Ruhl Libre",serif;margin:0 0 10px;color:var(--green)}
+nav ol{list-style:none;margin:0;padding:0}
+nav li{border-bottom:1px solid var(--line)}
+nav a{display:block;padding:8px 2px;color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--green);text-decoration:underline}
+main{max-width:720px}
+.ch{padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line);scroll-margin-top:16px}
+.ch h2{font:700 clamp(28px,3.6vw,38px)/1.15 "Frank Ruhl Libre",serif;color:var(--green);margin:0 0 18px}
+h3{font:700 22px/1.3 "Frank Ruhl Libre",serif;margin:30px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-inline-start:24px}
+li{margin-bottom:6px}
+b{font-weight:700}
+.box{background:var(--panel);border-inline-start:5px solid var(--sun);border-radius:8px;padding:14px 18px;margin:18px 0}
+.box p:last-child{margin:0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-weight:700}
+footer{background:var(--panel);padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));font-size:15px}
+footer div{max-width:1180px;margin:0 auto}
+details.mtoc{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:24px}nav{display:none}details.mtoc{display:block;background:var(--panel);border-radius:10px;padding:10px 14px;margin-bottom:24px}details.mtoc summary{font-weight:700;cursor:pointer;min-height:32px}details.mtoc ol{list-style:none;padding:0;margin:8px 0 0}details.mtoc a{display:block;padding:7px 0;color:var(--ink)}}
+@media(max-width:640px){.cin{grid-template-columns:minmax(0,1fr);gap:20px}.door{max-width:180px;grid-row:1}body{font-size:16.5px}table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+<header class="cover" dir="rtl">
+<div class="cin">
+<div>
+<h1>זכות, לא בושה</h1>
+<p class="sub">המדריך הפשוט לסל שיקום</p>
+<p class="by">מאת רם שמריהו מנשה</p>
+<p class="note">מהדורה בכתיבה: %%CH%% פרקים עד עכשיו. הספר מתעדכן כשנוספים פרקים, והקריאה בו חינם.</p>
+</div>
+<svg class="door" viewBox="0 0 300 360" role="img" aria-label="דלת פתוחה אל האור">
+<defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f2b632"/></linearGradient></defs>
+<rect x="40" y="20" width="220" height="320" rx="110" fill="#0a3a2f"/>
+<path d="M60 340V130a90 90 0 0 1 180 0v210z" fill="url(#lt)"/>
+<path d="M60 340V130a90 90 0 0 1 60-85v295z" fill="#1d6b57"/>
+<circle cx="108" cy="200" r="6" fill="#f2b632"/>
+<path d="M150 340l40-120 30 0 -10 120z" fill="#fff4cf" opacity=".55"/>
+<g fill="#0a3a2f"><circle cx="196" cy="196" r="13"/><path d="M180 214h32l6 70h-12l-3 56h-14l-3-56h-12z"/></g>
+<rect x="20" y="338" width="260" height="8" rx="4" fill="#f2b632"/>
+</svg>
+</div>
+</header>
+<div class="wrap" dir="rtl">
+<nav aria-label="תוכן העניינים"><h2>תוכן העניינים</h2><ol>%%TOC%%</ol></nav>
+<main>
+<details class="mtoc"><summary>תוכן העניינים</summary><ol>%%TOC%%</ol></details>
+%%BODY%%
+</main>
+</div>
+<footer dir="rtl"><div>
+<p><b>חשוב לדעת:</b> הספר הוא מידע כללי ולא ייעוץ רפואי או משפטי. כללים ומחירים משתנים, ולכן כדאי לבדוק כל פרט מול הגורם המוסמך או מול עובד סוציאלי. במצוקה רגשית אפשר להתקשר לער"ן בטלפון 1201.</p>
+<p>© רם שמריהו מנשה. הקריאה חינם. מותר לשתף את הקישור.</p>
+</div></footer>
