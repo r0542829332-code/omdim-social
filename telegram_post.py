@@ -3,7 +3,7 @@
 - מפרסם רק בערוץ של רם (הבוט מנהל עם הרשאת הודעות בלבד) - לפי תנאי השימוש של טלגרם.
 - שומר ב-state.json (מפתח telegram) מה פורסם, כדי לא לפרסם פעמיים.
 """
-import html, json, os, sys, urllib.request, urllib.parse
+import html, json, os, sys, urllib.error, urllib.request, urllib.parse
 import post
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -14,13 +14,18 @@ MAX = int(os.environ.get("TG_MAX_PER_RUN", "1"))
 
 def tg(method, **params):
     data = urllib.parse.urlencode(params).encode()
-    with urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, timeout=30) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b"{}") or {"ok": False, "code": e.code}
 
 
 def main():
     if not TOKEN:
         print("אין TELEGRAM_BOT_TOKEN - מדלג על טלגרם"); return
+    me = tg("getMe")
+    print("בוט:", me.get("result", {}).get("username") if me.get("ok") else me)
     state = post.load_state()
     done = set(state.get("telegram", []))
     todo = [e for e in post.read_feed() if e["guid"] not in done][:MAX]
