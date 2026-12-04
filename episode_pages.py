@@ -19,17 +19,17 @@ def gemini(prompt):
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"responseMimeType": "application/json"}}).encode()
     for model in MODELS:
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     data=body, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=45) as r:
                     j = json.loads(r.read())
                 return json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
             except Exception as e:
                 print(f"Gemini ({model}) ניסיון {attempt + 1} נכשל:", str(e)[:200])
-                time.sleep(8 * (attempt + 1))
+                time.sleep(5)
     return None
 
 
@@ -37,7 +37,7 @@ def cmd_summarize(n="10"):
     import transcribe
     if not KEY:
         print("אין GEMINI_API_KEY - מדלג"); return
-    done = 0
+    done = fails = 0
     for it in transcribe.items():
         txt, js = OUT / f"{it['guid']}.txt", OUT / f"{it['guid']}.summary.json"
         if js.exists() or not txt.exists():
@@ -56,9 +56,12 @@ def cmd_summarize(n="10"):
             f"כותרת: {it['title']}\nתמלול:\n{text[:12000]}")
         res = gemini(prompt)
         if not isinstance(res, dict) or not res.get("summary"):
-            print("לא התקבל סיכום עבור", it["title"]); continue
+            print("לא התקבל סיכום עבור", it["title"], flush=True); fails += 1
+            if fails >= 3:
+                print("Gemini לא עונה - עוצר להיום", flush=True); break
+            continue
         js.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-        print("סיכום:", it["title"]); done += 1
+        print("סיכום:", it["title"], flush=True); done += 1
         if done >= int(n):
             break
         time.sleep(5)

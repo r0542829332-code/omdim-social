@@ -12,7 +12,7 @@ on:
     inputs:
       n:
         description: "כמה סיכומים לכתוב בריצה"
-        default: "60"
+        default: "20"
 
 permissions:
   contents: write
@@ -34,12 +34,17 @@ jobs:
           python-version: "3.12"
       - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
       - name: סיכומים עם Gemini
+        timeout-minutes: 30
+        continue-on-error: true
         run: python episode_pages.py summarize ${{ github.event.inputs.n || '20' }}
       - name: עמודי פרקים ומפת אתר
+        if: always()
         run: python transcribe.py index
       - name: פינים ופיד לפינטרסט
+        if: always()
         run: python episode_pages.py pins
       - name: שמירה
+        if: always()
         run: |
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
