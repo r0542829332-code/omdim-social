@@ -2,7 +2,9 @@
  "parts": {
   "01": {
    "title": "פתח דבר: למה יש לך טלפון נייד?",
-   "status": "pending"
+   "status": "emailed",
+   "emailed_at": "2026-12-04",
+   "thread": "1a242f8821daf092"
   }
  }
 }
