@@ -1,0 +1,47 @@
+name: בדיקה שבועית שהכל עובד
+
+# כל יום ראשון בבוקר. אם משהו לא עובד - נפתח Issue ב-GitHub, ו-GitHub שולח עליו מייל לרם.
+on:
+  schedule:
+    - cron: "37 5 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      R: ${{ github.repository }}
+    steps:
+      - name: בדיקות
+        run: |
+          H=https://r0542829332-code.github.io/omdim-social
+          bad=""
+          for u in "$H/" "$H/links/" "$H/book-production/" "$H/feed.xml" "$H/sitemap.xml" "$H/pins.xml" "$H/transcripts/" \
+                   "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob" "https://t.me/omdim_al_haraglayim"; do
+            c=$(curl -s -o /dev/null -L -w "%{http_code}" "$u"); [ "$c" = "200" ] || bad="$bad\n- הדף לא נפתח ($c): $u"
+          done
+          n=$(curl -s "$H/feed.xml" | grep -c "<item>"); [ "$n" -gt 0 ] || bad="$bad\n- בפיד אין פרקים"
+          last=$(curl -s "$H/feed.xml" | grep -o "<pubDate>[^<]*" | head -1 | cut -c10-)
+          age=$(( ( $(date +%s) - $(date -d "$last" +%s 2>/dev/null || date +%s) ) / 86400 ))
+          [ "$age" -le 7 ] || bad="$bad\n- לא עלה פרק חדש לפודקאסט כבר $age ימים"
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe" | grep -q '"ok":true' || bad="$bad\n- הבוט של טלגרם לא עונה (צריך מפתח חדש)"
+          fi
+          for wf in post.yml feed.yml telegram.yml episode-pages.yml; do
+            res=$(gh api "repos/$R/actions/workflows/$wf/runs?per_page=5&status=completed" --jq '[.workflow_runs[].conclusion] | map(select(.=="failure")) | length' 2>/dev/null || echo 0)
+            [ "$res" -lt 3 ] || bad="$bad\n- הפעולה $wf נכשלה $res פעמים מתוך 5 האחרונות"
+          done
+          if [ -n "$bad" ]; then
+            printf "נמצאו דברים לתיקון בבדיקה השבועית:\n$bad\n\nאפשר להעביר את ההודעה הזו ל-Claude והוא יתקן." > body.txt
+            gh issue create -R "$R" --title "בדיקה שבועית: יש מה לתקן ($(date +%d.%m))" --body-file body.txt
+            cat body.txt
+          else
+            echo "הכל תקין"
+          fi

@@ -103,6 +103,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
+<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{home}og.jpg"><meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary_large_image">{head}
 <style>body{{margin:0;font-family:Heebo,Arial,sans-serif;background:#f7f4ee;color:#1f2a24;line-height:1.75;font-size:19px}}
 .wrap{{max-width:760px;margin:0 auto;padding:24px 16px 60px}}a{{color:#2f6b4f}}h1{{font-size:28px;line-height:1.3}}
 .note{{color:#5b6b61;font-size:16px}}li{{margin:6px 0}}audio{{width:100%}}</style></head>
@@ -122,20 +123,41 @@ def cmd_index():
         e = html.escape
         paras = "".join(f"<p>{e(l)}</p>" for l in txt.read_text(encoding="utf-8").splitlines() if l.strip())
         name = f"{it['guid']}.html"
-        body = (f"<h1>תמלול: {e(it['title'])}</h1>"
+        sj = OUT / f"{it['guid']}.summary.json"
+        sm = json.loads(sj.read_text(encoding="utf-8")) if sj.exists() else {}
+        extra, head, desc = "", "", f"תמלול מלא של {it['title']} מתוך ספר השמע עומדים על הרגליים: תרגול עדין לשיווי משקל."
+        ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": it["title"], "url": f"{HOME}transcripts/{name}",
+              "associatedMedia": {"@type": "MediaObject", "contentUrl": it["audio"]},
+              "partOfSeries": {"@type": "PodcastSeries", "name": "עומדים על הרגליים", "url": HOME},
+              "author": {"@type": "Person", "name": "רם שמריהו מנשה"}, "inLanguage": "he"}
+        if sm.get("summary"):
+            desc = sm["summary"][:300]
+            ld["description"] = sm["summary"]
+            pts = "".join(f"<li>{e(x)}</li>" for x in sm.get("points", []))
+            faq = "".join(f"<h3>{e(f['q'])}</h3><p>{e(f['a'])}</p>" for f in sm.get("faq", []) if f.get("q"))
+            extra = (f"<h2>על מה הפרק</h2><p>{e(sm['summary'])}</p>" + (f"<h2>עיקרי הפרק</h2><ul>{pts}</ul>" if pts else "")
+                     + (f"<h2>שאלות ותשובות</h2>{faq}" if faq else ""))
+            if sm.get("faq"):
+                head += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                    "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                                   for f in sm["faq"] if f.get("q")]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        head += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        body = (f"<h1>{e(it['title'])}</h1>"
                 f"<p class=\"note\">מתוך ספר השמע \"עומדים על הרגליים\" מאת רם שמריהו מנשה – תרגול עדין "
-                f"לשיווי משקל ולמניעת נפילות. התמלול נעשה אוטומטית ועלול לכלול טעויות.</p>"
-                f"<audio controls preload=\"none\" src=\"{e(it['audio'])}\"></audio>{paras}"
-                f"<p><a href=\"index.html\">לכל התמלולים</a></p>")
-        (OUT / name).write_text(PAGE.format(title=e(f"תמלול: {it['title']} | עומדים על הרגליים"),
-                                            desc=e(f"תמלול מלא של {it['title']} מתוך ספר השמע עומדים על הרגליים: תרגול עדין לשיווי משקל."),
+                f"לשיווי משקל ולמניעת נפילות.</p>"
+                f"<audio controls preload=\"none\" src=\"{e(it['audio'])}\"></audio>"
+                f"<p><a href=\"https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\">🎧 להאזנה בספוטיפיי</a></p>{extra}"
+                f"<h2>תמלול הפרק</h2><p class=\"note\">התמלול נעשה אוטומטית ועלול לכלול טעויות.</p>{paras}"
+                f"<p><a href=\"index.html\">לכל הפרקים</a></p>")
+        (OUT / name).write_text(PAGE.format(title=e(f"{it['title']} | עומדים על הרגליים – ספר שמע"),
+                                            desc=e(desc), head=head,
                                             canon=f"{HOME}transcripts/{name}", body=body, home=HOME), encoding="utf-8")
         rows.append(f"<li><a href=\"{name}\">{e(it['title'])}</a></li>")
-    body = ("<h1>תמלולים – עומדים על הרגליים</h1>"
+    body = ("<h1>כל הפרקים – עומדים על הרגליים</h1>"
             "<p class=\"note\">התמלולים נעשו אוטומטית ועלולים לכלול טעויות.</p>"
             + (f"<ol>{''.join(rows)}</ol>" if rows else "<p>התמלולים בדרך.</p>"))
     (OUT / "index.html").write_text(PAGE.format(title="תמלולים – עומדים על הרגליים", desc="תמלולים של מפגשי התרגול בספר השמע עומדים על הרגליים.",
-                                                canon=f"{HOME}transcripts/", body=body, home=HOME), encoding="utf-8")
+                                                canon=f"{HOME}transcripts/", body=body, home=HOME, head=""), encoding="utf-8")
     write_sitemap()
     print(f"דפי תמלול: {len(rows)}")
 
