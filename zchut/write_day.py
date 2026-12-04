@@ -10,7 +10,7 @@ from pathlib import Path
 
 D = Path(__file__).parent
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-MODELS = ["gemini-flash-latest", "gemini-2.5-flash"]
+MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
 
 
@@ -36,7 +36,8 @@ def gemini(prompt, search=True, json_out=False):
                 if text:
                     return text, srcs
             except Exception as e:
-                print(f"Gemini ({model}) ניסיון {attempt + 1} נכשל:", str(e)[:200], flush=True)
+                detail = e.read().decode("utf-8", "ignore")[:300] if hasattr(e, "read") else ""
+                print(f"Gemini ({model}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
                 time.sleep(20 * (attempt + 1))
     return None, []
 
