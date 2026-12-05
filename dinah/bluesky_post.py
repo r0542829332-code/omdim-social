@@ -30,7 +30,7 @@ def call(method, body=None, token=None, raw=None, ctype="application/json"):
 
 def main():
     if not (H and PW):
-        print("No BSKY_HANDLE/BSKY_APP_PASSWORD - skipping"); return
+        print("Missing:", ("BSKY_HANDLE " if not H else "") + ("BSKY_APP_PASSWORD" if not PW else "")); return
     quotes = json.loads((ROOT / "dinah" / "quotes.json").read_text(encoding="utf-8"))
     state = post.load_state()
     i = state.get("bluesky_dinah", 0)
@@ -45,7 +45,10 @@ def main():
             start = len(text.encode("utf-8")) - len(t.encode("utf-8"))
             facets.append({"index": {"byteStart": start, "byteEnd": start + len(t.encode("utf-8"))},
                            "features": [{"$type": "app.bsky.richtext.facet#tag", "tag": t[1:]}]})
-    s = call("com.atproto.server.createSession", {"identifier": H, "password": PW})
+    H2 = H.lstrip("@").strip()
+    if "." not in H2:
+        H2 += ".bsky.social"  # handle written without the domain
+    s = call("com.atproto.server.createSession", {"identifier": H2, "password": PW})
     tok, did = s["accessJwt"], s["did"]
     thumb = call("com.atproto.repo.uploadBlob", token=tok, raw=(ROOT / "dinah" / "thumb.jpg").read_bytes(), ctype="image/jpeg")["blob"]
     record = {"$type": "app.bsky.feed.post", "text": text, "facets": facets, "langs": ["en"],
