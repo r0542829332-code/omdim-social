@@ -104,6 +104,11 @@ def main():
         if r:
             bad = sorted({x["name"] for x in r.get("workflow_runs", []) if x.get("conclusion") == "failure"})
             out += ["", "<b>⚙️ פרסום אוטומטי</b>", "• הכל עבד תקין ✅" if not bad else "• יש להתייחס: נכשלו – " + ", ".join(bad)]
+    try:
+        import ga_stats
+        out += ga_stats.lines()
+    except Exception as e:
+        print("Analytics:", e)
     out += ["", "מכירות בוקפוד: בדוח השבועי ביום ראשון.", "לא נמדד: האזנות בספוטיפיי ובאמזון, מכירות פוראוור."]
     text = "\n".join(out)
     (ROOT / "stats" / "daily_report.md").write_text(text + "\n", encoding="utf-8")

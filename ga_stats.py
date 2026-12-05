@@ -1,0 +1,50 @@
+"""נתוני Google Analytics לדוח הבוקר: מבקרים לפי ערוץ ולחיצות על קנייה והרצאות, אתמול ו-7 ימים.
+עובד רק אם הוגדרו ב-GitHub הסודות GA_SA_KEY (קובץ JSON של חשבון שירות) ו-GA_PROPERTY_ID (מספר הנכס).
+בלי הסודות – מחזיר רשימה ריקה והדוח ממשיך כרגיל."""
+import json, os
+
+NAMES = {"facebook": "פייסבוק", "m.facebook.com": "פייסבוק", "l.facebook.com": "פייסבוק", "lm.facebook.com": "פייסבוק",
+         "instagram": "אינסטגרם", "l.instagram.com": "אינסטגרם", "telegram": "טלגרם", "threads": "Threads",
+         "youtube": "יוטיוב", "youtube.com": "יוטיוב", "pinterest": "פינטרסט", "pinterest.com": "פינטרסט",
+         "bluesky": "בלוסקיי", "bsky.app": "בלוסקיי", "google": "חיפוש בגוגל", "(direct)": "ישיר",
+         "omdim-al-haraglayim.blogspot.com": "הבלוג", "salshikum.blogspot.com": "בלוג סל שיקום"}
+CLICKS = {"bookpod_click": "בוקפוד", "buy_click": "קנייה", "lecture_click": "הרצאות", "whatsapp_click": "וואטסאפ",
+          "join_click": "ד\"ר סבתא", "rate_click": "דירוג", "review_click": "ביקורת באמזון"}
+
+
+def lines():
+    key, prop = os.environ.get("GA_SA_KEY"), os.environ.get("GA_PROPERTY_ID", "").strip()
+    if not key or not prop:
+        return []
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import AuthorizedSession
+        cred = service_account.Credentials.from_service_account_info(json.loads(key), scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+        s = AuthorizedSession(cred)
+        url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
+
+        def run(body):
+            r = s.post(url, json=body, timeout=60)
+            r.raise_for_status()
+            return r.json().get("rows", [])
+
+        out = ["", "<b>🌐 מבקרים באתר ובבלוגים</b>"]
+        for label, start in (("אתמול", "yesterday"), ("7 ימים", "7daysAgo")):
+            rows = run({"dateRanges": [{"startDate": start, "endDate": "yesterday"}], "dimensions": [{"name": "sessionSource"}],
+                        "metrics": [{"name": "activeUsers"}], "limit": 50})
+            agg = {}
+            for r in rows:
+                src = r["dimensionValues"][0]["value"].lower()
+                agg[NAMES.get(src, src)] = agg.get(NAMES.get(src, src), 0) + int(r["metricValues"][0]["value"])
+            total = sum(agg.values())
+            top = ", ".join(f"{k} {v}" for k, v in sorted(agg.items(), key=lambda x: -x[1])[:5])
+            out.append(f"• {label}: {total} מבקרים" + (f" ({top})" if top else ""))
+        rows = run({"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensions": [{"name": "eventName"}],
+                    "metrics": [{"name": "eventCount"}], "dimensionFilter": {"filter": {"fieldName": "eventName",
+                    "inListFilter": {"values": list(CLICKS)}}}})
+        cl = ", ".join(f"{CLICKS[r['dimensionValues'][0]['value']]} {r['metricValues'][0]['value']}" for r in rows)
+        out.append("• לחיצות ב-7 ימים: " + (cl or "עוד אין"))
+        return out
+    except Exception as e:
+        print("Analytics:", e)
+        return ["", "• נתוני Analytics לא נקראו היום (יש להתייחס: לבדוק את מפתח הגישה)"]

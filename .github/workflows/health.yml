@@ -17,10 +17,22 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       R: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+      - name: בדיקת מפתחות הגישה
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 health_tokens.py | tee tokens.txt
       - name: בדיקות
         run: |
           H=https://r0542829332-code.github.io/omdim-social
           bad=""
+          while IFS= read -r l; do case "$l" in "- "*) bad="$bad\n$l";; esac; done < tokens.txt
           for u in "$H/" "$H/links/" "$H/book-production/" "$H/feed.xml" "$H/sitemap.xml" "$H/pins.xml" "$H/transcripts/" \
                    "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob" "https://t.me/omdim_al_haraglayim"; do
             c=$(curl -s -o /dev/null -L -w "%{http_code}" "$u"); [ "$c" = "200" ] || bad="$bad\n- הדף לא נפתח ($c): $u"

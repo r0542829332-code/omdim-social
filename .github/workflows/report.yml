@@ -12,6 +12,8 @@ jobs:
   report:
     runs-on: ubuntu-latest
     env:
+      GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+      GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       BSKY_HANDLE: ${{ vars.BSKY_HANDLE || secrets.BSKY_HANDLE }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -20,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0 google-auth==2.38.0 requests==2.32.3
       - run: python report.py
       - name: שמירה
         if: always()
