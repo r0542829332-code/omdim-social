@@ -108,7 +108,7 @@ PAGE = """<!DOCTYPE html>
 .wrap{{max-width:760px;margin:0 auto;padding:24px 16px 60px}}a{{color:#2f6b4f}}h1{{font-size:28px;line-height:1.3}}
 .note{{color:#5b6b61;font-size:16px}}li{{margin:6px 0}}audio{{width:100%}}</style></head>
 <body><div class="wrap">{body}
-<p style="background:#fff3d6;border:2px solid #f2b632;border-radius:12px;padding:12px 16px;margin:18px 0"><b>📩 רוצים לקבל את המפגשים החדשים במייל?</b> פעם בשבוע, בלי ספאם, אפשר להסיר בכל רגע. <a href="mailto:r0542829332@gmail.com?subject=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20%D7%9C%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%E2%80%93%20%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D&body=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%99%D7%9D."><b>להרשמה בלחיצה</b></a></p>
+<p style="background:#fff3d6;border:2px solid #f2b632;border-radius:12px;padding:12px 16px;margin:18px 0"><b>📩 רוצים לקבל את המפגשים החדשים במייל?</b> פעם בשבוע, בלי ספאם, אפשר להסיר בכל רגע. <a href="https://r0542829332-code.github.io/omdim-social/subscribe/"><b>להרשמה בלחיצה</b></a></p>
 <p class="note">התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>
 <p class="note"><a href="{home}">לדף הבית של "עומדים על הרגליים"</a> · <a href="https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836">לספר המודפס בבוקפוד</a> · <a href="https://open.spotify.com/playlist/5VSE3M9XYJgpyexes8HXko">להאזנה בספוטיפיי</a></p></div></body></html>
 """
@@ -168,7 +168,7 @@ def write_sitemap():
     import datetime
     docs = ROOT / "docs"
     today = datetime.date.today().isoformat()
-    urls = [HOME, f"{HOME}links/", f"{HOME}book-production/", f"{HOME}books/", f"{HOME}zchut/", f"{HOME}dr-savta/", f"{HOME}lectures/", f"{HOME}transcripts/"] + [f"{HOME}books/{d.name}/" for d in sorted((ROOT / "docs" / "books").glob("*")) if d.is_dir()] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
+    urls = [HOME, f"{HOME}links/", f"{HOME}book-production/", f"{HOME}books/", f"{HOME}zchut/", f"{HOME}dr-savta/", f"{HOME}lectures/", f"{HOME}subscribe/", f"{HOME}transcripts/"] + [f"{HOME}books/{d.name}/" for d in sorted((ROOT / "docs" / "books").glob("*")) if d.is_dir()] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
     body = "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n", encoding="utf-8")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n", encoding="utf-8")

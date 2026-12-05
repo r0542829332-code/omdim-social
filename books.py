@@ -14,7 +14,7 @@ CSS = ("body{margin:0;font-family:Heebo,Arial,sans-serif;background:#f7f4ee;colo
        ".grid span{display:block;font-weight:600;font-size:16px;margin-top:6px}.note{color:#5b6b61;font-size:15px}"
        "@media(max-width:620px){.book{grid-template-columns:minmax(0,1fr)}.book img{max-width:240px}}")
 e = html.escape
-NEWS = '<p style="background:#fff3d6;border:2px solid #f2b632;border-radius:12px;padding:12px 16px;margin:18px 0"><b>📩 רוצים לקבל את המפגשים החדשים במייל?</b> פעם בשבוע, בלי ספאם, אפשר להסיר בכל רגע. <a href="mailto:r0542829332@gmail.com?subject=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20%D7%9C%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%E2%80%93%20%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D&body=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%99%D7%9D."><b>להרשמה בלחיצה</b></a></p>'
+NEWS = '<p style="background:#fff3d6;border:2px solid #f2b632;border-radius:12px;padding:12px 16px;margin:18px 0"><b>📩 רוצים לקבל את המפגשים החדשים במייל?</b> פעם בשבוע, בלי ספאם, אפשר להסיר בכל רגע. <a href="https://r0542829332-code.github.io/omdim-social/subscribe/"><b>להרשמה בלחיצה</b></a></p>'
 
 
 def page(title, desc, canon, img, body, ld):
