@@ -50,11 +50,12 @@ jobs:
         run: |
           mkdir -p docs/zchut
           python zchut/site.py zchut/content.txt docs/zchut/index.html zchut/site_tpl.html
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0 && python zchut/pins.py
       - name: שמירה
         if: always()
         run: |
           rm -f zchut/today.json
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
-          git add zchut/content.txt zchut/plan.md zchut/status.json zchut/stories_used.json docs/zchut 2>/dev/null || true
+          git add zchut/content.txt zchut/plan.md zchut/status.json zchut/stories_used.json docs/zchut docs/pins docs/pins_zchut.xml 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "זכות, לא בושה – פרק חדש" && git pull --rebase -q && git push)

@@ -50,6 +50,8 @@ def main():
         (out / bid).mkdir(exist_ok=True)
         (out / bid / "index.html").write_text(page(f"{b['t']} – ספר מאת רם שמריהו מנשה", desc[:300], canon, b["img"], body, ld), encoding="utf-8")
         cards.append(f'<li><a href="{bid}/"><img src="{e(b["img"])}" alt="" loading="lazy"><span>{e(b["t"])}</span></a></li>')
+    # הספר באנגלית (רם הוא המו"ל) - עמוד משלו ב-books/dinah/
+    cards.append('<li><a href="dinah/"><img src="dinah/cover.jpg" alt="" loading="lazy"><span>The Daughters of Dinah (English)</span></a></li>')
     body = ('<h1>הספרים של רם שמריהו מנשה</h1><p>ספרי הדרכה, בריאות, כתיבה עם בינה מלאכותית, שירה וחברה – כולם בהדפסה לפי דרישה בבוקפוד, '
             'ורובם גם בגרסה דיגיטלית.</p><ul class="grid">' + "".join(cards) + "</ul>"
             f'<p>✍️ רוצים להוציא ספר משלכם? <a href="{HOME}book-production/">ליווי בהפקת ספר</a></p>')

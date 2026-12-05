@@ -55,9 +55,13 @@ def main():
     if os.environ.get("CHECK_ONLY"):
         return check()
     state = post.load_state()
+    # לסירוגין: שבוע "עומדים על הרגליים" (שאלה ותשובה), שבוע "זכות, לא בושה" (צעד קטן להיום מתוך פרק)
+    if state.get("weekly_qa_last") == "omdim" and zchut_week(state):
+        return
     key, it, f = pick(state)
     if not key:
-        print("אין שאלה חדשה השבוע"); return
+        print("אין שאלה חדשה השבוע")
+        zchut_week(state); return
     page = f"{HOME}transcripts/{it['guid']}.html"
     ok = False
     if TG:
@@ -78,9 +82,51 @@ def main():
             print("Threads נכשל:", c)
     if ok:
         state.setdefault("weekly_qa", []).append(key)
+        state["weekly_qa_last"] = "omdim"
         post.save_state(state)
     else:
         sys.exit("לא פורסם בשום מקום")
+
+
+def publish(tg_text, th_text):
+    ok = False
+    if TG:
+        r = req(f"https://api.telegram.org/bot{TG}/sendMessage", {"chat_id": "@omdim_al_haraglayim", "text": tg_text, "parse_mode": "HTML"})
+        print("טלגרם:", "פורסם" if r.get("ok") else r); ok |= bool(r.get("ok"))
+    if TH:
+        c = req("https://graph.threads.net/v1.0/me/threads", {"media_type": "TEXT", "text": th_text[:500], "access_token": TH})
+        if c.get("id"):
+            import time; time.sleep(5)
+            p = req("https://graph.threads.net/v1.0/me/threads_publish", {"creation_id": c["id"], "access_token": TH})
+            print("Threads:", "פורסם" if p.get("id") else p); ok |= bool(p.get("id"))
+    return ok
+
+
+def zchut_week(state):
+    """"צעד קטן להיום" מפרק ב"זכות, לא בושה" שעוד לא פורסם. מחזיר True אם פורסם."""
+    import re, html as h
+    src = (Path(__file__).parent / "zchut" / "content.txt")
+    if not src.exists():
+        return False
+    used = set(state.get("weekly_qa_zchut", []))
+    title = None
+    for line in src.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+        m = re.match(r">\s*צעד קטן להיום:?\s*(.+)", line)
+        if m and title and title not in used and title.startswith("פרק"):
+            step = m.group(1).strip()
+            link = f"{HOME}zchut/"
+            tg_text = (f"💡 <b>צעד קטן להיום</b> – מתוך \"זכות, לא בושה\"\n{h.escape(title)}\n\n{h.escape(step)}\n\n"
+                       f"📖 הספר המלא לקריאה חינם: {link}\n\n#סל_שיקום #זכות_לא_בושה")
+            th_text = f"💡 צעד קטן להיום – מתוך \"זכות, לא בושה\"\n{title}\n\n{step}\n\n📖 {link}"
+            if publish(tg_text, th_text):
+                state.setdefault("weekly_qa_zchut", []).append(title)
+                state["weekly_qa_last"] = "zchut"
+                post.save_state(state)
+                return True
+            return False
+    return False
 
 
 if __name__ == "__main__":
