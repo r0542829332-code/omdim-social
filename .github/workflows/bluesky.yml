@@ -1,0 +1,36 @@
+name: Bluesky – The Daughters of Dinah (3 times a week)
+
+# Sunday, Tuesday and Thursday, 16:13 UTC (morning in the US, evening in Israel):
+# one short quote from the English book, with a link card to its page.
+on:
+  schedule:
+    - cron: "13 16 * * 0,2,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  bsky:
+    runs-on: ubuntu-latest
+    env:
+      BSKY_HANDLE: ${{ vars.BSKY_HANDLE || secrets.BSKY_HANDLE }}
+      BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - run: python dinah/bluesky_post.py
+      - name: save state
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Bluesky state" && git pull --rebase -q && git push)
