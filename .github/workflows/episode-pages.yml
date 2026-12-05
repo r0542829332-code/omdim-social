@@ -6,8 +6,6 @@ on:
   workflow_run:
     workflows: ["תמלול פרקים"]
     types: [completed]
-  schedule:
-    - cron: "23 12 * * *"   # כל יום, עד שכל הפרקים יקבלו סיכום (מכסת Gemini החינמית מוגבלת)
   workflow_dispatch:
     inputs:
       n:
@@ -36,7 +34,7 @@ jobs:
       - name: סיכומים עם Gemini
         timeout-minutes: 30
         continue-on-error: true
-        run: python episode_pages.py summarize ${{ github.event.inputs.n || '8' }}
+        run: python episode_pages.py summarize ${{ github.event.inputs.n || '3' }}
       - name: עמודי פרקים ומפת אתר
         if: always()
         run: python transcribe.py index

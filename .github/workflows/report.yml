@@ -2,8 +2,6 @@ name: דוח בוקר יומי (בטלגרם)
 
 # כל בוקר 08:13 שעון ישראל, אחרי איסוף הנתונים (07:41). רץ ב-GitHub בלי Claude, ונשלח לרם בטלגרם.
 on:
-  schedule:
-    - cron: "13 6 * * *"
   workflow_dispatch:
 
 permissions:

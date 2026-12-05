@@ -3,8 +3,6 @@ name: Bluesky – The Daughters of Dinah (3 times a week)
 # Sunday, Tuesday and Thursday, 16:13 UTC (morning in the US, evening in Israel):
 # one short quote from the English book, with a link card to its page.
 on:
-  schedule:
-    - cron: "13 16 * * 0,2,4"
   workflow_dispatch:
 
 permissions:

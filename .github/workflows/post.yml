@@ -1,8 +1,6 @@
 name: פרסום פרקים לפייסבוק ואינסטגרם
 
 on:
-  schedule:
-    - cron: "17 16 * * *"   # כל יום ב-16:17 UTC (18:17 שעון ישראל בחורף)
   workflow_dispatch:
     inputs:
       mode:

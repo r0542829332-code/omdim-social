@@ -2,8 +2,6 @@ name: בדיקה שבועית שהכל עובד
 
 # כל יום ראשון בבוקר. אם משהו לא עובד - נפתח Issue ב-GitHub, ו-GitHub שולח עליו מייל לרם.
 on:
-  schedule:
-    - cron: "37 5 * * 0"
   workflow_dispatch:
 
 permissions:

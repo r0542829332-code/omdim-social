@@ -2,8 +2,6 @@ name: איסוף נתוני התקדמות
 
 # כל יום ב-05:41 UTC (07:41 שעון ישראל בחורף), לפני הדוח היומי. אפשר גם ידנית.
 on:
-  schedule:
-    - cron: "41 5 * * *"
   push:
     branches: [main]
     paths: ["stats.py", ".github/workflows/stats.yml"]

@@ -1,8 +1,6 @@
 name: שאלה ותשובה שבועית – טלגרם ו-Threads
 
 on:
-  schedule:
-    - cron: "17 16 * * 3"   # יום רביעי 18:17 שעון ישראל
   workflow_dispatch:
     inputs:
       check:
