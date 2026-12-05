@@ -54,7 +54,7 @@ def main():
     record = {"$type": "app.bsky.feed.post", "text": text, "facets": facets, "langs": ["en"],
               "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
               "embed": {"$type": "app.bsky.embed.external", "external": {
-                  "uri": PAGE, "title": "The Daughters of Dinah – The Hidden Face of the Holocaust",
+                  "uri": PAGE + "?utm_source=bluesky&utm_medium=social&utm_campaign=dinah", "title": "The Daughters of Dinah – The Hidden Face of the Holocaust",
                   "description": "A documentary narrative by Shlomit Rachamim Karo, based on twenty-one testimonies of Holocaust survivors.",
                   "thumb": thumb}}}
     r = call("com.atproto.repo.createRecord", {"repo": did, "collection": "app.bsky.feed.post", "record": record}, token=tok)

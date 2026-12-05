@@ -24,6 +24,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import utm
 from pathlib import Path
 
 from bidi.algorithm import get_display
@@ -155,7 +156,7 @@ def caption_for(ep):
     link = ep["link"] or SHOW_URL
     if ep["title"].startswith(ZCHUT):  # ספר השמע "זכות, לא בושה" (סל שיקום) - כיתוב קבוע, בלי Gemini
         return (f"🎧 פרק חדש בספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\"\n{strip_book(ep['title'])}\n\n"
-                f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n📖 הספר המלא לקריאה חינם: https://r0542829332-code.github.io/omdim-social/zchut/\n\n"
+                f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n📖 הספר המלא לקריאה חינם: " + utm.tag("https://r0542829332-code.github.io/omdim-social/zchut/", "facebook", "episode") + "\n\n"
                 "המידע כללי ואינו ייעוץ רפואי או משפטי. במצוקה רגשית: ער\"ן 1201.\n\n#סל_שיקום #בריאות_הנפש #זכויות #שיקום_בקהילה #זכות_לא_בושה")
     base_tags = "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #בריאות #גיל_הזהב #הליכה_בטוחה"
     if GEMINI_KEY:

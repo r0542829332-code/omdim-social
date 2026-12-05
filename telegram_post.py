@@ -5,6 +5,7 @@
 """
 import html, json, os, sys, urllib.error, urllib.request, urllib.parse
 import post
+import utm
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHAT", "@omdim_al_haraglayim").strip()
@@ -66,8 +67,8 @@ def main():
         tags = "#זכות_לא_בושה #סל_שיקום #בריאות_הנפש" if z else "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל"
         text = (f"🎧 <b>{html.escape(ep['title'])}</b>\n\n{html.escape(desc)}\n\n"
                 f"▶️ להאזנה בספוטיפיי: {link}\n"
-                + (f"📖 הספר המלא לקריאה חינם: https://r0542829332-code.github.io/omdim-social/zchut/\n" if z else "")
-                + f"📚 הספרים וכל הקישורים: {LINKS}\n\n{tags}")
+                + (f"📖 הספר המלא לקריאה חינם: {html.escape(utm.tag('https://r0542829332-code.github.io/omdim-social/zchut/', 'telegram', 'episode'))}\n" if z else "")
+                + f"📚 הספרים וכל הקישורים: {html.escape(utm.tag(LINKS, 'telegram', 'episode'))}\n\n{tags}")
         r = tg("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML")
         if not r.get("ok"):
             sys.exit(f"טלגרם נכשל: {r}")

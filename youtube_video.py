@@ -11,6 +11,7 @@
   python youtube_video.py make "<guid,...>" - יוצר את הסרטונים לפרקים האלה
 """
 import html
+import utm
 import json
 import re
 import subprocess
@@ -94,7 +95,7 @@ def meta(it):
     desc = html.unescape(re.sub(r"<[^>]+>", "", desc)).strip()
     return (f"כותרת לסרטון המלא:\n{it['title']} | עומדים על הרגליים – ספר שמע\n\n"
             f"כותרת ל-Short:\n{it['title']} | עומדים על הרגליים #Shorts\n\n"
-            f"תיאור:\n{desc}\n\nכל המפגשים: {HOME}\n\n#שיווי_משקל #מניעת_נפילות #צ׳יקונג #גיל_הזהב\n")
+            f"תיאור:\n{desc}\n\nכל המפגשים: {utm.tag(HOME, 'youtube', 'episode')}\n\n#שיווי_משקל #מניעת_נפילות #צ׳יקונג #גיל_הזהב\n")
 
 
 def get(url, tries=4):

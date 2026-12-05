@@ -5,7 +5,8 @@
 """
 import json, os, sys, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
-import post, transcribe
+import post, transcribe, utm
+import html
 
 HOME = "https://r0542829332-code.github.io/omdim-social/"
 TG = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -66,11 +67,11 @@ def main():
     ok = False
     if TG:
         text = (f"❓ <b>{f['q']}</b>\n\n{f['a']}\n\n🎧 מתוך \"{it['title']}\" – ספר השמע עומדים על הרגליים\n{page}\n\n"
-                "#עומדים_על_הרגליים #שיווי_משקל")
+                "#עומדים_על_הרגליים #שיווי_משקל").replace(page, html.escape(utm.tag(page, "telegram", "weekly_qa")))
         r = req(f"https://api.telegram.org/bot{TG}/sendMessage", {"chat_id": "@omdim_al_haraglayim", "text": text, "parse_mode": "HTML"})
         print("טלגרם:", "פורסם" if r.get("ok") else r); ok |= bool(r.get("ok"))
     if TH:
-        tail = f"\n\n🎧 מתוך ספר השמע \"עומדים על הרגליים\"\n{page}"
+        tail = f"\n\n🎧 מתוך ספר השמע \"עומדים על הרגליים\"\n{utm.tag(page, 'threads', 'weekly_qa')}"
         body = f"❓ {f['q']}\n\n{f['a']}"
         text = (body[:500 - len(tail) - 1] + "…" if len(body) + len(tail) > 500 else body) + tail
         c = req("https://graph.threads.net/v1.0/me/threads", {"media_type": "TEXT", "text": text, "access_token": TH})
@@ -118,8 +119,8 @@ def zchut_week(state):
             step = m.group(1).strip()
             link = f"{HOME}zchut/"
             tg_text = (f"💡 <b>צעד קטן להיום</b> – מתוך \"זכות, לא בושה\"\n{h.escape(title)}\n\n{h.escape(step)}\n\n"
-                       f"📖 הספר המלא לקריאה חינם: {link}\n\n#סל_שיקום #זכות_לא_בושה")
-            th_text = f"💡 צעד קטן להיום – מתוך \"זכות, לא בושה\"\n{title}\n\n{step}\n\n📖 {link}"
+                       f"📖 הספר המלא לקריאה חינם: {h.escape(utm.tag(link, 'telegram', 'weekly_qa'))}\n\n#סל_שיקום #זכות_לא_בושה")
+            th_text = f"💡 צעד קטן להיום – מתוך \"זכות, לא בושה\"\n{title}\n\n{step}\n\n📖 {utm.tag(link, 'threads', 'weekly_qa')}"
             if publish(tg_text, th_text):
                 state.setdefault("weekly_qa_zchut", []).append(title)
                 state["weekly_qa_last"] = "zchut"

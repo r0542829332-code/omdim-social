@@ -10,6 +10,7 @@
   python content_post.py publish  - מכין ומפרסם
 """
 import json
+import utm
 import sys
 from pathlib import Path
 
@@ -68,7 +69,7 @@ def card(p, path):
 def caption(p, network):
     if p["type"] == "product":  # כבר מסתיים ב"החנות שלי כמפיץ מורשה של FOREVER" + הקישור
         return f"{p['text']}\n\n{PRODUCT_TAGS}"
-    link = f"🎧 כל המפגשים בחינם: {HOME}" if network == "facebook" else "🎧 הקישור לכל המפגשים בפרופיל"
+    link = f"🎧 כל המפגשים בחינם: {utm.tag(HOME, 'facebook', 'content')}" if network == "facebook" else "🎧 הקישור לכל המפגשים בפרופיל"
     return f"{p['text']}\n\n{link}\n{DISCLAIMER}\n\n{BASE_TAGS} {p.get('tag', '')}".strip()
 
 
