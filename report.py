@@ -1,0 +1,131 @@
+"""דוח בוקר יומי לרם - רץ ב-GitHub (בלי Claude, חוסך מכסה; ביקש רם 5.12.2026) ונשלח אליו בטלגרם דרך הבוט.
+כדי לקבל את הדוח, רם לוחץ פעם אחת Start אצל הבוט @omdim_ram_menashe_bot. הבוט שומר את מזהה הצ'אט ב-state.json.
+מכירות בוקפוד (מהמייל) נבדקות פעם בשבוע במשימה של Claude - לא כאן.
+"""
+import csv, datetime, json, os, urllib.parse, urllib.request
+from pathlib import Path
+import post
+
+ROOT = Path(__file__).parent
+TG = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+GH = os.environ.get("GITHUB_TOKEN", "").strip()
+REPO = os.environ.get("GITHUB_REPOSITORY", "r0542829332-code/omdim-social")
+BSKY = os.environ.get("BSKY_HANDLE", "").strip().lstrip("@")
+
+
+def get(url, headers=None):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **(headers or {})})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except Exception as e:
+        print("נכשל:", url[:80], str(e)[:100])
+        return None
+
+
+def tg(method, **p):
+    try:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{TG}/{method}", data=urllib.parse.urlencode(p).encode())
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except Exception as e:
+        print("טלגרם נכשל:", method, str(e)[:120])
+        return None
+
+
+def growth(now, before):
+    try:
+        now, before = float(now), float(before)
+    except (TypeError, ValueError):
+        return "אין עדיין השוואה"
+    if before == 0:
+        return "+חדש" if now > 0 else "ללא שינוי"
+    g = (now - before) / before * 100
+    return f"{g:+.1f}%"
+
+
+def main():
+    state = post.load_state()
+    rows = list(csv.DictReader(open(ROOT / "stats" / "history.csv", encoding="utf-8")))
+    last = rows[-1] if rows else {}
+    prev = rows[-2] if len(rows) > 1 else {}
+    week = rows[-8] if len(rows) > 7 else (rows[0] if rows else {})
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
+
+    def line(name, key):
+        v = last.get(key, "")
+        if v in ("", None):
+            return f"• {name}: לא נמדד"
+        return f"• {name}: {v} | מאתמול {growth(v, prev.get(key))} | מהשבוע {growth(v, week.get(key))}"
+
+    def num(k):
+        try:
+            return float(last.get(k) or 0)
+        except ValueError:
+            return 0.0
+    views = num("fb_post_impressions_28d") + num("ig_views_28d") + num("yt_views_total")
+    out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>",
+           f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון (צפיות 28 יום + יוטיוב)", ""]
+    if last.get("date") != today.isoformat():
+        out.append(f"(הנתונים מ-{last.get('date', '?')})")
+
+    out += ["<b>🎧 ספרי שמע ופודקאסט</b>", line("פרקים בפיד", "feed_episodes"),
+            line("מנויים ביוטיוב", "yt_subscribers"), line("צפיות ביוטיוב (סה\"כ)", "yt_views_total")]
+    za = json.loads((ROOT / "zchut" / "audio" / "status.json").read_text(encoding="utf-8")) if (ROOT / "zchut" / "audio" / "status.json").exists() else {"parts": {}}
+    done = sum(1 for v in za["parts"].values() if v["status"] == "done")
+    waiting = [k for k, v in za["parts"].items() if v["status"] == "emailed"]
+    out.append(f"• \"זכות, לא בושה\" כספר שמע: {done} חלקים הוקראו" + (f" | חלק {', '.join(waiting)} מחכה לאישור שלך במייל" if waiting else ""))
+
+    out += ["", "<b>📱 רשתות</b>", line("עוקבים בפייסבוק", "fb_followers"), line("צפיות בפייסבוק 28 יום", "fb_post_impressions_28d"),
+            line("פוסטים מתוזמנים בפייסבוק (14 יום)", "fb_scheduled_14d"),
+            line("עוקבים באינסטגרם", "ig_followers"), line("צפיות באינסטגרם 28 יום", "ig_views_28d")]
+    if TG:
+        c = tg("getChatMemberCount", chat_id="@omdim_al_haraglayim")
+        if c and c.get("ok"):
+            out.append(f"• מנויים בערוץ הטלגרם: {c['result']}")
+    if BSKY:
+        b = get("https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=" + urllib.parse.quote(BSKY if "." in BSKY else BSKY + ".bsky.social"))
+        if b:
+            out.append(f"• בלוסקיי (The Daughters of Dinah): {b.get('followersCount', 0)} עוקבים, {b.get('postsCount', 0)} פוסטים")
+
+    out += ["", "<b>📖 ספרים ובלוגים</b>"]
+    zs = json.loads((ROOT / "zchut" / "status.json").read_text(encoding="utf-8")) if (ROOT / "zchut" / "status.json").exists() else {}
+    if zs:
+        out.append(f"• \"זכות, לא בושה\": {zs.get('pages', '?')} עמודים | פרק אחרון: {zs.get('last_chapter', '')}")
+    for name, blog in (("בלוג עומדים על הרגליים", "omdim-al-haraglayim"), ("בלוג סל שיקום", "salshikum")):
+        j = get(f"https://{blog}.blogspot.com/feeds/posts/default?alt=json&max-results=1")
+        if j:
+            out.append(f"• {name}: {j['feed']['openSearch$totalResults']['$t']} פוסטים")
+
+    # פרסומים אוטומטיים שנכשלו ב-24 השעות האחרונות
+    if GH:
+        since = (datetime.datetime.utcnow() - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        r = get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=50&created=>{since}", {"Authorization": f"Bearer {GH}"})
+        if r:
+            bad = sorted({x["name"] for x in r.get("workflow_runs", []) if x.get("conclusion") == "failure"})
+            out += ["", "<b>⚙️ פרסום אוטומטי</b>", "• הכל עבד תקין ✅" if not bad else "• יש להתייחס: נכשלו – " + ", ".join(bad)]
+    out += ["", "מכירות בוקפוד: בדוח השבועי ביום ראשון.", "לא נמדד: האזנות בספוטיפיי ובאמזון, מכירות פוראוור."]
+    text = "\n".join(out)
+    (ROOT / "stats" / "daily_report.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+
+    if not TG:
+        return
+    chat = state.get("report_chat")
+    if not chat:  # רם לחץ Start אצל הבוט? לוקחים את מזהה הצ'אט הפרטי שלו
+        u = tg("getUpdates", allowed_updates='["message"]')
+        for m in (u or {}).get("result", []):
+            msg = m.get("message", {})
+            if msg.get("chat", {}).get("type") == "private":
+                chat = msg["chat"]["id"]
+        if chat:
+            state["report_chat"] = chat
+            post.save_state(state)
+    if not chat:
+        print("רם עוד לא לחץ Start אצל הבוט - הדוח נשמר רק ב-stats/daily_report.md"); return
+    r = tg("sendMessage", chat_id=chat, text=text, parse_mode="HTML", disable_web_page_preview="true")
+    print("נשלח בטלגרם" if r and r.get("ok") else f"שליחה נכשלה: {r}")
+
+
+if __name__ == "__main__":
+    main()

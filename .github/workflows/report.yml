@@ -1,0 +1,33 @@
+name: דוח בוקר יומי (בטלגרם)
+
+# כל בוקר 08:13 שעון ישראל, אחרי איסוף הנתונים (07:41). רץ ב-GitHub בלי Claude, ונשלח לרם בטלגרם.
+on:
+  schedule:
+    - cron: "13 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      BSKY_HANDLE: ${{ vars.BSKY_HANDLE || secrets.BSKY_HANDLE }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - run: python report.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json stats/daily_report.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "דוח בוקר" && git pull --rebase -q && git push)
