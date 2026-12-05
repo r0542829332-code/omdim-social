@@ -14,6 +14,7 @@ CSS = ("body{margin:0;font-family:Heebo,Arial,sans-serif;background:#f7f4ee;colo
        ".grid span{display:block;font-weight:600;font-size:16px;margin-top:6px}.note{color:#5b6b61;font-size:15px}"
        "@media(max-width:620px){.book{grid-template-columns:minmax(0,1fr)}.book img{max-width:240px}}")
 e = html.escape
+NEWS = '<p style="background:#fff3d6;border:2px solid #f2b632;border-radius:12px;padding:12px 16px;margin:18px 0"><b>📩 רוצים לקבל את המפגשים החדשים במייל?</b> פעם בשבוע, בלי ספאם, אפשר להסיר בכל רגע. <a href="mailto:r0542829332@gmail.com?subject=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20%D7%9C%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%E2%80%93%20%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D&body=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%99%D7%9D."><b>להרשמה בלחיצה</b></a></p>'
 
 
 def page(title, desc, canon, img, body, ld):
@@ -22,7 +23,7 @@ def page(title, desc, canon, img, body, ld):
             f'<meta property="og:type" content="book"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             f'<meta property="og:url" content="{canon}"><meta property="og:image" content="{e(img)}"><meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary_large_image">'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script><style>{CSS}</style></head>'
-            f'<body><div class="wrap">{body}<p class="note"><a href="{HOME}books/">לכל הספרים</a> · <a href="{HOME}">לדף הבית</a> · <a href="{HOME}links/">כל הקישורים</a></p></div>'
+            f'<body><div class="wrap">{body}{NEWS}<p class="note"><a href="{HOME}books/">לכל הספרים</a> · <a href="{HOME}">לדף הבית</a> · <a href="{HOME}links/">כל הקישורים</a></p></div>'
             '<script>document.querySelectorAll("a.buy").forEach(a=>a.addEventListener("click",()=>{try{gtag("event","bookpod_click",{book:a.dataset.b,transport_type:"beacon"})}catch(e){}}))</script></body></html>\n')
 
 
@@ -60,3 +61,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def pins_feed():
+    """פיד RSS לפינטרסט: פין לכל ספר (לוח "ספרים של רם מנשה")."""
+    import email.utils
+    books = json.loads((ROOT / "books.json").read_text(encoding="utf-8"))
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
+           "<title>הספרים של רם שמריהו מנשה</title>", f"<link>{HOME}books/</link>", "<description>ספרים בבוקפוד</description>"]
+    for n, b in enumerate(books):
+        bid = b["u"].rsplit("-", 1)[-1]
+        url = f"{HOME}books/{bid}/"
+        rss.append(f"<item><title>{e(b['t'])} – ספר מאת רם שמריהו מנשה</title><link>{url}</link><guid>{url}</guid>"
+                   f"<pubDate>{email.utils.formatdate(1796000000 - n * 86400, usegmt=True)}</pubDate>"
+                   f"<description>{e(b['d'][:450])}</description>"
+                   f"<enclosure url=\"{e(b['img'])}\" type=\"image/png\" length=\"0\"/><media:content url=\"{e(b['img'])}\" medium=\"image\"/></item>")
+    rss.append("</channel></rss>")
+    (ROOT / "docs" / "pins_books.xml").write_text("\n".join(rss) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__" and True:
+    pins_feed()
