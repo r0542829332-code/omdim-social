@@ -24,7 +24,7 @@ JOBS = [
 ]
 
 
-def main():
+def tick():
     now = datetime.datetime.now(ZoneInfo("Asia/Jerusalem"))
     st = json.loads(ST.read_text(encoding="utf-8")) if ST.exists() else {}
     today = now.date().isoformat()
@@ -44,6 +44,39 @@ def main():
         if r.returncode == 0:
             st[wf] = today
     ST.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    # כמה שניות עד הפעולה הבאה שעוד לא רצה היום
+    waits = []
+    for wf, hm, days, late in JOBS:
+        if days is not None and now.weekday() not in days or st.get(wf) == today:
+            continue
+        h, m = map(int, hm.split(":"))
+        due = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        if due > now:
+            waits.append((due - now).total_seconds())
+    return min(waits) if waits else None
+
+
+def save():
+    subprocess.run("git add stats/sched_state.json && (git diff --cached --quiet || (git commit -qm 'מתזמן' && "
+                   "(git pull --rebase -q || true) && git push -q))", shell=True)
+
+
+def main():
+    """רץ כ-5.5 שעות: מפעיל כל פעולה בשעה שלה, ובסוף מפעיל את עצמו מחדש (שרשרת), כי התזמון של GitHub לא אמין."""
+    import time
+    start = time.time()
+    LIMIT = 5.5 * 3600
+    while True:
+        wait = tick()
+        save()
+        left = LIMIT - (time.time() - start)
+        if left < 120:
+            break
+        nap = min(wait + 30 if wait else 1800, 1800, left - 60)
+        print(f"ממתין {int(nap // 60)} דקות", flush=True)
+        time.sleep(max(60, nap))
+    r = subprocess.run(["gh", "workflow", "run", "scheduler.yml", "--ref", "main"], capture_output=True, text=True)
+    print("שרשרת: הופעל מחדש" if r.returncode == 0 else "שרשרת נכשלה: " + r.stderr[:200])
 
 
 if __name__ == "__main__":

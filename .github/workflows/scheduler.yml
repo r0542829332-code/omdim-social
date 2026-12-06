@@ -3,7 +3,7 @@ name: מתזמן (מפעיל את כל הפעולות בזמן)
 # GitHub מאחר בשעות על תזמונים קבועים. המתזמן הזה רץ כל ~20 דקות ומפעיל כל פעולה פעם אחת ביום, בשעה שלה (שעון ישראל).
 on:
   schedule:
-    - cron: "3,23,43 * * * *"
+    - cron: "11 */3 * * *"   # גיבוי בלבד, אם השרשרת נעצרה
   workflow_dispatch:
 
 permissions:
@@ -21,10 +21,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sched.py
-      - name: שמירה
+      - name: מתזמן (רץ עד 5.5 שעות ומפעיל את עצמו מחדש)
+        timeout-minutes: 345
         run: |
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
-          git add stats/sched_state.json
-          git diff --cached --quiet || (git commit -m "מתזמן" -q && git pull --rebase -q && git push -q)
+          python3 sched.py
