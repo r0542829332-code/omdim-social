@@ -64,10 +64,57 @@ def main():
         except ValueError:
             return 0.0
     views = num("fb_post_impressions_28d") + num("ig_views_28d") + num("yt_views_total")
+
+    # מספרים מטלגרם ובלוסקיי (לא נשמרים ב-history.csv, נשמרים ב-state.json להשוואה)
+    tg_count = None
+    if TG:
+        c = tg("getChatMemberCount", chat_id="@omdim_al_haraglayim")
+        if c and c.get("ok"):
+            tg_count = c["result"]
+    bsky = None
+    if BSKY:
+        bsky = get("https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=" + urllib.parse.quote(BSKY if "." in BSKY else BSKY + ".bsky.social"))
+
+    # סיכום מספרי של כל הרשתות (ביקש רם 6.12.2026)
+    def n(row, k):
+        try:
+            return float(row.get(k) or 0)
+        except (ValueError, AttributeError):
+            return 0.0
+    hist = state.get("net_totals", {})
+    def back(days):
+        return hist.get((today - datetime.timedelta(days=days)).isoformat(), {})
+    parts = [("פייסבוק", n(last, "fb_followers")), ("אינסטגרם", n(last, "ig_followers")), ("יוטיוב", n(last, "yt_subscribers"))]
+    if tg_count is not None:
+        parts.append(("טלגרם", float(tg_count)))
+    if bsky:
+        parts.append(("בלוסקיי", float(bsky.get("followersCount", 0))))
+    followers = sum(v for _, v in parts)
+    views28 = n(last, "fb_post_impressions_28d") + n(last, "ig_views_28d")
+    def tot(row):  # כשאין עדיין סיכום שמור - מחשבים מההיסטוריה (בלי טלגרם ובלוסקיי)
+        ks = ("fb_followers", "ig_followers", "yt_subscribers")
+        if not row or any(row.get(k) in ("", None) for k in ks):
+            return None
+        return sum(n(row, k) for k in ks)
+    f_prev = back(1).get("followers", tot(prev))
+    f_week = back(7).get("followers", tot(week))
+    v_prev = n(prev, "fb_post_impressions_28d") + n(prev, "ig_views_28d") if prev else None
+    v_week = n(week, "fb_post_impressions_28d") + n(week, "ig_views_28d") if week else None
+    yt_new = n(last, "yt_views_total") - n(prev, "yt_views_total") if prev else None
+    hist[today.isoformat()] = {"followers": followers, "views28": views28}
+    state["net_totals"] = dict(sorted(hist.items())[-30:])
+    summary = ["<b>📊 סיכום מספרי – כל הרשתות</b>",
+               f"• סה\"כ עוקבים ומנויים: {followers:,.0f} | מאתמול {growth(followers, f_prev)} | מהשבוע {growth(followers, f_week)}",
+               "  (" + ", ".join(f"{k} {v:,.0f}" for k, v in parts) + ")",
+               f"• סה\"כ צפיות 28 יום (פייסבוק + אינסטגרם): {views28:,.0f} | מאתמול {growth(views28, v_prev)} | מהשבוע {growth(views28, v_week)}"]
+    if yt_new is not None:
+        summary.append(f"• צפיות חדשות ביוטיוב מאתמול: {yt_new:+,.0f}")
+    summary.append(f"• תוכן שפורסם: {n(last, 'feed_episodes'):.0f} פרקים בפיד, {n(last, 'yt_videos'):.0f} סרטונים ביוטיוב, {n(last, 'ig_posts'):.0f} פוסטים באינסטגרם")
     out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>",
            f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון (צפיות 28 יום + יוטיוב)", ""]
     if last.get("date") != today.isoformat():
         out.append(f"(הנתונים מ-{last.get('date', '?')})")
+    out += summary + [""]
 
     out += ["<b>🎧 ספרי שמע ופודקאסט</b>", line("פרקים בפיד", "feed_episodes"),
             line("מנויים ביוטיוב", "yt_subscribers"), line("צפיות ביוטיוב (סה\"כ)", "yt_views_total")]
@@ -79,14 +126,10 @@ def main():
     out += ["", "<b>📱 רשתות</b>", line("עוקבים בפייסבוק", "fb_followers"), line("צפיות בפייסבוק 28 יום", "fb_post_impressions_28d"),
             line("פוסטים מתוזמנים בפייסבוק (14 יום)", "fb_scheduled_14d"),
             line("עוקבים באינסטגרם", "ig_followers"), line("צפיות באינסטגרם 28 יום", "ig_views_28d")]
-    if TG:
-        c = tg("getChatMemberCount", chat_id="@omdim_al_haraglayim")
-        if c and c.get("ok"):
-            out.append(f"• מנויים בערוץ הטלגרם: {c['result']}")
-    if BSKY:
-        b = get("https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=" + urllib.parse.quote(BSKY if "." in BSKY else BSKY + ".bsky.social"))
-        if b:
-            out.append(f"• בלוסקיי (The Daughters of Dinah): {b.get('followersCount', 0)} עוקבים, {b.get('postsCount', 0)} פוסטים")
+    if tg_count is not None:
+        out.append(f"• מנויים בערוץ הטלגרם: {tg_count}")
+    if bsky:
+        out.append(f"• בלוסקיי (The Daughters of Dinah): {bsky.get('followersCount', 0)} עוקבים, {bsky.get('postsCount', 0)} פוסטים")
 
     out += ["", "<b>📖 ספרים ובלוגים</b>"]
     zs = json.loads((ROOT / "zchut" / "status.json").read_text(encoding="utf-8")) if (ROOT / "zchut" / "status.json").exists() else {}
@@ -114,6 +157,7 @@ def main():
     (ROOT / "stats" / "daily_report.md").write_text(text + "\n", encoding="utf-8")
     print(text)
 
+    post.save_state(state)
     if not TG:
         return
     chat = state.get("report_chat")
