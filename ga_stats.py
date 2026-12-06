@@ -6,7 +6,7 @@ import json, os
 NAMES = {"facebook": "פייסבוק", "m.facebook.com": "פייסבוק", "l.facebook.com": "פייסבוק", "lm.facebook.com": "פייסבוק",
          "instagram": "אינסטגרם", "l.instagram.com": "אינסטגרם", "telegram": "טלגרם", "threads": "Threads",
          "youtube": "יוטיוב", "youtube.com": "יוטיוב", "pinterest": "פינטרסט", "pinterest.com": "פינטרסט",
-         "bluesky": "בלוסקיי", "bsky.app": "בלוסקיי", "google": "חיפוש בגוגל", "(direct)": "ישיר",
+         "bluesky": "בלוסקיי", "bsky.app": "בלוסקיי", "go.bsky.app": "בלוסקיי", "t.me": "טלגרם", "web.telegram.org": "טלגרם", "google": "חיפוש בגוגל", "(direct)": "ישיר",
          "omdim-al-haraglayim.blogspot.com": "הבלוג", "salshikum.blogspot.com": "בלוג סל שיקום"}
 CLICKS = {"bookpod_click": "בוקפוד", "buy_click": "קנייה", "lecture_click": "הרצאות", "whatsapp_click": "וואטסאפ",
           "join_click": "ד\"ר סבתא", "rate_click": "דירוג", "review_click": "ביקורת באמזון"}
