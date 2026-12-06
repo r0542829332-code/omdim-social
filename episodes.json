@@ -1124,6 +1124,20 @@
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
    "episodeType": "full",
    "section": "40"
+  },
+  {
+   "guid": "9663bcd7-b5fe-5d38-8438-4f07e1cde6cb",
+   "title": "זכות, לא בושה – פרק 1: מה זה סל שיקום, ולמי מגיע",
+   "description": "<p>פרק 1: מה זה סל שיקום, ולמי מגיע – מתוך ספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\" מאת רם שמריהו מנשה: מדריך פשוט, צעד אחר צעד, לזכויות בסל השיקום של משרד הבריאות.</p><p>הספר המלא לקריאה חינם: <a href=\"https://r0542829332-code.github.io/omdim-social/zchut/\">https://r0542829332-code.github.io/omdim-social/zchut/</a></p><p>המידע כללי ואינו ייעוץ רפואי או משפטי. במצוקה רגשית: ער\"ן 1201.</p>",
+   "season": 3,
+   "episode": 2,
+   "book": "zchut",
+   "pubDate": "Sun, 06 Dec 2026 09:04:42 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/zchut_02.mp3",
+   "length": 2386172,
+   "duration": "00:02:29",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
+   "episodeType": "full"
   }
  ]
 }
