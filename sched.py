@@ -43,6 +43,7 @@ def tick():
         print("הופעל:" if r.returncode == 0 else "נכשל:", wf, r.stderr.strip()[:200])
         if r.returncode == 0:
             st[wf] = today
+            import time; time.sleep(75)  # לא מפעילים כמה פעולות באותה דקה (Gemini חוסם עומס רגעי)
     ST.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     # כמה שניות עד הפעולה הבאה שעוד לא רצה היום
     waits = []

@@ -35,7 +35,7 @@ FIELDS = [
     "date", "fb_followers", "fb_post_impressions_28d", "fb_video_views_28d",
     "ig_followers", "ig_posts", "ig_reach_28d", "ig_views_28d",
     "yt_subscribers", "yt_views_total", "yt_videos",
-    "feed_episodes", "apple_listed", "fb_scheduled_14d", "errors",
+    "feed_episodes", "apple_listed", "fb_scheduled_14d", "fb_posts_7d", "errors",
 ]
 errors = []
 
@@ -129,6 +129,8 @@ def main():
         row["fb_post_impressions_28d"] = safe("fb_impressions", lambda: insight_sum(FB_PAGE_ID, "page_media_view"))
         row["fb_video_views_28d"] = safe("fb_video_views", lambda: insight_sum(FB_PAGE_ID, "page_video_views"))
         row["fb_scheduled_14d"] = safe("fb_scheduled", scheduled_posts)
+        since7 = int(dt.datetime.now(dt.timezone.utc).timestamp()) - 7 * 86400
+        row["fb_posts_7d"] = safe("fb_posts_7d", lambda: len(graph(f"{FB_PAGE_ID}/published_posts", fields="id", since=since7, limit=100).get("data", [])))
     else:
         errors.append("fb: חסרים מפתחות")
 
@@ -182,7 +184,7 @@ def main():
     he = ["תאריך", "עוקבים בפייסבוק", "צפיות בפייסבוק 28 יום", "צפיות וידאו בפייסבוק 28 יום",
           "עוקבים באינסטגרם", "פוסטים באינסטגרם", "חשיפה באינסטגרם 28 יום", "צפיות באינסטגרם 28 יום",
           "מנויים ביוטיוב", "צפיות ביוטיוב (סך הכול)", "סרטונים ביוטיוב",
-          "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)"]
+          "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)", "פוסטים שפורסמו בפייסבוק (7 ימים)"]
     with (OUT / "sheet.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(he)

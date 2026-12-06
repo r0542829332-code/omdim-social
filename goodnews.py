@@ -16,11 +16,13 @@ TRUSTED = ("ynet.co.il", "mako.co.il", "haaretz.co.il", "maariv.co.il", "israelh
            "nocamels.com", "israel21c.org", "davar1.co.il", "kikar.co.il", "srugim.co.il", "news1.co.il", "bhol.co.il")
 
 
-def gemini(prompt):
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
-                       "generationConfig": {"temperature": 0.5}}).encode()
+def gemini(prompt, search=True):
+    b = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.5}}
+    if search:
+        b["tools"] = [{"google_search": {}}]
+    body = json.dumps(b).encode()
     for model in ("gemini-flash-latest", "gemini-flash-lite-latest"):
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                              data=body, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
@@ -32,8 +34,39 @@ def gemini(prompt):
                 return txt, links
             except Exception as e:
                 print(f"Gemini ({model}) נכשל:", str(e)[:200], flush=True)
-                time.sleep(15)
+                time.sleep(45 * (attempt + 1))  # עומס רגעי - מחכים יותר בכל ניסיון
     return None, []
+
+
+RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.israel21c.org/feed/", "https://nocamels.com/feed/",
+       "https://www.davar1.co.il/feed/", "https://www.geektime.co.il/feed/", "https://www.maariv.co.il/Rss/RssChadashot",
+       "https://www.kikar.co.il/rss", "https://www.srugim.co.il/feed")
+
+
+def rss_items(used):
+    """ידיעות מ-48 השעות האחרונות מאתרי חדשות אמינים (בלי חיפוש בגוגל, שיש לו מכסה נפרדת וקטנה)."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    now = datetime.datetime.now(datetime.timezone.utc)
+    items = []
+    for u in RSS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                root = ET.fromstring(r.read())
+        except Exception as e:
+            print("RSS נכשל:", u, str(e)[:80]); continue
+        for it in root.iter("item"):
+            link = (it.findtext("link") or "").strip()
+            title = re.sub(r"<[^>]+>", "", it.findtext("title") or "").strip()
+            desc = re.sub(r"<[^>]+>|\s+", " ", it.findtext("description") or "").strip()[:300]
+            try:
+                age = now - parsedate_to_datetime(it.findtext("pubDate") or "")
+            except Exception:
+                continue
+            if link and title and age < datetime.timedelta(hours=48) and trusted(link) and link not in used:
+                items.append({"title": title, "desc": desc, "url": link})
+    print("ידיעות מ-RSS:", len(items))
+    return items[:120]
 
 
 def resolve(url):
@@ -107,7 +140,22 @@ def main():
               "החזר רק JSON במבנה: {\"title\": \"כותרת קצרה ומעוררת חיוך בעברית, עד 9 מילים\", "
               "\"summary\": \"3-4 משפטים בעברית פשוטה, במילים שלך (לא העתקה מהכתבה), מה קרה ולמה זה משמח\", "
               "\"source_name\": \"שם האתר\", \"source_url\": \"כתובת הכתבה\"}")
-    txt, links = gemini(prompt)
+    items = rss_items(used)
+    txt, links = None, []
+    if items:
+        rss_prompt = ("לפניך רשימת ידיעות מישראל מ-48 השעות האחרונות. בחר ידיעה חיובית ומחממת לב אחת: הישג רפואי או מדעי, המצאה, "
+                      "התנדבות ועזרה לזולת, הצלחה של אדם פרטי, קהילה, טבע, חקלאות, ספורט (ניצחון אישי) או תרבות.\n"
+                      "אסור: פוליטיקה, בחירות, ממשלה, מלחמה, צבא, ביטחון, פיגועים, תאונות, מחלות קשות, פשע, מחלוקות דתיות.\n"
+                      "כתוב רק לפי מה שמופיע בכותרת ובתקציר. אל תמציא שום פרט. אם אין ידיעה מתאימה החזר {}.\n"
+                      "החזר רק JSON במבנה: {\"title\": \"כותרת קצרה ומעוררת חיוך בעברית, עד 9 מילים\", "
+                      "\"summary\": \"2-3 משפטים בעברית פשוטה, במילים שלך, מה קרה ולמה זה משמח\", "
+                      "\"source_name\": \"שם האתר\", \"source_url\": \"הכתובת בדיוק כפי שהיא ברשימה\"}\n\n"
+                      + json.dumps(items, ensure_ascii=False))
+        txt, _ = gemini(rss_prompt, search=False)
+        if txt and not re.search(r'"source_url"\s*:\s*"http', txt):
+            txt = None  # לא נמצאה ידיעה מתאימה ברשימה
+    if not txt:
+        txt, links = gemini(prompt)
     if not txt:
         sys.exit("Gemini לא החזיר תשובה")
     m = re.search(r"\{.*\}", txt, re.S)

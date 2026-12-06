@@ -124,7 +124,7 @@ def main():
     out.append(f"• \"זכות, לא בושה\" כספר שמע: {done} חלקים הוקראו" + (f" | חלק {', '.join(waiting)} מחכה לאישור שלך במייל" if waiting else ""))
 
     out += ["", "<b>📱 רשתות</b>", line("עוקבים בפייסבוק", "fb_followers"), line("צפיות בפייסבוק 28 יום", "fb_post_impressions_28d"),
-            line("פוסטים מתוזמנים בפייסבוק (14 יום)", "fb_scheduled_14d"),
+            line("פוסטים שפורסמו בפייסבוק (7 ימים)", "fb_posts_7d"),
             line("עוקבים באינסטגרם", "ig_followers"), line("צפיות באינסטגרם 28 יום", "ig_views_28d")]
     if tg_count is not None:
         out.append(f"• מנויים בערוץ הטלגרם: {tg_count}")
