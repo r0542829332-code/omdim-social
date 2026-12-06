@@ -1,5 +1,5 @@
 """נתוני Google Analytics לדוח הבוקר: מבקרים לפי ערוץ ולחיצות על קנייה והרצאות, אתמול ו-7 ימים.
-עובד רק אם הוגדרו ב-GitHub הסודות GA_SA_KEY (קובץ JSON של חשבון שירות) ו-GA_PROPERTY_ID (מספר הנכס).
+עובד רק אם הוגדר ב-GitHub הסוד GA_SA_KEY (קובץ JSON של חשבון השירות ga-reader, הרשאת צפייה בלבד).
 בלי הסודות – מחזיר רשימה ריקה והדוח ממשיך כרגיל."""
 import json, os
 
@@ -13,7 +13,7 @@ CLICKS = {"bookpod_click": "בוקפוד", "buy_click": "קנייה", "lecture_c
 
 
 def lines():
-    key, prop = os.environ.get("GA_SA_KEY"), os.environ.get("GA_PROPERTY_ID", "").strip()
+    key, prop = os.environ.get("GA_SA_KEY"), (os.environ.get("GA_PROPERTY_ID") or "567148500").strip()  # נכס "נכסי רם מנשה – אתר ובלוגים"
     if not key or not prop:
         return []
     try:
