@@ -48,6 +48,15 @@ NS = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
 UA = {"User-Agent": "Mozilla/5.0 (omdim-feed)"}
 
 
+
+OP3 = "https://op3.dev/e/"
+
+
+def op3(url):
+    """מונה הורדות חינמי ופתוח (OP3, ביקש רם 6.12.2026): הקישור עובר דרך op3.dev, נספר ומופנה לקובץ המקורי."""
+    url = url.replace(OP3, "")
+    return OP3 + (url.split("://", 1)[1] if "://" in url else url)
+
 def log(*a):
     print(*a, flush=True)
 
@@ -284,7 +293,7 @@ def build():
                 f"<itunes:summary>{cdata(it['description'])}</itunes:summary>",
                 f'<guid isPermaLink="false">{e(it["guid"])}</guid>',
                 f"<pubDate>{e(it['pubDate'])}</pubDate>",
-                f'<enclosure url="{e(it["audio"])}" length="{it["length"]}" type="audio/mpeg"/>',
+                f'<enclosure url="{e(op3(it["audio"]))}" length="{it["length"]}" type="audio/mpeg"/>',
                 f"<itunes:duration>{e(it['duration'])}</itunes:duration>",
                 "<itunes:explicit>false</itunes:explicit>",
                 f"<itunes:episodeType>{e(it.get('episodeType', 'full'))}</itunes:episodeType>"]

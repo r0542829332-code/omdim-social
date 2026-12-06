@@ -353,13 +353,19 @@ def yt_access_token():
     return json.loads(http("https://oauth2.googleapis.com/token", data=body))["access_token"]
 
 
+# הזמנה להירשם וקישורים בסוף כל תיאור ביוטיוב (ביקש רם 6.12.2026)
+YT_FOOTER = ("\n\n━━━━━━━━━━\n🔔 להרשמה לערוץ: https://www.youtube.com/channel/UCp42msKfLL-Tm70Fm-X0PCQ?sub_confirmation=1\n"
+             "🌐 כל הספרים, ההרצאות ומוצרי האלוורה: https://r0542829332-code.github.io/omdim-social/?utm_source=youtube&utm_medium=social&utm_campaign=description\n"
+             "🎧 ספרי השמע בספוטיפיי: https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob")
+
+
 def post_youtube(mp4, title, caption, full=False):
     tok = yt_access_token()
     t = strip_book(title)
     bn = book_name(title)
     yt_title = f"{t} | {bn} – ספר שמע מלא" if full else f"{t} | {bn} #Shorts"
     meta = {"snippet": {"title": yt_title[:100],
-                        "description": caption[:4900], "categoryId": "26",
+                        "description": (caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
                         "defaultLanguage": "he", "tags": (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     data = mp4.read_bytes()
