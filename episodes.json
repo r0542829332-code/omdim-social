@@ -1138,6 +1138,36 @@
    "duration": "00:02:29",
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
    "episodeType": "full"
+  },
+  {
+   "guid": "3eff0e8d-d3f9-58e3-ae1e-95687d4b06b0",
+   "title": "מפגש 41: שבע יפול וקם",
+   "description": "<p>מפגש 41: שבע יפול וקם.</p><p>מפגש 41 מתוך 48 בספר השמע \"עומדים על הרגליים\" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href=\"https://r0542829332-code.github.io/omdim-social/\">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href=\"https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836\">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>",
+   "season": 2,
+   "episode": 41,
+   "book": "omdim",
+   "pubDate": "Sun, 06 Dec 2026 09:33:21 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/omdim_41.mp3",
+   "length": 4269979,
+   "duration": "00:08:38",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
+   "episodeType": "full",
+   "section": "41"
+  },
+  {
+   "guid": "4c60f579-4ddc-5633-9923-f08891cdfc61",
+   "title": "מפגש 42: בין שמיים לארץ",
+   "description": "<p>מפגש 42: בין שמיים לארץ.</p><p>מפגש 42 מתוך 48 בספר השמע \"עומדים על הרגליים\" מאת רם שמריהו מנשה: תרגול עדין לשיפור שיווי המשקל ולמניעת נפילות, בהשראת צ'יקונג וטאי צ'י. מתאים לתרגול בגיל הזהב, בבית, ליד כיסא יציב ובקצב שלכם.</p><p>כל המפגשים לפי הסדר, ותמלולים: <a href=\"https://r0542829332-code.github.io/omdim-social/\">https://r0542829332-code.github.io/omdim-social/</a><br>הספר המודפס: <a href=\"https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836\">bookpod.co.il</a></p><p>התרגול אינו מחליף ייעוץ רפואי. אם יש לכם בעיה רפואית, התייעצו עם הרופא לפני שמתחילים.</p>",
+   "season": 2,
+   "episode": 42,
+   "book": "omdim",
+   "pubDate": "Sun, 06 Dec 2026 09:33:22 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/omdim_42.mp3",
+   "length": 4488287,
+   "duration": "00:09:05",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
+   "episodeType": "full",
+   "section": "42"
   }
  ]
 }
