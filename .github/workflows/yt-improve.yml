@@ -1,0 +1,39 @@
+name: שיפור ערוץ היוטיוב (הזמנה להירשם, קישורים ורשימת השמעה)
+
+# ביקש רם 6.12.2026. רץ כל יום עד שכל הסרטונים מעודכנים (מכסת יוטיוב: ~150 עדכונים ביום).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = קריאה בלבד, run = ביצוע"
+        default: "run"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-improve
+  cancel-in-progress: false
+
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python yt_improve.py ${{ github.event.inputs.mode || 'run' }}
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add stats/yt_improve.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "יוטיוב – מצב שיפור"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
