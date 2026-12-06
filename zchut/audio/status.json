@@ -9,10 +9,14 @@
   },
   "02": {
    "title": "פרק 1: מה זה סל שיקום, ולמי מגיע",
-   "status": "approved",
+   "status": "done",
    "emailed_at": "2026-12-05",
    "thread": "1a24316017f57ff5",
    "approved_at": "2026-12-05"
+  },
+  "03": {
+   "title": "פרק 2: כל מה שסל השיקום נותן",
+   "status": "pending"
   }
  }
 }
