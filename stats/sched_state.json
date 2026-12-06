@@ -1,12 +1,14 @@
 {
- "stats.yml": "2026-12-05",
+ "stats.yml": "2026-12-06",
  "post.yml": "2026-12-05",
  "ig-hanukkah.yml": "2026-12-05",
  "bluesky.yml": "2026-12-05",
- "report.yml": "2026-12-05",
- "zchut-audio.yml": "2026-12-05",
- "content.yml": "2026-12-05",
+ "report.yml": "2026-12-06",
+ "zchut-audio.yml": "2026-12-06",
+ "content.yml": "2026-12-06",
  "episode-pages.yml": "2026-12-05",
- "zchut.yml": "2026-12-05",
- "goodnews.yml": "2026-12-05"
+ "zchut.yml": "2026-12-06",
+ "goodnews.yml": "2026-12-06",
+ "health.yml": "2026-12-06",
+ "weekly.yml": "2026-12-06"
 }
