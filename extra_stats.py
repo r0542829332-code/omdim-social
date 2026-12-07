@@ -47,41 +47,49 @@ def _short(t, n=70):
 
 # ---------- פייסבוק ואינסטגרם: הפוסט המצליח של השבוע ----------
 def top_posts():
+    """כל רשת בנפרד – אם אחת נכשלת, השנייה עדיין נבדקת. פייסבוק דרך נתוני התובנות (הרשאה שכבר קיימת)."""
     out = []
     since = int(dt.datetime.now(dt.timezone.utc).timestamp()) - 7 * 86400
     if FB_TOKEN and FB_PAGE_ID:
-        d = _get(f"{GRAPH}/{FB_PAGE_ID}/published_posts", {
-            "fields": "message,permalink_url,reactions.summary(total_count),comments.summary(total_count),shares",
-            "since": since, "limit": 50, "access_token": FB_TOKEN})
-        best = None
-        for p in d.get("data", []):
-            score = ((p.get("reactions") or {}).get("summary", {}).get("total_count", 0)
-                     + (p.get("comments") or {}).get("summary", {}).get("total_count", 0)
-                     + (p.get("shares") or {}).get("count", 0))
-            if best is None or score > best[0]:
-                best = (score, p)
-        if best:
-            p = best[1]
-            out.append({"net": "פייסבוק", "text": _short(p.get("message")), "url": p.get("permalink_url", ""),
-                        "score": best[0], "label": "תגובות, לייקים ושיתופים"})
+        try:
+            d = _get(f"{GRAPH}/{FB_PAGE_ID}/published_posts", {
+                "fields": "message,permalink_url,insights.metric(post_reactions_by_type_total,post_clicks)",
+                "since": since, "limit": 50, "access_token": FB_TOKEN})
+            best = None
+            for p in d.get("data", []):
+                score = 0
+                for m in (p.get("insights") or {}).get("data", []):
+                    v = (m.get("values") or [{}])[0].get("value", 0)
+                    score += sum(v.values()) if isinstance(v, dict) else (v or 0)
+                if best is None or score > best[0]:
+                    best = (score, p)
+            if best:
+                p = best[1]
+                out.append({"net": "פייסבוק", "text": _short(p.get("message")), "url": p.get("permalink_url", ""),
+                            "score": best[0], "label": "תגובות ולחיצות"})
+        except Exception as e:
+            print("top_posts פייסבוק:", str(e)[:150])
     if FB_TOKEN and IG_USER_ID:
-        d = _get(f"{GRAPH}/{IG_USER_ID}/media", {"fields": "caption,permalink,like_count,comments_count,timestamp",
-                                                   "limit": 50, "access_token": FB_TOKEN})
-        best = None
-        for p in d.get("data", []):
-            try:
-                t = dt.datetime.fromisoformat(p["timestamp"].replace("+0000", "+00:00")).timestamp()
-            except Exception:
-                continue
-            if t < since:
-                continue
-            score = p.get("like_count", 0) + p.get("comments_count", 0)
-            if best is None or score > best[0]:
-                best = (score, p)
-        if best:
-            p = best[1]
-            out.append({"net": "אינסטגרם", "text": _short(p.get("caption")), "url": p.get("permalink", ""),
-                        "score": best[0], "label": "לייקים ותגובות"})
+        try:
+            d = _get(f"{GRAPH}/{IG_USER_ID}/media", {"fields": "caption,permalink,like_count,comments_count,timestamp",
+                                                       "limit": 50, "access_token": FB_TOKEN})
+            best = None
+            for p in d.get("data", []):
+                try:
+                    t = dt.datetime.fromisoformat(p["timestamp"].replace("+0000", "+00:00")).timestamp()
+                except Exception:
+                    continue
+                if t < since:
+                    continue
+                score = p.get("like_count", 0) + p.get("comments_count", 0)
+                if best is None or score > best[0]:
+                    best = (score, p)
+            if best:
+                p = best[1]
+                out.append({"net": "אינסטגרם", "text": _short(p.get("caption")), "url": p.get("permalink", ""),
+                            "score": best[0], "label": "לייקים ותגובות"})
+        except Exception as e:
+            print("top_posts אינסטגרם:", str(e)[:150])
     return out
 
 
