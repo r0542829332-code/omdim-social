@@ -79,8 +79,7 @@ def write(extra=None, status=None):
         "metrics": [{"name": n, "key": k, "group": g} for n, k, g in METRICS],
         "series": series,
         "status": status if status is not None else old.get("status", {}),
-        "not_measured": ["האזנות בספוטיפיי (ספוטיפיי לא מאפשר לקרוא אותן מבחוץ)",
-                         "מכירות פוראוור", "מכירות בוקפוד – בדוח השבועי ביום ראשון"],
+        "not_measured": ["מכירות בוקפוד ופוראוור, ספוטיפיי, פינטרסט, טיקטוק, X ולינקדאין – מתעדכנים פעם בשבוע (מחוונים עם 📅)"],
         "extra_hist": ex_hist,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
