@@ -1,0 +1,36 @@
+name: אתגר 21 יום על הרגליים (בוט טלגרם)
+
+# כל 3 שעות: קורא הצטרפויות חדשות לבוט, ושולח לכל משתתף את היום הבא (פעם ביום לכל משתתף).
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: challenge
+  cancel-in-progress: false
+
+jobs:
+  challenge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography==44.0.0
+      - run: python challenge.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add challenge 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "אתגר 21 יום – עדכון"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done

@@ -200,17 +200,14 @@ def main():
     if not TG or os.environ.get("DASH_ONLY"):  # עדכון הלוח בלבד, בלי לשלוח שוב את הדוח בטלגרם
         return
     chat = state.get("report_chat")
-    if not chat:  # רם לחץ Start אצל הבוט? לוקחים את מזהה הצ'אט הפרטי שלו
-        u = tg("getUpdates", allowed_updates='["message"]')
-        for m in (u or {}).get("result", []):
-            msg = m.get("message", {})
-            if msg.get("chat", {}).get("type") == "private":
-                chat = msg["chat"]["id"]
-        if chat:
-            state["report_chat"] = chat
-            post.save_state(state)
+    if not chat:  # רם נרשם דרך t.me/omdim_ram_menashe_bot?start=report – challenge.py שומר את זה מוצפן
+        try:
+            import challenge
+            chat = challenge.load().get("report_chat")
+        except Exception as e:
+            print("קריאת מזהה הצ'אט נכשלה:", e)
     if not chat:
-        print("רם עוד לא לחץ Start אצל הבוט - הדוח נשמר רק ב-stats/daily_report.md"); return
+        print("רם עוד לא נרשם לדוח בבוט (start=report) - הדוח נשמר רק ב-stats/daily_report.md"); return
     r = tg("sendMessage", chat_id=chat, text=text, parse_mode="HTML", disable_web_page_preview="true")
     print("נשלח בטלגרם" if r and r.get("ok") else f"שליחה נכשלה: {r}")
 
