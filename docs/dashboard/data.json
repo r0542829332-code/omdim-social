@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T17:55:50Z",
+"updated": "2026-12-07T20:49:28Z",
 "data_date": "2026-12-07",
 "goal": {
 "name": "יעד המיליון",
@@ -62,6 +62,51 @@
 "name": "צפיות ביוטיוב (סך הכול)",
 "key": "yt_views_total",
 "group": "צפיות"
+},
+{
+"name": "צפיות ביוטיוב (7 ימים)",
+"key": "yt_views_7d",
+"group": "צפיות"
+},
+{
+"name": "שעות צפייה ביוטיוב (7 ימים)",
+"key": "yt_watch_hours_7d",
+"group": "צפיות"
+},
+{
+"name": "מנויים חדשים ביוטיוב (7 ימים)",
+"key": "yt_subs_gained_7d",
+"group": "רשתות"
+},
+{
+"name": "צפיות ממוצעות לפוסט בטלגרם",
+"key": "tg_avg_views",
+"group": "צפיות"
+},
+{
+"name": "הורדות הפודקאסט (7 ימים)",
+"key": "podcast_downloads_7d",
+"group": "צפיות"
+},
+{
+"name": "הורדות הפודקאסט (30 יום)",
+"key": "podcast_downloads_30d",
+"group": "צפיות"
+},
+{
+"name": "מבקרים באתר ובבלוגים (7 ימים)",
+"key": "site_visitors_7d",
+"group": "אתר"
+},
+{
+"name": "לחיצות על חנות פוראוור (7 ימים)",
+"key": "forever_clicks_7d",
+"group": "אתר"
+},
+{
+"name": "לחיצות על ספרים בבוקפוד (7 ימים)",
+"key": "bookpod_clicks_7d",
+"group": "אתר"
 },
 {
 "name": "פרקים בפודקאסט (ספוטיפיי, אפל, אמזון)",
@@ -218,7 +263,12 @@
 0.0
 ]
 ],
-"th_followers": [],
+"th_followers": [
+[
+"2026-12-07",
+2.0
+]
+],
 "fb_post_impressions_28d": [
 [
 "2026-11-29",
@@ -385,6 +435,35 @@
 13732.0
 ]
 ],
+"yt_views_7d": [],
+"yt_watch_hours_7d": [],
+"yt_subs_gained_7d": [],
+"tg_avg_views": [
+[
+"2026-12-07",
+1.2
+]
+],
+"podcast_downloads_7d": [],
+"podcast_downloads_30d": [],
+"site_visitors_7d": [
+[
+"2026-12-07",
+13.0
+]
+],
+"forever_clicks_7d": [
+[
+"2026-12-07",
+0.0
+]
+],
+"bookpod_clicks_7d": [
+[
+"2026-12-07",
+2.0
+]
+],
 "feed_episodes": [
 [
 "2026-11-29",
@@ -527,15 +606,79 @@
 ],
 "zchut_pages": null,
 "zchut_last": "",
-"failed": [
-"כתיבה יומית – זכות, לא בושה (Gemini)",
-"שיפור ערוץ היוטיוב (הזמנה להירשם, קישורים ורשימת השמעה)"
-],
+"failed": [],
 "visitors": [
-"אתמול: 8 מבקרים (ישיר 8)",
-"7 ימים: 14 מבקרים (ישיר 12, בלוסקיי 1, פייסבוק 1)",
-"לחיצות ב-7 ימים: קנייה 2"
+"🌐 מבקרים באתר ובבלוגים",
+"• אתמול: 8 מבקרים (ישיר 8)",
+"• 7 ימים: 14 מבקרים (ישיר 12, בלוסקיי 1, פייסבוק 1)",
+"• לחיצות ב-7 ימים: קנייה 2"
+],
+"highlights": {
+"top_videos": [
+{
+"title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/O9WbZORpIio",
+"views": 61,
+"subs": null
+},
+{
+"title": "פרק 13: פתיחת שלב ראשון: שורשים ויציבות | עומדים על הרגליים …",
+"url": "https://youtu.be/LaEHe2vozbQ",
+"views": 44,
+"subs": null
+},
+{
+"title": "פתח דבר: למה יש לך טלפון נייד? | זכות, לא בושה #Shorts",
+"url": "https://youtu.be/SzwmOtXks9s",
+"views": 43,
+"subs": null
+},
+{
+"title": "מפגש 4: להרים את הראש | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/1HLxXmvtBjY",
+"views": 40,
+"subs": null
+},
+{
+"title": "מפגש 2: השורש | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/pGocYKvB3EY",
+"views": 35,
+"subs": null
+}
+],
+"visitors_daily": [
+[
+"2026-12-03",
+1
+],
+[
+"2026-12-04",
+2
+],
+[
+"2026-12-05",
+2
+],
+[
+"2026-12-06",
+8
 ]
+],
+"sources_7d": [
+[
+"ישיר",
+12
+],
+[
+"בלוסקיי",
+1
+],
+[
+"פייסבוק",
+1
+]
+]
+}
 },
 "not_measured": [
 "מכירות בוקפוד ופוראוור, ספוטיפיי, פינטרסט, טיקטוק, X ולינקדאין – מתעדכנים פעם בשבוע (מחוונים עם 📅)"
@@ -546,7 +689,12 @@
 "bsky_followers": 0,
 "bsky_posts": 2,
 "blog_omdim": 34,
-"blog_zchut": 8
+"blog_zchut": 8,
+"site_visitors_7d": 13,
+"forever_clicks_7d": 0,
+"bookpod_clicks_7d": 2,
+"tg_avg_views": 1.2,
+"th_followers": 2
 }
 }
 }
