@@ -23,6 +23,15 @@ METRICS = [
     ("חשיפה באינסטגרם (28 יום)", "ig_reach_28d", "צפיות"),
     ("צפיות וידאו בפייסבוק (28 יום)", "fb_video_views_28d", "צפיות"),
     ("צפיות ביוטיוב (סך הכול)", "yt_views_total", "צפיות"),
+    ("צפיות ביוטיוב (7 ימים)", "yt_views_7d", "צפיות"),
+    ("שעות צפייה ביוטיוב (7 ימים)", "yt_watch_hours_7d", "צפיות"),
+    ("מנויים חדשים ביוטיוב (7 ימים)", "yt_subs_gained_7d", "רשתות"),
+    ("צפיות ממוצעות לפוסט בטלגרם", "tg_avg_views", "צפיות"),
+    ("הורדות הפודקאסט (7 ימים)", "podcast_downloads_7d", "צפיות"),
+    ("הורדות הפודקאסט (30 יום)", "podcast_downloads_30d", "צפיות"),
+    ("מבקרים באתר ובבלוגים (7 ימים)", "site_visitors_7d", "אתר"),
+    ("לחיצות על חנות פוראוור (7 ימים)", "forever_clicks_7d", "אתר"),
+    ("לחיצות על ספרים בבוקפוד (7 ימים)", "bookpod_clicks_7d", "אתר"),
     ("פרקים בפודקאסט (ספוטיפיי, אפל, אמזון)", "feed_episodes", "תוכן"),
     ("סרטונים ביוטיוב", "yt_videos", "תוכן"),
     ("פוסטים באינסטגרם", "ig_posts", "תוכן"),
@@ -89,3 +98,29 @@ def write(extra=None, status=None):
 
 if __name__ == "__main__":
     write()
+
+
+def _steps():
+    base = 1
+    while base < 10**9:
+        for s in (1, 2.5, 5):
+            yield s * base * 10
+        base *= 10
+
+
+def milestones():
+    """מחוונים מצטברים (עוקבים, מנויים, צפיות סך הכול) שעברו יעד עגול מהמדידה הקודמת לאחרונה."""
+    if not OUT.exists():
+        return []
+    d = json.loads(OUT.read_text(encoding="utf-8"))
+    names = {m["key"]: m["name"] for m in d.get("metrics", []) if m["group"] == "רשתות" or m["key"] == "yt_views_total"}
+    wins = []
+    for k, n in names.items():
+        pts = d.get("series", {}).get(k, [])
+        if len(pts) < 2:
+            continue
+        before, now = pts[-2][1], pts[-1][1]
+        hit = [m for m in _steps() if before < m <= now]
+        if hit:
+            wins.append(f"{n}: עברת את {int(max(hit)):,} (עכשיו {int(now):,})")
+    return wins

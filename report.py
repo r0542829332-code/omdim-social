@@ -170,13 +170,25 @@ def main():
                 th_followers = j["data"][0]["total_value"]["value"]
             except (TypeError, KeyError, IndexError):
                 print("ת'רדס: אין הרשאה לקרוא עוקבים")
+        xn, hl = {}, {}
+        try:
+            import extra_stats
+            xn, hl = extra_stats.collect()
+        except Exception as e:
+            print("תוספות:", e)
         dashboard.write(
-            extra={"tg_members": tg_count, "th_followers": th_followers,
+            extra={**xn, "tg_members": tg_count, "th_followers": th_followers,
                    "bsky_followers": (bsky or {}).get("followersCount"),
                    "bsky_posts": (bsky or {}).get("postsCount"), **blogs},
             status={"audio_done": done, "audio_waiting": waiting,
                     "zchut_pages": zs.get("pages"), "zchut_last": zs.get("last_chapter", ""),
-                    "failed": bad, "visitors": [x.replace("<b>", "").replace("</b>", "") for x in ga if x.strip()]})
+                    "failed": bad, "visitors": [x.replace("<b>", "").replace("</b>", "") for x in ga if x.strip()],
+                    "highlights": hl})
+        # התראה על הצלחות: מחוון שעבר יעד (10, 25, 50, 100, 250...) מאתמול להיום
+        wins = dashboard.milestones()
+        if wins:
+            text_wins = ["🎉 <b>הצלחות חדשות!</b>"] + [f"• {w}" for w in wins] + [""]
+            out[3:3] = text_wins
     except Exception as e:
         print("לוח מחוונים:", e)
     out += ["", "מכירות בוקפוד: בדוח השבועי ביום ראשון.", "הורדות הפודקאסט נספרות מ-7.12 במונה OP3 (אפל, אמזון ושאר האפליקציות). ספוטיפיי שומר עותק משלו ולכן לא נספר שם.", "לא נמדד: מכירות פוראוור."]
@@ -185,7 +197,7 @@ def main():
     print(text)
 
     post.save_state(state)
-    if not TG:
+    if not TG or os.environ.get("DASH_ONLY"):  # עדכון הלוח בלבד, בלי לשלוח שוב את הדוח בטלגרם
         return
     chat = state.get("report_chat")
     if not chat:  # רם לחץ Start אצל הבוט? לוקחים את מזהה הצ'אט הפרטי שלו

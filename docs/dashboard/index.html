@@ -44,6 +44,16 @@
   .lamp b{display:block;margin-bottom:4px}
   .lamp div{line-height:1.55;font-size:14px}
   .muted{color:var(--muted)}
+  .hlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .box{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .box h3{margin:0 0 10px;font-size:16px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff12;font-size:14px;line-height:1.45}
+  .row:last-child{border-bottom:0}
+  .row a{color:var(--text);text-decoration:none} .row a:hover{color:var(--accent)}
+  .row b{color:var(--gold);white-space:nowrap}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:120px;direction:ltr;margin-top:6px}
+  .bars div{flex:1;background:linear-gradient(#3fd0c9,#2a8f8a);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000c;padding:2px 6px;border-radius:6px;font-size:11px;white-space:nowrap;direction:rtl}
   footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 16px 30px;line-height:1.7}
   #err{display:none;text-align:center;color:var(--down);padding:30px}
 </style>
@@ -57,6 +67,7 @@
   <div id="err">לא הצלחתי לטעון את הנתונים כרגע. נסו לרענן בעוד דקה.</div>
   <section class="goal" id="goal"></section>
   <div id="groups"></div>
+  <div id="hl"></div>
   <h2>🚦 נורות מצב</h2>
   <div class="lamps" id="lamps"></div>
 </main>
@@ -64,7 +75,7 @@
 
 <script>
 const fmt = n => n == null ? "—" : Math.round(n).toLocaleString("he-IL");
-const ICON = {"רשתות":"👥 עוקבים ומנויים","צפיות":"👁️ צפיות וחשיפה","תוכן":"📚 תוכן שפורסם","מכירות":"🛒 מכירות (מתעדכן פעם בשבוע)"};
+const ICON = {"רשתות":"👥 עוקבים ומנויים","צפיות":"👁️ צפיות וחשיפה","תוכן":"📚 תוכן שפורסם","מכירות":"🛒 מכירות (מתעדכן פעם בשבוע)","אתר":"🌐 אתר, בלוגים ולחיצות על קנייה"};
 
 function nextMilestone(v){
   const steps=[1,2.5,5];
@@ -164,7 +175,24 @@ function render(d){
   }
   document.getElementById("groups").innerHTML=html;
 
-  const s=d.status||{}, lamps=[];
+  const s=d.status||{}, lamps=[], h=s.highlights||{};
+  const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let hb="";
+  if(h.top_posts&&h.top_posts.length)
+    hb+=`<div class="box"><h3>🏆 הפוסט המצליח של השבוע</h3>`+h.top_posts.map(p=>
+      `<div class="row"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.net)}: ${esc(p.text)}</a><b>${fmt(p.score)} ${esc(p.label)}</b></div>`).join("")+`</div>`;
+  if(h.top_videos&&h.top_videos.length)
+    hb+=`<div class="box"><h3>▶️ הסרטונים המובילים ביוטיוב (7 ימים)</h3>`+h.top_videos.map(v=>
+      `<div class="row"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><b>${fmt(v.views)} צפיות${v.subs?` · +${fmt(v.subs)} מנויים`:""}</b></div>`).join("")+`</div>`;
+  if(h.visitors_daily&&h.visitors_daily.length){
+    const mx=Math.max(1,...h.visitors_daily.map(x=>x[1]));
+    hb+=`<div class="box"><h3>📈 מבקרים באתר ובבלוגים – כל יום (30 יום)</h3><div class="bars">`+
+      h.visitors_daily.map(([dt,v])=>`<div style="height:${Math.max(2,v/mx*100)}%" data-t="${dt.split("-").reverse().slice(0,2).join(".")}: ${v}"></div>`).join("")+`</div></div>`;
+  }
+  if(h.sources_7d&&h.sources_7d.length)
+    hb+=`<div class="box"><h3>🧭 מאיפה הגיעו המבקרים (7 ימים)</h3>`+h.sources_7d.map(([n,v])=>
+      `<div class="row"><span>${esc(n)}</span><b>${fmt(v)}</b></div>`).join("")+`</div>`;
+  document.getElementById("hl").innerHTML = hb ? `<h2>✨ השבוע במבט אחד</h2><div class="hlgrid">${hb}</div>` : "";
   if(s.failed!=null){
     lamps.push(s.failed.length
       ? ["var(--down)","⚙️ פרסום אוטומטי","יש להתייחס לפעולות הבאות שלא הצליחו ב-24 השעות האחרונות:<br>"+s.failed.join("<br>")]
@@ -177,7 +205,7 @@ function render(d){
   if(s.zchut_pages){
     lamps.push(["var(--accent)","📖 \"זכות, לא בושה\" – כתיבה",`${s.zchut_pages} עמודים${s.zchut_last?"<br>פרק אחרון: "+s.zchut_last:""}`]);
   }
-  if(s.visitors && s.visitors.length){
+  if(s.visitors && s.visitors.length && !(h.visitors_daily&&h.visitors_daily.length)){
     lamps.push(["var(--accent)","🌐 מבקרים באתר ובבלוגים",s.visitors.filter(x=>!/^🌐|מבקרים באתר/.test(x)).map(x=>x.replace(/^•\s*/,"")).join("<br>")]);
   }
   lamps.push(["var(--flat)","ℹ️ לא נמדד כאן",(d.not_measured||[]).join("<br>")]);

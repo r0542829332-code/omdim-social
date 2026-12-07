@@ -3,7 +3,7 @@ import html, json
 from pathlib import Path
 ROOT = Path(__file__).parent
 HOME = "https://r0542829332-code.github.io/omdim-social/"
-GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");</script>'
+GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{gtag("event",v,{transport_type:"beacon",link_url:h})}catch(_){}});</script>'
 CSS = ("body{margin:0;font-family:Heebo,Arial,sans-serif;background:#f7f4ee;color:#1f2a24;line-height:1.7;font-size:18px}"
        ".wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}a{color:#2f6b4f}h1{font-size:30px;line-height:1.25}"
        ".book{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}"

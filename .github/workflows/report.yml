@@ -3,6 +3,11 @@ name: דוח בוקר יומי (בטלגרם)
 # כל בוקר 08:13 שעון ישראל, אחרי איסוף הנתונים (07:41). רץ ב-GitHub בלי Claude, ונשלח לרם בטלגרם.
 on:
   workflow_dispatch:
+    inputs:
+      dash_only:
+        description: "לעדכן רק את לוח המחוונים, בלי לשלוח דוח בטלגרם"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,8 +21,17 @@ jobs:
       GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      OP3_TOKEN: ${{ secrets.OP3_TOKEN }}
       BSKY_HANDLE: ${{ vars.BSKY_HANDLE || secrets.BSKY_HANDLE }}
       GITHUB_TOKEN: ${{ github.token }}
+      DASH_ONLY: ${{ inputs.dash_only && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
