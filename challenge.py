@@ -109,6 +109,14 @@ def run():
     all_days = days()
 
     u = tg("getUpdates", offset=data.get("offset", 0), allowed_updates='["message"]', timeout=0)
+    if not (u or {}).get("ok"):
+        print("קריאת הודעות נכשלה:", str(u)[:200])
+        if "webhook" in str(u).lower():
+            print("לבוט מוגדר webhook - מבטלים אותו כדי שאפשר יהיה לקרוא הודעות")
+            print(tg("deleteWebhook"))
+            u = tg("getUpdates", offset=data.get("offset", 0), allowed_updates='["message"]', timeout=0)
+    print("הודעות חדשות לבוט:", len((u or {}).get("result", [])))
+    reg = False
     joined = left = 0
     for upd in (u or {}).get("result", []):
         data["offset"] = upd["update_id"] + 1
@@ -119,6 +127,7 @@ def run():
         cid, text = str(chat["id"]), (msg.get("text") or "").strip()
         if text.startswith("/start report"):  # רם מבקש את דוח הבוקר
             data["report_chat"] = chat["id"]  # נשמר מוצפן, לא במאגר הגלוי
+            reg = True
             tg("sendMessage", chat_id=cid, text="✅ מעכשיו דוח הבוקר יגיע לכאן כל יום.")
         elif text.startswith("/start"):
             if cid not in people:
@@ -156,6 +165,7 @@ def run():
     data["stats"] = {"active": len(people), "joined_total": data.get("stats", {}).get("joined_total", 0) + joined}
     save(data)
     (ROOT / "challenge" / "stats.json").write_text(json.dumps({**data["stats"], "updated": t}), encoding="utf-8")
+    print("נרשמת לדוח הבוקר:", "כן" if reg else ("כבר רשום" if data.get("report_chat") else "עדיין לא"))
     print(f"הצטרפו {joined}, עזבו {left}, נשלחו {sent} הודעות, משתתפים פעילים: {len(people)}")
 
 
