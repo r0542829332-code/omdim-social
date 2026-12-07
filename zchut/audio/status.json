@@ -1,23 +1,24 @@
 {
-  "parts": {
-    "01": {
-      "title": "פתח דבר: למה יש לך טלפון נייד?",
-      "status": "done",
-      "emailed_at": "2026-12-04",
-      "thread": "1a242f8821daf092",
-      "approved_at": "2026-12-04"
-    },
-    "02": {
-      "title": "פרק 1: מה זה סל שיקום, ולמי מגיע",
-      "status": "done",
-      "emailed_at": "2026-12-05",
-      "thread": "1a24316017f57ff5",
-      "approved_at": "2026-12-05"
-    },
-    "03": {
-      "title": "פרק 2: כל מה שסל השיקום נותן",
-      "status": "emailed",
-      "emailed_at": "2026-12-07"
-    }
+ "parts": {
+  "01": {
+   "title": "פתח דבר: למה יש לך טלפון נייד?",
+   "status": "done",
+   "emailed_at": "2026-12-04",
+   "thread": "1a242f8821daf092",
+   "approved_at": "2026-12-04"
+  },
+  "02": {
+   "title": "פרק 1: מה זה סל שיקום, ולמי מגיע",
+   "status": "done",
+   "emailed_at": "2026-12-05",
+   "thread": "1a24316017f57ff5",
+   "approved_at": "2026-12-05"
+  },
+  "03": {
+   "title": "פרק 2: כל מה שסל השיקום נותן",
+   "status": "emailed",
+   "emailed_at": "2026-12-07",
+   "thread": "1a25028339ada3c2"
   }
+ }
 }
