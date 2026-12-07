@@ -107,5 +107,11 @@
  ],
  "last_book": "omdim",
  "tg_last_book": "omdim",
- "bluesky_dinah": 2
+ "bluesky_dinah": 2,
+ "net_totals": {
+  "2026-12-07": {
+   "followers": 75.0,
+   "views28": 172.0
+  }
+ }
 }
