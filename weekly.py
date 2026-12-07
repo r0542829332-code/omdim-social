@@ -4,6 +4,7 @@
 
 מקורות: stats/history.csv (נאסף כל יום ע"י stats.py), episodes.json, state.json ו-docs/transcripts.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import csv
 import datetime as dt
 import json
@@ -55,7 +56,7 @@ def podcast_index():
         q = urllib.parse.quote(FEED, safe="")
         req = urllib.request.Request(f"https://podcastindex.org/api/podcasts/byfeedurl?url={q}",
                                      headers={"User-Agent": "omdim-weekly"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with polite.urlopen(req, timeout=30) as r:
             d = json.loads(r.read() or b"{}")
         return "כן" if d.get("feed", {}).get("id") else "עדיין לא"
     except Exception:

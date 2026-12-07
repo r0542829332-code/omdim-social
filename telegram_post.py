@@ -3,6 +3,7 @@
 - מפרסם רק בערוץ של רם (הבוט מנהל עם הרשאת הודעות בלבד) - לפי תנאי השימוש של טלגרם.
 - שומר ב-state.json (מפתח telegram) מה פורסם, כדי לא לפרסם פעמיים.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import html, json, os, sys, urllib.error, urllib.request, urllib.parse
 import post
 import utm
@@ -16,7 +17,7 @@ MAX = int(os.environ.get("TG_MAX_PER_RUN", "1"))
 def tg(method, **params):
     data = urllib.parse.urlencode(params).encode()
     try:
-        with urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, timeout=30) as r:
+        with polite.urlopen(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, timeout=30) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         return json.loads(e.read() or b"{}") or {"ok": False, "code": e.code}
@@ -30,7 +31,7 @@ def threads_post(ep, link):
     body = f"🎧 פרק חדש בספר השמע \"{post.book_name(ep['title'])}\"\n{post.strip_book(ep['title'])}\n\n▶️ {link}"
     def call(path, **p):
         try:
-            with urllib.request.urlopen(f"https://graph.threads.net/v1.0/me/{path}", data=urllib.parse.urlencode(p).encode(), timeout=60) as r:
+            with polite.urlopen(f"https://graph.threads.net/v1.0/me/{path}", data=urllib.parse.urlencode(p).encode(), timeout=60) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             return {"error": e.read().decode("utf-8", "ignore")[:200]}

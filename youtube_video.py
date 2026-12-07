@@ -10,6 +10,7 @@
   python youtube_video.py plan [N]          - קבוצות פרקים בשביל matrix
   python youtube_video.py make "<guid,...>" - יוצר את הסרטונים לפרקים האלה
 """
+import polite  # פניות מנומסות – ראו polite.py
 import html
 import utm
 import json
@@ -103,7 +104,7 @@ def get(url, tries=4):
     for n in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "omdim-yt"})
-            with urllib.request.urlopen(req, timeout=600) as r:
+            with polite.urlopen(req, timeout=600) as r:
                 return r.read()
         except Exception:
             if n == tries - 1:

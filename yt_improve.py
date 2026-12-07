@@ -6,6 +6,7 @@
   python yt_improve.py check  - קריאה בלבד: הרשאה, מספר סרטונים ודוגמאות
   python yt_improve.py run    - מבצע
 """
+import polite  # פניות מנומסות – ראו polite.py
 import json, os, sys, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 import utm
@@ -33,7 +34,7 @@ def req(url, data=None, method=None, tok=None):
         h["Authorization"] = f"Bearer {tok}"
     r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None, headers=h, method=method)
     try:
-        with urllib.request.urlopen(r, timeout=60) as resp:
+        with polite.urlopen(r, timeout=60) as resp:
             return json.loads(resp.read() or b"{}")
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"{e.code} {e.read().decode()[:300]}")
@@ -42,7 +43,7 @@ def req(url, data=None, method=None, tok=None):
 def token():
     body = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ.get("YT_CLIENT_SECRET", ""),
                                    "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
-    with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=60) as r:
+    with polite.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=60) as r:
         return json.loads(r.read())
 
 
@@ -77,7 +78,7 @@ def is_omdim(v):
 def main(mode):
     t = token()
     tok = t["access_token"]
-    info = json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/tokeninfo?access_token=" + tok, timeout=30).read())
+    info = json.loads(polite.urlopen("https://oauth2.googleapis.com/tokeninfo?access_token=" + tok, timeout=30).read())
     scopes = info.get("scope", "")
     print("הרשאות:", scopes)
     can_edit = any(s in scopes for s in ("auth/youtube ", "auth/youtube.force-ssl")) or scopes.endswith("auth/youtube")

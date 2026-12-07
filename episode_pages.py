@@ -5,6 +5,7 @@ python episode_pages.py pins           - תמונת פין לכל פרק (docs/p
 
 הסיכומים נשמרים ב-docs/transcripts/<guid>.summary.json, ו-transcribe.py index מכניס אותם לעמודי הפרקים.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import html, json, os, sys, time, urllib.request, urllib.error, email.utils
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def gemini(prompt):
                 req = urllib.request.Request(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     data=body, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-                with urllib.request.urlopen(req, timeout=45) as r:
+                with polite.urlopen(req, timeout=45) as r:
                     j = json.loads(r.read())
                 return json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
             except Exception as e:

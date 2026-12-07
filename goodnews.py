@@ -2,6 +2,7 @@
 Gemini מחפש בגוגל ידיעה חיובית אחת מישראל מ-24-48 השעות האחרונות, כותב סיכום קצר במילים שלו + קישור למקור.
 כללים: רק מקורות אמינים, בלי פוליטיקה ובלי מלחמה, בלי להעתיק טקסט או תמונות מהכתבה, בלי כפילויות.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -26,7 +27,7 @@ def gemini(prompt, search=True):
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                              data=body, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with polite.urlopen(req, timeout=120) as r:
                     j = json.loads(r.read())
                 c = j["candidates"][0]
                 txt = "".join(p.get("text", "") for p in c["content"]["parts"])
@@ -51,7 +52,7 @@ def rss_items(used):
     items = []
     for u in RSS:
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            with polite.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
                 root = ET.fromstring(r.read())
         except Exception as e:
             print("RSS נכשל:", u, str(e)[:80]); continue
@@ -73,11 +74,11 @@ def resolve(url):
     """קישורי הגראונדינג של גוגל מפנים דרך כתובת ביניים - מגיעים לכתובת האמיתית."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}, method="HEAD")
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with polite.urlopen(req, timeout=20) as r:
             return r.geturl()
     except Exception:
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            with polite.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
                 return r.geturl()
         except Exception:
             return url

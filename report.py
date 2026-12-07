@@ -2,6 +2,7 @@
 כדי לקבל את הדוח, רם לוחץ פעם אחת Start אצל הבוט @omdim_ram_menashe_bot. הבוט שומר את מזהה הצ'אט ב-state.json.
 מכירות בוקפוד (מהמייל) נבדקות פעם בשבוע במשימה של Claude - לא כאן.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import csv, datetime, json, os, urllib.parse, urllib.request
 from pathlib import Path
 import post
@@ -16,7 +17,7 @@ BSKY = os.environ.get("BSKY_HANDLE", "").strip().lstrip("@")
 def get(url, headers=None):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **(headers or {})})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with polite.urlopen(req, timeout=30) as r:
             return json.loads(r.read())
     except Exception as e:
         print("נכשל:", url[:80], str(e)[:100])
@@ -26,7 +27,7 @@ def get(url, headers=None):
 def tg(method, **p):
     try:
         req = urllib.request.Request(f"https://api.telegram.org/bot{TG}/{method}", data=urllib.parse.urlencode(p).encode())
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with polite.urlopen(req, timeout=30) as r:
             return json.loads(r.read())
     except Exception as e:
         print("טלגרם נכשל:", method, str(e)[:120])

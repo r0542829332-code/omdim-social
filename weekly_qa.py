@@ -3,6 +3,7 @@
 - Threads: דרך ה-API הרשמי של Meta (THREADS_TOKEN), רק בחשבון של רם. עד 500 תווים לפוסט.
 - שומר ב-state.json (weekly_qa) מה פורסם, כדי לא לחזור על אותה שאלה.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import json, os, sys, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 import post, transcribe, utm
@@ -17,7 +18,7 @@ OUT = Path(__file__).parent / "docs" / "transcripts"
 def req(url, params):
     data = urllib.parse.urlencode(params).encode()
     try:
-        with urllib.request.urlopen(url, data=data, timeout=60) as r:
+        with polite.urlopen(url, data=data, timeout=60) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         return {"error": e.read().decode("utf-8", "ignore")[:300]}
@@ -41,14 +42,14 @@ def check():
     """בדיקה בלבד, בלי לפרסם: האם המפתחות עובדים."""
     if TH:
         try:
-            with urllib.request.urlopen(f"https://graph.threads.net/v1.0/me?fields=username&access_token={TH}", timeout=30) as r:
+            with polite.urlopen(f"https://graph.threads.net/v1.0/me?fields=username&access_token={TH}", timeout=30) as r:
                 print("Threads: המפתח תקין, החשבון:", json.loads(r.read()).get("username"))
         except urllib.error.HTTPError as e:
             print("Threads: המפתח לא עובד:", e.read().decode("utf-8", "ignore")[:200])
     else:
         print("Threads: אין מפתח THREADS_TOKEN")
     if TG:
-        with urllib.request.urlopen(f"https://api.telegram.org/bot{TG}/getMe", timeout=30) as r:
+        with polite.urlopen(f"https://api.telegram.org/bot{TG}/getMe", timeout=30) as r:
             print("טלגרם: תקין" if json.loads(r.read()).get("ok") else "טלגרם: לא תקין")
 
 

@@ -1,6 +1,7 @@
 """בדיקה שבועית של מפתחות הגישה (פייסבוק, אינסטגרם, Threads, יוטיוב, Gemini).
 מדפיס שורה לכל בעיה, ושולח לרם הודעה בטלגרם אם יש משהו לתקן.
 לא משנה ולא מפרסם שום דבר."""
+import polite  # פניות מנומסות – ראו polite.py
 import json, os, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -11,7 +12,7 @@ WARN_DAYS = 14
 def get(url, data=None):
     try:
         req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None)
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with polite.urlopen(req, timeout=30) as r:
             return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         try:

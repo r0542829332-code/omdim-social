@@ -10,6 +10,7 @@
 episodes.json הוא מקור האמת. הפיד נבנה ממנו בכל פעם.
 העלאת קבצים לשחרור נעשית עם gh (ב-GitHub Actions יש GH_TOKEN).
 """
+import polite  # פניות מנומסות – ראו polite.py
 import email.utils
 import hashlib
 import html
@@ -63,7 +64,7 @@ def log(*a):
 
 def fetch(url, timeout=300):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with polite.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 

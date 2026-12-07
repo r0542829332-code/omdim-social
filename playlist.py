@@ -8,6 +8,7 @@
 דרוש (Secrets): SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
 (טוקן עם ההרשאות playlist-modify-public ו-playlist-modify-private).
 """
+import polite  # פניות מנומסות – ראו polite.py
 import base64
 import json
 import re
@@ -33,7 +34,7 @@ def req(url, data=None, method=None, token=None, headers=None):
         h["Authorization"] = f"Bearer {token}"
     r = urllib.request.Request(url, data=data, method=method, headers=h)
     try:
-        with urllib.request.urlopen(r, timeout=60) as resp:
+        with polite.urlopen(r, timeout=60) as resp:
             body = resp.read()
             return json.loads(body) if body else {}
     except urllib.error.HTTPError as e:

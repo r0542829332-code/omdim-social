@@ -14,6 +14,7 @@
   python post.py make     - רק מייצר סרטונים וכיתובים לתיקייה out/ (בדיקה, בלי פרסום)
   python post.py publish  - מייצר ומפרסם
 """
+import polite  # פניות מנומסות – ראו polite.py
 import html
 import json
 import os
@@ -83,7 +84,7 @@ def http(url, data=None, headers=None, timeout=120):
     h = dict(UA)
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with polite.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
@@ -375,10 +376,10 @@ def post_youtube(mp4, title, caption, full=False):
         headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with polite.urlopen(req, timeout=60) as r:
             loc = r.headers["Location"]
         up = urllib.request.Request(loc, data=data, method="PUT", headers={"Content-Type": "video/mp4"})
-        with urllib.request.urlopen(up, timeout=600) as r:
+        with polite.urlopen(up, timeout=600) as r:
             return json.loads(r.read()).get("id")
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"YouTube: {e.code} {e.read().decode()[:400]}")

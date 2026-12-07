@@ -9,6 +9,7 @@
 
 ספוטיפיי לא מאפשר לקרוא מספרי האזנות מבחוץ, ולכן אין כאן נתון כזה.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import csv
 import datetime as dt
 import json
@@ -45,7 +46,7 @@ def get(url, params=None, headers=None, data=None):
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     r = urllib.request.Request(url, data=data, headers=headers or {})
     try:
-        with urllib.request.urlopen(r, timeout=60) as resp:
+        with polite.urlopen(r, timeout=60) as resp:
             return json.loads(resp.read() or b"{}")
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"{e.code} {e.read().decode()[:200]}")
@@ -152,7 +153,7 @@ def main():
         def yt_public():
             r = urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=UCp42msKfLL-Tm70Fm-X0PCQ",
                                        headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(r, timeout=60) as resp:
+            with polite.urlopen(r, timeout=60) as resp:
                 n = resp.read().decode("utf-8", "ignore").count("<entry>")
             return f"{n}+" if n >= 15 else n
         row["yt_videos"] = safe("yt_public", yt_public)

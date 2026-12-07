@@ -5,6 +5,7 @@
 שלב 3: מכניס את הפרק לפני "# אחרית דבר", מוסיף מקורות, מעדכן את יומן ההתקדמות, ושומר status.json.
 אם משהו נכשל - לא משנה כלום (מחר ינסה שוב).
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import polite  # פניות מנומסות – ראו polite.py
 import datetime, json, os, re, sys, time, urllib.request
 from pathlib import Path
 
@@ -28,7 +29,7 @@ def gemini(prompt, search=True, json_out=False):
                 req = urllib.request.Request(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     data=data, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with polite.urlopen(req, timeout=180) as r:
                     j = json.loads(r.read())
                 cand = j["candidates"][0]
                 text = "".join(p.get("text", "") for p in cand["content"]["parts"]).strip()

@@ -9,6 +9,7 @@
 המודל: ivrit-ai/whisper-large-v3-turbo-ct2 (מותאם לעברית). אפשר להחליף עם WHISPER_MODEL.
 תמלול אוטומטי עלול לכלול טעויות, וזה כתוב גם בדפי התמלול.
 """
+import polite  # פניות מנומסות – ראו polite.py
 import html
 import json
 import os
@@ -53,7 +54,7 @@ def download(url, path, tries=4):
     for n in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "omdim-transcribe"})
-            with urllib.request.urlopen(req, timeout=600) as r:
+            with polite.urlopen(req, timeout=600) as r:
                 path.write_bytes(r.read())
             return True
         except Exception as e:

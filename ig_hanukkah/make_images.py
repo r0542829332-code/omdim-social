@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """יוצר את תמונות פוסטי חנוכה לאינסטגרם עם Gemini (ביקש רם 3.12.2026). רץ מ-images.yml."""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import polite  # פניות מנומסות – ראו polite.py
 import base64, json, os, sys, urllib.request
 from pathlib import Path
 D = Path(__file__).resolve().parent
@@ -17,7 +18,7 @@ for p in json.loads((D / "posts.json").read_text(encoding="utf-8")):
         try:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                          data=body, headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-            r = json.load(urllib.request.urlopen(req, timeout=120))
+            r = json.load(polite.urlopen(req, timeout=120))
             parts = r["candidates"][0]["content"]["parts"]
             data = next(x["inlineData"]["data"] for x in parts if "inlineData" in x)
             out.write_bytes(base64.b64decode(data))

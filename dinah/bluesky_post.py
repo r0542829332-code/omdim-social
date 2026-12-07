@@ -1,6 +1,7 @@
 """Bluesky: one short quote from "The Daughters of Dinah" per run (3 times a week), with a link card to the book page.
 Uses the official AT Protocol API with an app password (BSKY_HANDLE + BSKY_APP_PASSWORD). Posts only to Ram's own account.
 The queue (dinah/quotes.json) holds brief, non-graphic quotations chosen by the publisher; state is kept in state.json (bluesky_dinah)."""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import polite  # פניות מנומסות – ראו polite.py
 import datetime, json, os, re, sys, urllib.request, urllib.error
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ def call(method, body=None, token=None, raw=None, ctype="application/json"):
     if token:
         req.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with polite.urlopen(req, timeout=60) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         sys.exit(f"Bluesky {method} failed: {e.code} {e.read().decode('utf-8', 'ignore')[:300]}")

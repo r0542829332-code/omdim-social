@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Narrate one section text file with Gemini TTS (Charon), verify each chunk by transcription,
 retry chunks that deviate, and write a mastered MP3.  usage: tts_section.py sections/NN.txt"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2])); import polite  # פניות מנומסות – ראו polite.py
 import base64, difflib, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 
 KEY = os.environ["GEMINI_KEY"]
@@ -17,7 +18,7 @@ def call(model, body, timeout=300):
         try:
             r = urllib.request.Request(URL.format(model), json.dumps(body).encode(),
                                        {"Content-Type": "application/json", "x-goog-api-key": KEY})
-            return json.load(urllib.request.urlopen(r, timeout=timeout))
+            return json.load(polite.urlopen(r, timeout=timeout))
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:1500]
             print(f"  HTTP {e.code} {msg}", file=sys.stderr)
