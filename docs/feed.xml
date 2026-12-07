@@ -15,7 +15,7 @@
 <atom:link href="https://r0542829332-code.github.io/omdim-social/feed.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Mon, 07 Dec 2026 09:33:37 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 09:40:26 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. כרגע: "עומדים על הרגליים" – 48 מפגשים קצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי.
 
@@ -45,6 +45,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>45</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/907de36d-d50d-5c78-bb1e-00caed467444.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/907de36d-d50d-5c78-bb1e-00caed467444.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -59,6 +61,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>44</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a7923123-5b62-5c30-b8b7-5d35e011ee30.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a7923123-5b62-5c30-b8b7-5d35e011ee30.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -73,6 +77,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>43</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/d06104e9-fea2-5fdb-ab9e-e48ace1d602d.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/d06104e9-fea2-5fdb-ab9e-e48ace1d602d.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
