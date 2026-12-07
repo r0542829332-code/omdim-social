@@ -70,7 +70,7 @@ def main():
     rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
            "<title>תרגילי בוקר לשיווי משקל – עומדים על הרגליים</title>", f"<link>{HOME}</link>",
            "<description>7 תרגילי בוקר לשיווי משקל מתוך הספר עומדים על הרגליים מאת רם שמריהו מנשה</description>"]
-    base = 1796500000  # תאריכים קבועים, כדי שפינטרסט לא יפרסם את אותו פין פעמיים
+    base = 1796000000  # תאריכים קבועים, כדי שפינטרסט לא יפרסם את אותו פין פעמיים
     for i, tip in enumerate(TIPS, 1):
         name = f"tip_{i}.jpg"
         card(i, tip, out / name)
@@ -78,7 +78,7 @@ def main():
         desc = (f"{tip[0]} – תרגיל {i} מתוך 7 תרגילי בוקר לשיווי משקל: " + "; ".join(tip[1]) +
                 f". כמה? {tip[2]}. ליד כיסא יציב, בקצב שלכם. כל 7 התרגילים בקובץ PDF חינמי, מתוך הספר עומדים על הרגליים. "
                 "#שיווי_משקל #מניעת_נפילות #צ׳יקונג #טאי_צ׳י #גיל_הזהב")
-        rss.append(f"<item><title>{html.escape(tip[0])} – תרגיל בוקר לשיווי משקל</title><link>{link}</link><guid>{HOME}pins/tips/{name}</guid>"
+        rss.append(f"<item><title>{html.escape(tip[0])} – תרגיל בוקר לשיווי משקל</title><link>{html.escape(link)}</link><guid>{HOME}pins/tips/{name}</guid>"
                    f"<pubDate>{email.utils.formatdate(base + i * 86400, usegmt=True)}</pubDate><description>{html.escape(desc)}</description>"
                    f'<media:content url="{HOME}pins/tips/{name}" medium="image" type="image/jpeg"/>'
                    f'<enclosure url="{HOME}pins/tips/{name}" type="image/jpeg" length="0"/></item>')
