@@ -227,6 +227,44 @@ def overlay_png(title, path):
     img.save(path)
 
 
+def _vtt_cues(guid, start, length):
+    """כתוביות מהתמלול (docs/transcripts/<guid>.vtt) לקטע של הסרטון הקצר: [(מ, עד, טקסט)] בזמן של הקטע."""
+    f = ROOT / "docs" / "transcripts" / f"{guid}.vtt"
+    if not f.exists():
+        return []
+    def sec(t):
+        h, m, s_ = t.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s_)
+    cues = []
+    for block in f.read_text(encoding="utf-8").split("\n\n"):
+        lines = [l for l in block.strip().splitlines() if l.strip()]
+        if len(lines) < 2 or "-->" not in lines[0]:
+            continue
+        a, b = [sec(x.strip().split(" ")[0]) for x in lines[0].split("-->")]
+        a, b = a - start, b - start
+        if b <= 0 or a >= length:
+            continue
+        cues.append((max(0.0, a), min(float(length), b + 0.25), " ".join(lines[1:])))
+    return cues
+
+
+def caption_png(text, path):
+    """כתובית אחת בעברית (מימין לשמאל) על רקע כהה שקוף, ברוחב הסרטון האנכי."""
+    img = Image.new("RGBA", (1080, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    font = ImageFont.truetype(str(FONT), 58, layout_engine=ImageFont.Layout.BASIC)
+    font.set_variation_by_name("Bold")
+    lines = wrap_rtl(d, text, font, 960)[:3]
+    h = 76 * len(lines) + 30
+    y0 = 260 - h
+    d.rounded_rectangle([40, y0, 1040, 250], radius=28, fill=(0, 0, 0, 165))
+    for i, ln in enumerate(lines):
+        vis = get_display(ln)
+        w = d.textlength(vis, font=font)
+        d.text(((1080 - w) / 2, y0 + 14 + i * 76), vis, font=font, fill=(255, 255, 255, 255))
+    img.save(path)
+
+
 def make_video(ep, idx):
     OUT.mkdir(exist_ok=True)
     stem = f"ep_{idx:03d}"
@@ -242,23 +280,36 @@ def make_video(ep, idx):
     bg_in = str(bgs[idx % len(bgs)]) if bgs else str(cover)
     bg_f = ("[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.18[bg];" if bgs else
             "[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];")
+    # כתוביות בעברית מהתמלול (ביקש רם 7.12.2026): רוב הצופים גוללים בלי קול
+    cues = _vtt_cues(ep["guid"], CLIP_START, CLIP_SECONDS)[:40]
+    cap_inputs, cap_flt, last = [], "", "c0"
+    for i, (a, b, txt) in enumerate(cues):
+        png = OUT / f"{stem}_cap{i}.png"
+        caption_png(txt, png)
+        cap_inputs += ["-loop", "1", "-i", str(png)]
+        nxt = f"c{i + 1}"
+        cap_flt += f";[{last}][{4 + i}:v]overlay=0:1150:enable='between(t,{a:.2f},{b:.2f})'[{nxt}]"
+        last = nxt
     flt = (
         bg_f +
         "[1:v]scale=820:820[fg];"
         "[0:a]showwaves=s=900x240:mode=cline:draw=full:scale=sqrt:colors=#FFD68C:rate=30,format=rgba[wave];"
         "[bg][fg]overlay=(W-w)/2:560[a];"
         "[a][wave]overlay=(W-w)/2:1410[b];"
-        "[b][2:v]overlay=0:0,format=yuv420p[v]"
+        "[b][2:v]overlay=0:0[c0]" + cap_flt + f";[{last}]format=yuv420p[v]"
     )
     cmd = ["ffmpeg", "-y", "-v", "error",
            "-ss", str(CLIP_START), "-t", str(CLIP_SECONDS), "-i", str(audio),
            "-loop", "1", "-i", str(cover), "-loop", "1", "-i", str(ov), "-loop", "1", "-i", bg_in,
+           *cap_inputs,
            "-filter_complex", flt, "-map", "[v]", "-map", "0:a",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
            "-shortest", "-movflags", "+faststart", str(mp4)]
     subprocess.run(cmd, check=True)
     audio.unlink(missing_ok=True)
+    for f in OUT.glob(f"{stem}_cap*.png"):
+        f.unlink(missing_ok=True)
     return mp4
 
 
