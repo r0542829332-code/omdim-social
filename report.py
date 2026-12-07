@@ -162,8 +162,16 @@ def main():
     # לוח המחוונים באתר (ביקש רם 7.12.2026) – לא עוצר את הדוח אם נכשל
     try:
         import dashboard
+        th_followers = None
+        th = os.environ.get("THREADS_TOKEN", "").strip()
+        if th:
+            j = get("https://graph.threads.net/v1.0/me/threads_insights?metric=followers_count&access_token=" + urllib.parse.quote(th))
+            try:
+                th_followers = j["data"][0]["total_value"]["value"]
+            except (TypeError, KeyError, IndexError):
+                print("ת'רדס: אין הרשאה לקרוא עוקבים")
         dashboard.write(
-            extra={"tg_members": tg_count,
+            extra={"tg_members": tg_count, "th_followers": th_followers,
                    "bsky_followers": (bsky or {}).get("followersCount"),
                    "bsky_posts": (bsky or {}).get("postsCount"), **blogs},
             status={"audio_done": done, "audio_waiting": waiting,

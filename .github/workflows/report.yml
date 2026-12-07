@@ -15,6 +15,7 @@ jobs:
       GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
       GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       BSKY_HANDLE: ${{ vars.BSKY_HANDLE || secrets.BSKY_HANDLE }}
       GITHUB_TOKEN: ${{ github.token }}
     steps:

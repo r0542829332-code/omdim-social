@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T13:38:48Z",
+"updated": "2026-12-07T17:55:50Z",
 "data_date": "2026-12-07",
 "goal": {
 "name": "יעד המיליון",
@@ -31,6 +31,11 @@
 {
 "name": "עוקבים בבלוסקיי",
 "key": "bsky_followers",
+"group": "רשתות"
+},
+{
+"name": "עוקבים בת'רדס",
+"key": "th_followers",
 "group": "רשתות"
 },
 {
@@ -213,6 +218,7 @@
 0.0
 ]
 ],
+"th_followers": [],
 "fb_post_impressions_28d": [
 [
 "2026-11-29",
