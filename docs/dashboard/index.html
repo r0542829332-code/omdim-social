@@ -64,7 +64,7 @@
 
 <script>
 const fmt = n => n == null ? "—" : Math.round(n).toLocaleString("he-IL");
-const ICON = {"רשתות":"👥 עוקבים ומנויים","צפיות":"👁️ צפיות וחשיפה","תוכן":"📚 תוכן שפורסם"};
+const ICON = {"רשתות":"👥 עוקבים ומנויים","צפיות":"👁️ צפיות וחשיפה","תוכן":"📚 תוכן שפורסם","מכירות":"🛒 מכירות (מתעדכן פעם בשבוע)"};
 
 function nextMilestone(v){
   const steps=[1,2.5,5];
@@ -186,10 +186,22 @@ function render(d){
 
   document.getElementById("foot").innerHTML =
     "החצים מראים את השינוי מאתמול ומלפני שבוע. הקו הקטן בכל מחוון מראה את 30 הימים האחרונים.<br>"+
-    "הדף מתעדכן לבד כל בוקר ב-GitHub, בחינם.";
+    "הדף מתעדכן לבד כל בוקר ב-GitHub, בחינם. מחוון עם 📅 מתעדכן פעם בשבוע, ביום ראשון.";
 }
 
-fetch("data.json?t="+Date.now()).then(r=>r.json()).then(render).catch(e=>{
+Promise.all([
+  fetch("data.json?t="+Date.now()).then(r=>r.json()),
+  fetch("weekly.json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([d,w])=>{
+  if(w && w.series){  // נתונים שבועיים: מכירות מהמייל, ספוטיפיי ורשתות מהדפדפן
+    for(const [k,pts] of Object.entries(w.series)){
+      if(!pts.length || !(w.names||{})[k]) continue;
+      d.series[k]=pts;
+      d.metrics.push({name:w.names[k][0]+" 📅", key:k, group:w.names[k][1]});
+    }
+  }
+  render(d);
+}).catch(e=>{
   document.getElementById("err").style.display="block";
   document.getElementById("sub").textContent="";
   console.error(e);
