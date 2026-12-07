@@ -1,0 +1,91 @@
+"""לוח מחוונים יומי לכל הנכסים והרשתות של רם (ביקש רם 7.12.2026).
+
+כותב את docs/dashboard/data.json, שהדף docs/dashboard/index.html מציג כמחוונים.
+רץ כל בוקר מתוך report.py (ב-GitHub, בחינם, בלי Claude). אפשר גם לבד: python dashboard.py
+המספרים נלקחים מ-stats/history.csv, ונתונים נוספים (טלגרם, בלוסקיי, בלוגים) נשמרים כאן לפי תאריך.
+"""
+import csv, datetime, json
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "docs" / "dashboard" / "data.json"
+
+# שם, עמודה, קבוצה
+METRICS = [
+    ("עוקבים בפייסבוק", "fb_followers", "רשתות"),
+    ("עוקבים באינסטגרם", "ig_followers", "רשתות"),
+    ("מנויים ביוטיוב", "yt_subscribers", "רשתות"),
+    ("מנויים בטלגרם", "tg_members", "רשתות"),
+    ("עוקבים בבלוסקיי", "bsky_followers", "רשתות"),
+    ("צפיות בפייסבוק (28 יום)", "fb_post_impressions_28d", "צפיות"),
+    ("צפיות באינסטגרם (28 יום)", "ig_views_28d", "צפיות"),
+    ("חשיפה באינסטגרם (28 יום)", "ig_reach_28d", "צפיות"),
+    ("צפיות וידאו בפייסבוק (28 יום)", "fb_video_views_28d", "צפיות"),
+    ("צפיות ביוטיוב (סך הכול)", "yt_views_total", "צפיות"),
+    ("פרקים בפודקאסט (ספוטיפיי, אפל, אמזון)", "feed_episodes", "תוכן"),
+    ("סרטונים ביוטיוב", "yt_videos", "תוכן"),
+    ("פוסטים באינסטגרם", "ig_posts", "תוכן"),
+    ("פוסטים בפייסבוק (7 ימים)", "fb_posts_7d", "תוכן"),
+    ("פוסטים בבלוג עומדים על הרגליים", "blog_omdim", "תוכן"),
+    ("פוסטים בבלוג סל שיקום", "blog_zchut", "תוכן"),
+    ("פוסטים בבלוסקיי", "bsky_posts", "תוכן"),
+]
+
+
+def _num(v):
+    if str(v).endswith("+"):  # "15+" = ספירה חלקית מהפיד הציבורי, לא מספר אמיתי
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def write(extra=None, status=None):
+    """extra: מספרים נוספים להיום (tg_members וכו'). status: מצב פרסום, ספר שמע, מבקרים."""
+    old = {}
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text(encoding="utf-8"))
+        except ValueError:
+            old = {}
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date().isoformat()
+    ex_hist = old.get("extra_hist", {})
+    if extra:
+        ex_hist[today] = {**ex_hist.get(today, {}), **{k: v for k, v in extra.items() if v is not None}}
+    ex_hist = dict(sorted(ex_hist.items())[-120:])
+
+    rows = list(csv.DictReader(open(ROOT / "stats" / "history.csv", encoding="utf-8")))[-120:]
+    series = {}
+    for _, key, _ in METRICS:
+        pts = []
+        for r in rows:
+            v = _num(r.get(key)) if key in r else _num(ex_hist.get(r["date"], {}).get(key))
+            pts.append([r["date"], v])
+        for d, e in ex_hist.items():  # ימים שיש בהם רק נתונים נוספים
+            if not any(p[0] == d for p in pts) and key not in (rows[0] if rows else {}):
+                pts.append([d, _num(e.get(key))])
+        pts.sort()
+        series[key] = [p for p in pts if p[1] is not None]
+
+    last = rows[-1] if rows else {}
+    goal_views = sum(_num(last.get(k)) or 0 for k in ("fb_post_impressions_28d", "ig_views_28d", "yt_views_total"))
+    data = {
+        "updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "data_date": last.get("date", ""),
+        "goal": {"name": "יעד המיליון", "value": goal_views, "target": 1_000_000,
+                 "note": "צפיות 28 יום בפייסבוק ובאינסטגרם + כל הצפיות ביוטיוב"},
+        "metrics": [{"name": n, "key": k, "group": g} for n, k, g in METRICS],
+        "series": series,
+        "status": status if status is not None else old.get("status", {}),
+        "not_measured": ["האזנות בספוטיפיי (ספוטיפיי לא מאפשר לקרוא אותן מבחוץ)",
+                         "מכירות פוראוור", "מכירות בוקפוד – בדוח השבועי ביום ראשון"],
+        "extra_hist": ex_hist,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+    print("לוח המחוונים עודכן:", OUT)
+
+
+if __name__ == "__main__":
+    write()

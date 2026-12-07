@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>לוח מחוונים – כל הנכסים והרשתות של רם מנשה</title>
+<style>
+  :root{
+    --bg:#0e1726; --panel:#16233a; --panel2:#1c2c48; --line:#2a3d5f;
+    --text:#eef3fb; --muted:#9fb0cc; --accent:#3fd0c9; --gold:#f2b632;
+    --up:#46d17d; --down:#f2a33a; --flat:#8ea0bd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -20%,#1d3156 0,var(--bg) 60%);color:var(--text);
+       font-family:"Heebo","Assistant","Segoe UI",Arial,sans-serif;min-height:100vh}
+  header{padding:22px 20px 8px;text-align:center}
+  h1{margin:0;font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
+  .goal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 40px;
+        background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+        border-radius:22px;padding:18px 20px;margin:14px 0 26px;box-shadow:0 10px 30px #0006}
+  .goal .txt{max-width:380px}
+  .goal .big{font-size:42px;font-weight:800;color:var(--gold)}
+  .goal .lbl{font-size:20px;font-weight:700}
+  .goal .note{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
+  h2{font-size:19px;margin:26px 4px 12px;color:var(--accent);display:flex;align-items:center;gap:8px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);
+        border-radius:18px;padding:12px 14px 12px;text-align:center;position:relative;box-shadow:0 6px 18px #0005}
+  .card .name{font-size:15px;font-weight:700;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.25}
+  .card .val{font-size:28px;font-weight:800;margin-top:-8px}
+  .card .next{font-size:12px;color:var(--muted)}
+  .chg{display:flex;justify-content:center;gap:12px;font-size:13px;margin:8px 0 4px;flex-wrap:wrap}
+  .chg span{padding:2px 8px;border-radius:999px;background:#ffffff0d}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+  .spark{width:100%;height:36px;display:block;margin-top:4px}
+  .nodata{color:var(--muted);font-size:13px;padding:30px 0}
+  .lamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .lamp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dot{width:16px;height:16px;border-radius:50%;flex:none;margin-top:4px;box-shadow:0 0 12px currentColor}
+  .lamp b{display:block;margin-bottom:4px}
+  .lamp div{line-height:1.55;font-size:14px}
+  .muted{color:var(--muted)}
+  footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 16px 30px;line-height:1.7}
+  #err{display:none;text-align:center;color:var(--down);padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛩️ לוח המחוונים של רם מנשה</h1>
+  <div class="sub" id="sub">טוען נתונים…</div>
+</header>
+<main>
+  <div id="err">לא הצלחתי לטעון את הנתונים כרגע. נסו לרענן בעוד דקה.</div>
+  <section class="goal" id="goal"></section>
+  <div id="groups"></div>
+  <h2>🚦 נורות מצב</h2>
+  <div class="lamps" id="lamps"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const fmt = n => n == null ? "—" : Math.round(n).toLocaleString("he-IL");
+const ICON = {"רשתות":"👥 עוקבים ומנויים","צפיות":"👁️ צפיות וחשיפה","תוכן":"📚 תוכן שפורסם"};
+
+function nextMilestone(v){
+  const steps=[1,2.5,5];
+  let base=1;
+  for(;;){ for(const s of steps){ const m=s*base*10; if(m>v) return m; } base*=10; }
+}
+
+// מחוון חצי עיגול
+function gauge(value, max, size=200, color="var(--accent)"){
+  const r=80, cx=100, cy=100, frac=Math.max(0,Math.min(1,(value||0)/max));
+  const pt=a=>[cx+r*Math.cos(Math.PI*(1-a)), cy-r*Math.sin(Math.PI*(1-a))];
+  // נקודות שנתות
+  let ticks="";
+  for(let i=0;i<=10;i++){
+    const a=i/10, [x1,y1]=[cx+(r-14)*Math.cos(Math.PI*(1-a)), cy-(r-14)*Math.sin(Math.PI*(1-a))],
+          [x2,y2]=[cx+(r-(i%5?20:26))*Math.cos(Math.PI*(1-a)), cy-(r-(i%5?20:26))*Math.sin(Math.PI*(1-a))];
+    ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6f84a8" stroke-width="${i%5?1:2}"/>`;
+  }
+  const [ex,ey]=pt(frac), large=0;
+  const ang=180*frac-90; // מחט
+  return `<svg viewBox="0 0 200 118" width="${size}" style="max-width:100%;direction:ltr">
+    <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#24375a" stroke-width="14" stroke-linecap="round"/>
+    ${frac>0.001?`<path d="M20 100 A80 80 0 ${large} 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"/>`:""}
+    ${ticks}
+    <g transform="rotate(${ang.toFixed(1)} 100 100)">
+      <polygon points="97,100 103,100 100,30" fill="#f4f7fc"/>
+    </g>
+    <circle cx="100" cy="100" r="8" fill="#f4f7fc"/><circle cx="100" cy="100" r="3.5" fill="#16233a"/>
+    <text x="18" y="116" fill="#8ea0bd" font-size="10" text-anchor="middle">0</text>
+    <text x="182" y="116" fill="#8ea0bd" font-size="10" text-anchor="middle">${fmt(max)}</text>
+  </svg>`;
+}
+
+function spark(pts){
+  if(!pts || pts.length<2) return "";
+  const vs=pts.map(p=>p[1]), mn=Math.min(...vs), mx=Math.max(...vs), w=200, h=36;
+  const xy=vs.map((v,i)=>[ (i/(vs.length-1))*w, h-4-(mx===mn?0.5:(v-mn)/(mx-mn))*(h-8) ]);
+  const line=xy.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="direction:ltr">
+    <polygon points="0,${h} ${line} ${w},${h}" fill="#3fd0c922"/>
+    <polyline points="${line}" fill="none" stroke="#3fd0c9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>`;
+}
+
+function change(now, before, label){
+  if(before==null || now==null) return `<span class="flat">${label}: אין עדיין השוואה</span>`;
+  const d=now-before;
+  if(Math.abs(d)<1e-9) return `<span class="flat">● ${label}: ללא שינוי</span>`;
+  const pct = before ? ` (${(d/before*100>0?"+":"")}${(d/before*100).toFixed(1)}%)` : "";
+  return d>0 ? `<span class="up">▲ ${label}: +${fmt(d)}${pct}</span>`
+             : `<span class="down">▼ ${label}: ${fmt(d)}${pct}</span>`;
+}
+
+function valueAt(pts, daysBack){
+  if(!pts.length) return null;
+  const last=new Date(pts[pts.length-1][0]); last.setDate(last.getDate()-daysBack);
+  const iso=last.toISOString().slice(0,10);
+  let best=null; for(const p of pts){ if(p[0]<=iso) best=p; }
+  return best ? best[1] : null;
+}
+
+function render(d){
+  const dd=d.data_date ? d.data_date.split("-").reverse().join(".") : "";
+  const up=new Date(d.updated);
+  document.getElementById("sub").textContent =
+    `הנתונים מתאריך ${dd} · עודכן אוטומטית ${up.toLocaleString("he-IL",{timeZone:"Asia/Jerusalem",dateStyle:"short",timeStyle:"short"})} · מתעדכן כל בוקר`;
+
+  const g=d.goal, pct=g.value/g.target*100;
+  document.getElementById("goal").innerHTML =
+    gauge(g.value, g.target, 300, "var(--gold)") +
+    `<div class="txt"><div class="lbl">🎯 ${g.name}</div>
+     <div class="big">${pct.toFixed(2)}%</div>
+     <div>${fmt(g.value)} מתוך ${fmt(g.target)}</div>
+     <div class="note">${g.note}</div></div>`;
+
+  const groups={};
+  for(const m of d.metrics){ (groups[m.group]=groups[m.group]||[]).push(m); }
+  let html="";
+  for(const [grp,ms] of Object.entries(groups)){
+    html+=`<h2>${ICON[grp]||grp}</h2><div class="grid">`;
+    for(const m of ms){
+      const pts=d.series[m.key]||[];
+      if(!pts.length){
+        html+=`<div class="card"><div class="name">${m.name}</div><div class="nodata">עדיין אין נתונים – יופיעו מחר בבוקר</div></div>`;
+        continue;
+      }
+      const v=pts[pts.length-1][1], max=nextMilestone(v);
+      html+=`<div class="card"><div class="name">${m.name}</div>
+        ${gauge(v,max,210)}
+        <div class="val">${fmt(v)}</div>
+        <div class="next">היעד הבא: ${fmt(max)}</div>
+        <div class="chg">${change(v,valueAt(pts,1),"מאתמול")}${change(v,valueAt(pts,7),"מהשבוע")}</div>
+        ${spark(pts.slice(-30))}
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  document.getElementById("groups").innerHTML=html;
+
+  const s=d.status||{}, lamps=[];
+  if(s.failed!=null){
+    lamps.push(s.failed.length
+      ? ["var(--down)","⚙️ פרסום אוטומטי","יש להתייחס לפעולות הבאות שלא הצליחו ב-24 השעות האחרונות:<br>"+s.failed.join("<br>")]
+      : ["var(--up)","⚙️ פרסום אוטומטי","הכל עבד תקין ✅"]);
+  }
+  if(s.audio_done!=null){
+    lamps.push([s.audio_waiting&&s.audio_waiting.length?"var(--gold)":"var(--up)","🎧 \"זכות, לא בושה\" – ספר שמע",
+      `${s.audio_done} חלקים הוקראו`+(s.audio_waiting&&s.audio_waiting.length?`<br>חלק ${s.audio_waiting.join(", ")} מחכה לאישור שלך במייל`:"")]);
+  }
+  if(s.zchut_pages){
+    lamps.push(["var(--accent)","📖 \"זכות, לא בושה\" – כתיבה",`${s.zchut_pages} עמודים${s.zchut_last?"<br>פרק אחרון: "+s.zchut_last:""}`]);
+  }
+  if(s.visitors && s.visitors.length){
+    lamps.push(["var(--accent)","🌐 מבקרים באתר ובבלוגים",s.visitors.filter(x=>!/^🌐|מבקרים באתר/.test(x)).map(x=>x.replace(/^•\s*/,"")).join("<br>")]);
+  }
+  lamps.push(["var(--flat)","ℹ️ לא נמדד כאן",(d.not_measured||[]).join("<br>")]);
+  document.getElementById("lamps").innerHTML=lamps.map(([c,t,b])=>
+    `<div class="lamp"><span class="dot" style="color:${c};background:${c}"></span><div><b>${t}</b>${b}</div></div>`).join("");
+
+  document.getElementById("foot").innerHTML =
+    "החצים מראים את השינוי מאתמול ומלפני שבוע. הקו הקטן בכל מחוון מראה את 30 הימים האחרונים.<br>"+
+    "הדף מתעדכן לבד כל בוקר ב-GitHub, בחינם.";
+}
+
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(render).catch(e=>{
+  document.getElementById("err").style.display="block";
+  document.getElementById("sub").textContent="";
+  console.error(e);
+});
+</script>
+</body>
+</html>

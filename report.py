@@ -136,23 +136,41 @@ def main():
     zs = json.loads((ROOT / "zchut" / "status.json").read_text(encoding="utf-8")) if (ROOT / "zchut" / "status.json").exists() else {}
     if zs:
         out.append(f"• \"זכות, לא בושה\": {zs.get('pages', '?')} עמודים | פרק אחרון: {zs.get('last_chapter', '')}")
-    for name, blog in (("בלוג עומדים על הרגליים", "omdim-al-haraglayim"), ("בלוג סל שיקום", "salshikum")):
+    blogs = {}
+    for name, blog, key in (("בלוג עומדים על הרגליים", "omdim-al-haraglayim", "blog_omdim"), ("בלוג סל שיקום", "salshikum", "blog_zchut")):
         j = get(f"https://{blog}.blogspot.com/feeds/posts/default?alt=json&max-results=1")
         if j:
-            out.append(f"• {name}: {j['feed']['openSearch$totalResults']['$t']} פוסטים")
+            blogs[key] = int(j['feed']['openSearch$totalResults']['$t'])
+            out.append(f"• {name}: {blogs[key]} פוסטים")
 
     # פרסומים אוטומטיים שנכשלו ב-24 השעות האחרונות
+    bad = None
     if GH:
         since = (datetime.datetime.utcnow() - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
         r = get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=50&created=>{since}", {"Authorization": f"Bearer {GH}"})
         if r:
             bad = sorted({x["name"] for x in r.get("workflow_runs", []) if x.get("conclusion") == "failure"})
             out += ["", "<b>⚙️ פרסום אוטומטי</b>", "• הכל עבד תקין ✅" if not bad else "• יש להתייחס: נכשלו – " + ", ".join(bad)]
+    ga = []
     try:
         import ga_stats
-        out += ga_stats.lines()
+        ga = ga_stats.lines()
+        out += ga
     except Exception as e:
         print("Analytics:", e)
+
+    # לוח המחוונים באתר (ביקש רם 7.12.2026) – לא עוצר את הדוח אם נכשל
+    try:
+        import dashboard
+        dashboard.write(
+            extra={"tg_members": tg_count,
+                   "bsky_followers": (bsky or {}).get("followersCount"),
+                   "bsky_posts": (bsky or {}).get("postsCount"), **blogs},
+            status={"audio_done": done, "audio_waiting": waiting,
+                    "zchut_pages": zs.get("pages"), "zchut_last": zs.get("last_chapter", ""),
+                    "failed": bad, "visitors": [x.replace("<b>", "").replace("</b>", "") for x in ga if x.strip()]})
+    except Exception as e:
+        print("לוח מחוונים:", e)
     out += ["", "מכירות בוקפוד: בדוח השבועי ביום ראשון.", "הורדות הפודקאסט נספרות מ-7.12 במונה OP3 (אפל, אמזון ושאר האפליקציות). ספוטיפיי שומר עותק משלו ולכן לא נספר שם.", "לא נמדד: מכירות פוראוור."]
     text = "\n".join(out)
     (ROOT / "stats" / "daily_report.md").write_text(text + "\n", encoding="utf-8")
