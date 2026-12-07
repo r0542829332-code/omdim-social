@@ -1,0 +1,34 @@
+name: כתבה שבועית לאתר (גוגל)
+
+# פעם בשבוע, יום שלישי 11:47 שעון ישראל: כתבה אחת מתוך הספר, בעזרת Gemini (מכסה חינמית).
+on:
+  schedule:
+    - cron: "47 9 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: articles
+  cancel-in-progress: false
+
+jobs:
+  article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python articles.py
+      - name: שמירה
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add docs/articles
+          git diff --cached --quiet || git commit -m "כתבה שבועית חדשה"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
