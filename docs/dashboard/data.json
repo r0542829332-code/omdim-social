@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T06:14:19Z",
+"updated": "2026-12-08T13:18:56Z",
 "data_date": "2026-12-08",
 "goal": {
 "name": "יעד המיליון",
@@ -492,8 +492,18 @@
 1.2
 ]
 ],
-"podcast_downloads_7d": [],
-"podcast_downloads_30d": [],
+"podcast_downloads_7d": [
+[
+"2026-12-08",
+3.0
+]
+],
+"podcast_downloads_30d": [
+[
+"2026-12-08",
+3.0
+]
+],
 "site_visitors_7d": [
 [
 "2026-12-07",
@@ -663,7 +673,7 @@
 ],
 [
 "2026-12-08",
-34.0
+37.0
 ]
 ],
 "blog_zchut": [
@@ -673,7 +683,7 @@
 ],
 [
 "2026-12-08",
-8.0
+9.0
 ]
 ],
 "bsky_posts": [
@@ -688,18 +698,25 @@
 ]
 },
 "status": {
-"audio_done": 2,
-"audio_waiting": [
-"03"
-],
+"audio_done": 3,
+"audio_waiting": [],
 "zchut_pages": null,
 "zchut_last": "",
-"failed": [],
+"failed": [
+"החדשה הטובה של היום – פייסבוק",
+"כתיבה יומית – זכות, לא בושה (Gemini)",
+"עדכון פיד הפודקאסט",
+"עמודי פרקים, סיכומים (Gemini) ופינים",
+"תמלול פרקים"
+],
 "visitors": [
 "🌐 מבקרים באתר ובבלוגים",
 "• אתמול: 2 מבקרים (ישיר 2)",
 "• 7 ימים: 16 מבקרים (ישיר 14, בלוסקיי 1, פייסבוק 1)",
-"• לחיצות ב-7 ימים: קנייה 2"
+"• לחיצות ב-7 ימים: קנייה 2",
+"✦ אפליקציית מסר השעה",
+"• אתמול: 0 מבקרים, 0 כניסות | 7 ימים: 0 מבקרים, 0 כניסות",
+"• פעולות ב-7 ימים: עוד אין"
 ],
 "highlights": {
 "top_posts": [
@@ -720,18 +737,6 @@
 ],
 "top_videos": [
 {
-"title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
-"url": "https://youtu.be/O9WbZORpIio",
-"views": 61,
-"subs": null
-},
-{
-"title": "פרק 13: פתיחת שלב ראשון: שורשים ויציבות | עומדים על הרגליים …",
-"url": "https://youtu.be/LaEHe2vozbQ",
-"views": 44,
-"subs": null
-},
-{
 "title": "פתח דבר: למה יש לך טלפון נייד? | זכות, לא בושה #Shorts",
 "url": "https://youtu.be/SzwmOtXks9s",
 "views": 43,
@@ -740,13 +745,25 @@
 {
 "title": "מפגש 4: להרים את הראש | עומדים על הרגליים #Shorts",
 "url": "https://youtu.be/1HLxXmvtBjY",
-"views": 38,
+"views": 42,
 "subs": null
 },
 {
-"title": "מפגש 2: השורש | עומדים על הרגליים #Shorts",
-"url": "https://youtu.be/pGocYKvB3EY",
+"title": "מפגש 3: הנשימה | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/o7IaQEALJ4A",
 "views": 35,
+"subs": null
+},
+{
+"title": "פרק 1: מה זה סל שיקום, ולמי מגיע | זכות, לא בושה #Shorts",
+"url": "https://youtu.be/gM5dyOeDeEs",
+"views": 15,
+"subs": null
+},
+{
+"title": "פרק 7: חלק א': הגוף מתחדש – רופא כל בשר | עומדים על הרגליים …",
+"url": "https://youtu.be/VyamxagTzgs",
+"views": 14,
 "subs": null
 }
 ],
@@ -813,8 +830,10 @@
 "th_followers": 2,
 "bsky_followers": 0,
 "bsky_posts": 2,
-"blog_omdim": 34,
-"blog_zchut": 8
+"blog_omdim": 37,
+"blog_zchut": 9,
+"podcast_downloads_30d": 3,
+"podcast_downloads_7d": 3
 }
 }
 }
