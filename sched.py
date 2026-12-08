@@ -14,6 +14,7 @@ JOBS = [
     ("goodnews.yml", "09:17", None, 8),
     ("zchut-audio.yml", "10:07", None, 12),
     ("content.yml", "10:37", None, 8),
+    ("refua-audio.yml", "11:23", None, 10),     # רפואה בבית האדם: קטע ביום (ביקש רם 8.12.2026)
     ("episode-pages.yml", "14:23", None, 9),
     ("bluesky.yml", "18:13", (6, 1, 3), 5),      # ראשון, שלישי, חמישי
     ("post.yml", "18:17", None, 5),

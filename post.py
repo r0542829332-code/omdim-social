@@ -53,14 +53,16 @@ FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
 ZCHUT = "זכות, לא בושה"
+REFUA = "רפואה בבית האדם"  # ספר שמע שלישי, קטע ביום (ביקש רם 8.12.2026)
+REFUA_BOOK_URL = "https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%91%D7%99%D7%AA-%D7%94%D7%90%D7%93%D7%9D-34565"
 
 
 def book_name(title):
-    return ZCHUT if title.startswith(ZCHUT) else "עומדים על הרגליים"
+    return ZCHUT if title.startswith(ZCHUT) else REFUA if title.startswith(REFUA) else "עומדים על הרגליים"
 
 
 def strip_book(title):
-    return re.sub(r"^(עומדים על הרגליים|זכות, לא בושה)\s*[–-]\s*", "", title)
+    return re.sub(r"^(עומדים על הרגליים|זכות, לא בושה|רפואה בבית האדם)\s*[–-]\s*", "", title)
 
 GRAPH = "https://graph.facebook.com/v21.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0"
@@ -148,7 +150,7 @@ def read_feed():
     book = set()
     db = ROOT / "episodes.json"
     if db.exists():
-        book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") in ("omdim", "zchut")}
+        book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") in ("omdim", "zchut", "refua")}
     return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])]
 
 
@@ -159,6 +161,12 @@ def caption_for(ep):
         return (f"🎧 פרק חדש בספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\"\n{strip_book(ep['title'])}\n\n"
                 f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n📖 הספר המלא לקריאה חינם: " + utm.tag("https://r0542829332-code.github.io/omdim-social/zchut/", "facebook", "episode") + "\n\n"
                 "המידע כללי ואינו ייעוץ רפואי או משפטי. במצוקה רגשית: ער\"ן 1201.\n\n#סל_שיקום #בריאות_הנפש #זכויות #שיקום_בקהילה #זכות_לא_בושה")
+    if ep["title"].startswith(REFUA):  # "רפואה בבית האדם" - כיתוב קבוע, בלי Gemini
+        return (f"🎧 קטע חדש בספר השמע \"רפואה בבית האדם\" – איך הבית משפיע על הבריאות, ומה אפשר לתקן בבית ובגוף\n"
+                f"{strip_book(ep['title'])}\n\n{ep['desc'][:300]}\n\n🎧 להאזנה בספוטיפיי: {link}\n"
+                f"📖 הספר המודפס: {REFUA_BOOK_URL}\n\n"
+                "המידע נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי.\n\n"
+                "#רפואה_בבית_האדם #ספר_שמע #בית_בריא #בריאות #צ׳יגונג #רפואה_סינית #חמשת_היסודות #איכות_חיים")
     base_tags = "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #בריאות #גיל_הזהב #הליכה_בטוחה"
     if GEMINI_KEY:
         prompt = (
@@ -345,7 +353,8 @@ def make_full_video(ep, idx):
     if mp4.exists():
         return mp4
     audio.write_bytes(http(ep["audio"], timeout=600))
-    cover.write_bytes((ROOT / "cover.jpg").read_bytes())
+    rc = ROOT / "refua" / "cover.jpg"
+    cover.write_bytes((rc if ep["title"].startswith(REFUA) and rc.exists() else ROOT / "cover.jpg").read_bytes())
     overlay_wide(ep["title"], ov)
     flt = ("[1:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=30:5,eq=brightness=-0.3[bg];"
            "[1:v]scale=420:420[fg];"
@@ -454,12 +463,17 @@ def main():
             sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
     # חלוקה שווה בין שני הספרים (ביקש רם 4.12.2026): לסירוגין - פעם "עומדים", פעם "זכות, לא בושה"
-    zz = [e for e in todo if e["title"].startswith(ZCHUT)]; oo = [e for e in todo if not e["title"].startswith(ZCHUT)]
+    zz = [e for e in todo if e["title"].startswith(ZCHUT)]; oo = [e for e in todo if not e["title"].startswith((ZCHUT, REFUA))]
+    zz += [e for e in todo if e["title"].startswith(REFUA)]  # מסודרים מחדש למטה
     if zz and oo:
         first, second = (zz, oo) if state.get("last_book") != "zchut" else (oo, zz)
         todo = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
+    # "רפואה בבית האדם" קודם (ביקש רם 8.12.2026: כולם ישמעו כל יום קטע אחד מהספר החדש)
+    rr = [e for e in todo if e["title"].startswith(REFUA)]
+    if rr:
+        todo = rr + [e for e in todo if not e["title"].startswith(REFUA)]
     todo = todo[:MAX_PER_RUN]
-    if todo and mode == "publish":
+    if todo and mode == "publish" and not todo[0]["title"].startswith(REFUA):
         state["last_book"] = "zchut" if todo[0]["title"].startswith(ZCHUT) else "omdim"
     # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
     import datetime as _dt
@@ -500,11 +514,16 @@ def main():
                 log("שגיאה:", errors[-1])
     # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
     if mode == "publish" and "youtube" in targets:
-        full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])][:MAX_FULL_PER_RUN]
+        full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])]
+        full_todo = sorted(full_todo, key=lambda e: not e["title"].startswith(REFUA))[:MAX_FULL_PER_RUN]  # הספר החדש קודם
         for ep in full_todo:
             try:
                 mp4 = make_full_video(ep, eps.index(ep) + 1)
-                desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n"
+                if ep["title"].startswith(REFUA):
+                    desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n🎧 התוכנית בספוטיפיי: {SHOW_URL}\n"
+                            f"📖 הספר המודפס: {REFUA_BOOK_URL}\n\n#רפואה_בבית_האדם #ספר_שמע #בית_בריא #צ׳יגונג #רפואה_סינית")
+                else:
+                  desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n"
                         f"🎧 להאזנה לכל הפרקים בספוטיפיי, לפי הסדר: https://open.spotify.com/playlist/5VSE3M9XYJgpyexes8HXko\n"
                         f"🎧 התוכנית בספוטיפיי: {SHOW_URL}\n\n"
                         "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #גיל_הזהב")

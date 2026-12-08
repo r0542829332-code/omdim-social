@@ -214,21 +214,30 @@ def cmd_add():
             log("חסר קובץ שמע עבור", meta.name)
             continue
         # GUID קבוע לפי מספר המפגש: גם אם אותו מפגש נשלח פעמיים, הוא לא ייכנס פעמיים
-        if m.get("book") == "zchut":  # ספר השמע "זכות, לא בושה" (ביקש רם 4.12.2026: באותו ערוץ)
-            guid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"zchut/{m['n']}"))
+        if m.get("book") in ("zchut", "refua"):  # "זכות, לא בושה" (4.12.2026), "רפואה בבית האדם" (8.12.2026) - באותו ערוץ
+            bk = m["book"]
+            guid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{bk}/{m['n']}"))
             if guid in have:
                 log("כבר בפיד:", m["title"]); continue
-            name = f"zchut_{int(m['n']):02d}.mp3"
+            name = f"{bk}_{int(m['n']):02d}.mp3"
+            image = db["channel"].get("episode_image", "")
+            cov = ROOT / "refua" / "cover.jpg"
+            if bk == "refua" and cov.exists():  # כריכה מרובעת של "רפואה בבית האדם"
+                WORK.mkdir(exist_ok=True)
+                (WORK / "refua_cover.jpg").write_bytes(cov.read_bytes())
+                if WORK / "refua_cover.jpg" not in files:
+                    files.append(WORK / "refua_cover.jpg")
+                image = f"{MEDIA_BASE}/refua_cover.jpg"
             dst = WORK / name
             WORK.mkdir(exist_ok=True)
             dst.write_bytes(mp3.read_bytes())
             files.append(dst)
             db["items"].append({
                 "guid": guid, "title": m["title"], "description": m["description"],
-                "season": 3, "episode": int(m["n"]), "book": "zchut",
+                "season": 3 if bk == "zchut" else 4, "episode": int(m["n"]), "book": bk,
                 "pubDate": email.utils.formatdate(time.time() + len(added), usegmt=True),
                 "audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size,
-                "duration": duration_of(dst), "image": db["channel"].get("episode_image", ""),
+                "duration": duration_of(dst), "image": image,
                 "episodeType": "full"})
             have.add(guid); added.append(m["title"])
             continue
