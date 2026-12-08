@@ -120,7 +120,7 @@ def cmd_tts():
     print(f"קטעים חדשים היום: {len(new)}")
     out = WORK / "audio" / f"{n}.mp3"
     if not out.exists():
-        print("ההקראה תמשיך מחר (מחצית המכסה היומית נוצלה)"); return
+        print("ההקראה תמשיך מחר (המכסה היומית נוצלה)"); return
     num = re.match(r"פרק (\d+)", title)
     ep_title = f"זכות, לא בושה – {title}"
     desc = (f"<p>{html.escape(title)} – מתוך ספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\" מאת רם שמריהו מנשה: "

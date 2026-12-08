@@ -155,14 +155,12 @@ def read_feed():
 
 
 def daily_pick(todo, n):
-    """כל יום (ביקש רם 8.12.2026): קטע אחד של "רפואה בבית האדם" וקטע אחד של "זכות, לא בושה".
-    אם אחד מהם עוד לא מוכן, המקום הפנוי הולך ל"עומדים על הרגליים"."""
-    rr = [e for e in todo if e["title"].startswith(REFUA)][:1]
-    zz = [e for e in todo if e["title"].startswith(ZCHUT)][:1]
+    """לפי סדר ההקראה המעגלית (ביקש רם 8.12.2026): הקטעים של הספרים שמוקלטים עכשיו
+    ("רפואה בבית האדם", "זכות, לא בושה" ובהמשך ספר שלישי) מתפרסמים בסדר שבו הוקלטו.
+    מקום פנוי הולך ל"עומדים על הרגליים"."""
+    new = [e for e in todo if e["title"].startswith((REFUA, ZCHUT))]
     oo = [e for e in todo if not e["title"].startswith((REFUA, ZCHUT))]
-    picks = rr + zz
-    return (picks + oo)[:max(n, len(picks))]
-
+    return (new + oo)[:n]
 
 # ---------- 2. כיתוב ----------
 def caption_for(ep):
@@ -548,7 +546,7 @@ def main():
     # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
     if mode == "publish" and "youtube" in targets:
         full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])]
-        full_todo = sorted(full_todo, key=lambda e: 0 if e["title"].startswith(REFUA) else 1 if e["title"].startswith(ZCHUT) else 2)[:MAX_FULL_PER_RUN]  # הספרים החדשים קודם
+        full_todo = sorted(full_todo, key=lambda e: 0 if e["title"].startswith((REFUA, ZCHUT)) else 1)[:MAX_FULL_PER_RUN]  # הספרים החדשים קודם
         for ep in full_todo:
             try:
                 mp4 = make_full_video(ep, eps.index(ep) + 1)
