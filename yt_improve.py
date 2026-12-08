@@ -18,14 +18,15 @@ MARK = "🔔 להרשמה לערוץ"
 SITE = "https://r0542829332-code.github.io/omdim-social/"
 SPOTIFY = "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob"
 PL_TITLE = "עומדים על הרגליים – ספר שמע לשיווי משקל (כל המפגשים)"
-DAILY = int(os.environ.get("YT_DAILY", "150"))
+DAILY = int(os.environ.get("YT_DAILY", "40"))  # 40 פעולות × 50 יחידות = 2,000 מתוך 10,000 ביום, כדי להשאיר מקום להעלאות
 
 
 def block(vid):
     return ("\n\n━━━━━━━━━━\n"
             f"{MARK}: https://www.youtube.com/channel/{CH}?sub_confirmation=1\n"
             f"🌐 כל הספרים, ההרצאות ומוצרי האלוורה: {utm.tag(SITE, 'youtube', 'description')}\n"
-            f"🎧 ספרי השמע בספוטיפיי: {SPOTIFY}")
+            f"🎧 ספרי השמע בספוטיפיי: {SPOTIFY}\n"
+            f"💬 \"מסר השעה\" – אפליקציה חינמית: {utm.tag(SITE + 'meser/', 'youtube', 'description')}")
 
 
 def req(url, data=None, method=None, tok=None):
