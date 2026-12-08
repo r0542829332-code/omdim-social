@@ -12,7 +12,9 @@ from pathlib import Path
 D = Path(__file__).parent
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 ERRORS = []  # שגיאות Gemini – נשמרות ב-zchut/last_error.txt כדי לבדוק למה הכתיבה נכשלה (8.12.2026)
-MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+# 8.12.2026: "gemini-flash-latest" הוא gemini-3.8-flash, ובחינם יש לו רק 20 בקשות ביום לכל הפרויקט,
+# וכל הפעולות האחרות משתמשות בו. לכן הכתיבה מתחילה במודלים עם מכסה נפרדת משלהם.
+MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
 
 

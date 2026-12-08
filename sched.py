@@ -10,8 +10,8 @@ ST = ROOT / "stats" / "sched_state.json"
 JOBS = [
     ("stats.yml", "07:41", None, 12),
     ("report.yml", "08:13", None, 6),
-    ("zchut.yml", "08:43", None, 12),
     ("goodnews.yml", "09:17", None, 8),
+    ("zchut.yml", "10:03", None, 12),           # מיד אחרי איפוס המכסה היומית של Gemini (10:00 שעון ישראל)
     ("audio-rotation.yml", "10:07", None, 8),  # הקראה מעגלית: ספר 1, ספר 2, ספר 3... (ביקש רם 8.12.2026)
     ("content.yml", "10:37", None, 8),
     ("episode-pages.yml", "14:23", None, 9),
