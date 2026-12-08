@@ -166,9 +166,27 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
 <section class="band fbk">
   <h2>יש לך משוב?</h2>
   <p>מה דעתך על המסרים ועל האפליקציה? רעיון לשיפור? אשמח לשמוע.</p>
-  <a class="btn" id="fbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSf0MdtNchmZ25fcQ2NDU3gWS3fp3uuBZAV4Y6NnHoSxgcyNXg/viewform">לכתיבת משוב</a>
+  <form id="fbIn" class="fbf">
+    <label for="fbText">המשוב שלך</label>
+    <textarea id="fbText" rows="4" required maxlength="2000"></textarea>
+    <fieldset><legend>המשוב הוא על</legend>
+      <label><input type="radio" name="fbAbout" value="המסר שקיבלתי"> המסר שקיבלתי</label>
+      <label><input type="radio" name="fbAbout" value="האפליקציה"> האפליקציה</label>
+      <label><input type="radio" name="fbAbout" value="רעיון לשיפור"> רעיון לשיפור</label>
+    </fieldset>
+    <label for="fbWho">שם או מייל לחזרה אליך (לא חובה)</label>
+    <input id="fbWho" type="text" maxlength="200" autocomplete="email">
+    <button type="submit" class="gbtn">שליחת המשוב</button>
+    <p class="fbmsg" id="fbMsg" role="status" hidden></p>
+  </form>
+  <a class="btn" id="fbForm" hidden href="https://docs.google.com/forms/d/e/1FAIpQLSf0MdtNchmZ25fcQ2NDU3gWS3fp3uuBZAV4Y6NnHoSxgcyNXg/viewform">לכתיבת משוב בטופס</a>
 </section>
-<style>.fbk{text-align:center}.fbk h2{font-size:24px}.fbk p{color:var(--soft);margin:6px 0 16px}</style>
+<style>.fbk{text-align:center}.fbk h2{font-size:24px}.fbk p{color:var(--soft);margin:6px 0 16px}
+.fbf{max-width:480px;margin:0 auto;display:grid;gap:10px;text-align:start}
+.fbf textarea,.fbf input[type=text]{font:16px/1.5 Heebo,Arial,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.fbf fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}.fbf legend{padding:0;margin-bottom:4px}
+.fbf fieldset label{display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.fbf button{justify-self:center}.fbmsg{text-align:center;color:var(--gold);margin:0!important}</style>
 <footer>✦ מסר השעה · כל הזכויות שמורות למחבר ✦</footer>
 </main>
 
@@ -234,6 +252,31 @@ document.querySelectorAll("#rate button").forEach(b => b.addEventListener("click
   showRate(min);
 }));
 $("fbForm").addEventListener("click", () => { if (typeof ev === "function") ev("meser_feedback_click"); });
+
+// ===== משוב בתוך הדף — נשמר בטופס הגוגל "משוב על אפליקציית מסר השעה" =====
+const FB_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf0MdtNchmZ25fcQ2NDU3gWS3fp3uuBZAV4Y6NnHoSxgcyNXg/formResponse";
+let fbBusy = false;
+$("fbIn").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (fbBusy) return;
+  const text = $("fbText").value.trim(), msg = $("fbMsg");
+  if (!text){ msg.hidden = false; msg.textContent = "כתבו כמה מילים לפני השליחה"; return; }
+  const about = document.querySelector('input[name=fbAbout]:checked');
+  const fd = new URLSearchParams();
+  fd.append("entry.575522593", text);
+  if (about) fd.append("entry.2012879373", about.value);
+  const who = $("fbWho").value.trim(); if (who) fd.append("entry.282754862", who);
+  fbBusy = true; msg.hidden = false; msg.textContent = "שולח…";
+  try {
+    await fetch(FB_URL, {method: "POST", mode: "no-cors", body: fd});
+    $("fbIn").reset(); msg.textContent = "תודה! המשוב התקבל ✦";
+    if (typeof ev === "function") ev("meser_feedback_sent");
+  } catch(err){
+    msg.textContent = "לא הצלחנו לשלוח מכאן. אפשר לכתוב את המשוב בטופס:";
+    $("fbForm").hidden = false;
+  }
+  fbBusy = false;
+});
 
 function show(min){
   const h = Math.floor(min / 60), m = min % 60;
