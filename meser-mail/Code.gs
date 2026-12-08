@@ -56,7 +56,7 @@
  * ========================================================================== */
 
 const CFG = {
-  SHEET_ID: 'PUT_SHEET_ID_HERE',                // מזהה גיליון התשובות של טופס ההרשמה
+  SHEET_ID: '1cm9n6KXQi43FWfwzoKxfu5gaLJbhRDF7vOpNTw7YKkk',                // מזהה גיליון התשובות של טופס ההרשמה
   DATA_URL: 'https://r0542829332-code.github.io/omdim-social/meser/data.json',
   APP_URL:  'https://r0542829332-code.github.io/omdim-social/meser/',
   TZ: 'Asia/Jerusalem',                         // אזור הזמן לכל החישובים
