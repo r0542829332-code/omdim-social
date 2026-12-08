@@ -40,6 +40,15 @@ SHOW_URL = "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob"
 BOOK_URL = ("https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-"
             "%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836")
 HOME_URL = f"https://{OWNER}.github.io/{NAME}/"
+STORE_URL = "https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94"
+
+
+def with_store(desc):
+    """ביקש רם 8.12.2026: בכל פרק של ספר יופיע קישור לחנות הספרים שלו בבוקפוד."""
+    if STORE_URL in (desc or ""):
+        return desc
+    return (desc or "") + (f'<p>📚 כל הספרים של רם שמריהו מנשה בחנות: '
+                           f'<a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>')
 TRANSCRIPTS = ROOT / "docs" / "transcripts"
 BOOK_PREFIX = "עומדים על הרגליים – "
 SESSIONS_TOTAL = 48
@@ -290,8 +299,8 @@ def build():
     for it in reversed(db["items"]):  # החדש ראשון
         out += ["<item>",
                 f"<title>{cdata(it['title'])}</title>",
-                f"<description>{cdata(it['description'])}</description>",
-                f"<itunes:summary>{cdata(it['description'])}</itunes:summary>",
+                f"<description>{cdata(with_store(it['description']))}</description>",
+                f"<itunes:summary>{cdata(with_store(it['description']))}</itunes:summary>",
                 f'<guid isPermaLink="false">{e(it["guid"])}</guid>',
                 f"<pubDate>{e(it['pubDate'])}</pubDate>",
                 f'<enclosure url="{e(op3(it["audio"]))}" length="{it["length"]}" type="audio/mpeg"/>',
