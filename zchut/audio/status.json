@@ -16,9 +16,10 @@
   },
   "03": {
    "title": "פרק 2: כל מה שסל השיקום נותן",
-   "status": "emailed",
+   "status": "approved",
    "emailed_at": "2026-12-07",
-   "thread": "1a25028339ada3c2"
+   "thread": "1a25028339ada3c2",
+   "approved_at": "2026-12-08"
   }
  }
 }
