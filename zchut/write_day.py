@@ -14,7 +14,7 @@ KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 ERRORS = []  # שגיאות Gemini – נשמרות ב-zchut/last_error.txt כדי לבדוק למה הכתיבה נכשלה (8.12.2026)
 # 8.12.2026: "gemini-flash-latest" הוא gemini-3.8-flash, ובחינם יש לו רק 20 בקשות ביום לכל הפרויקט,
 # וכל הפעולות האחרות משתמשות בו. לכן הכתיבה מתחילה במודלים עם מכסה נפרדת משלהם.
-MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]
+MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
 
 
@@ -43,7 +43,7 @@ def gemini(prompt, search=True, json_out=False):
                 detail = e.read().decode("utf-8", "ignore")[:2000] if hasattr(e, "read") else ""
                 print(f"Gemini ({model}, חיפוש={search}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
                 ERRORS.append(f"{model} חיפוש={search} ניסיון {attempt + 1}: {str(e)[:150]} {detail[:600]}")
-                if "exceeded your current quota" in detail:
+                if "exceeded your current quota" in detail or getattr(e, "code", 0) == 404:
                     break  # מכסה נגמרה – לא מנסים שוב את אותו מודל (שומרים על כללי השירות, 8.12.2026)
                 time.sleep(20 * (attempt + 1))
     return None, []
@@ -52,6 +52,14 @@ def gemini(prompt, search=True, json_out=False):
 def main():
     if not KEY:
         sys.exit("אין GEMINI_API_KEY")
+    if os.environ.get("DIAG") == "models":
+        # רשימת המודלים הזמינים למפתח (לא נספר במכסת הכתיבה)
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": KEY})
+        with polite.urlopen(req, timeout=60) as r:
+            for m in json.loads(r.read()).get("models", []):
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    print("מודל:", m["name"], flush=True)
+        return
     plan = (D / "plan.md").read_text(encoding="utf-8")
     content = (D / "content.txt").read_text(encoding="utf-8")
     if "הסתיים" in plan.split("## יומן התקדמות")[-1]:
