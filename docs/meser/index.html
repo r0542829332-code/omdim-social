@@ -54,6 +54,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .gbtn{background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:17px;min-height:50px;padding:0 26px}
 .after{font-size:14px;color:var(--soft);margin:16px 0 0!important}
 .after button{min-height:38px;font-size:14px;margin-inline-start:6px}
+.cta{display:inline-block;margin:18px auto 0;padding:12px 22px;border-radius:999px;background:var(--gold);color:var(--paper);font-weight:700;font-size:16px;text-decoration:none;animation:ctaPulse 2.4s ease-in-out infinite}
+.cta:hover,.cta:focus-visible{animation:none;background:var(--ink)}
+@keyframes ctaPulse{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(201,163,92,.55)}50%{opacity:.82;transform:scale(1.04);box-shadow:0 0 0 10px rgba(201,163,92,0)}}
 .rate{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 0;font-size:14px;color:var(--soft)}
 .rate button{min-height:40px;font-size:14px;padding:0 14px}
 .rate button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
@@ -81,6 +84,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     <p class="after"><a href="https://groups.google.com/g/meser-hashaa-yomi" id="gJoin">לקבלת מסר יומי במייל – הצטרפו לרשימה</a></p>
     <p class="after">סיימת את ההרשמה? <button type="button" id="gDone">נרשמתי, המשך</button></p>
   </div>
+  <a class="cta" id="cta" href="https://groups.google.com/g/meser-hashaa-yomi">✦ הירשם לקבלת מסר יומי במייל ✦</a>
   <div class="rate" id="rate">
     <span>איך המסר הזה?</span>
     <button type="button" data-v="love" aria-label="המסר נגע בי">❤ נגע בי</button>
@@ -221,13 +225,9 @@ const store = {
 };
 let seen = store.get("mh_seen", []);
 let registered = store.get("mh_registered", false);
-function allowed(min){
-  if (registered || seen.includes(min)) return true;
-  if (seen.length < FREE){ seen.push(min); store.set("mh_seen", seen); return true; }
-  return false;
-}
+function allowed(min){ return true; }   // ללא הגבלה – כל המסרים פתוחים לכולם
 function updateLeft(){
-  const l = $("left");
+  const l = $("left"); l.hidden = true; return;
   if (registered){ l.hidden = true; return; }
   const n = Math.max(0, FREE - seen.length);
   l.hidden = false;
@@ -252,6 +252,7 @@ document.querySelectorAll("#rate button").forEach(b => b.addEventListener("click
   if (typeof ev === "function") ev("meser_rate", {rating: b.dataset.v, minute: pad(Math.floor(min/60)) + ":" + pad(min%60)});
   showRate(min);
 }));
+$("cta").addEventListener("click", () => { if (typeof ev === "function") ev("meser_join_click"); });
 $("fbForm").addEventListener("click", () => { if (typeof ev === "function") ev("meser_feedback_click"); });
 
 // ===== משוב בתוך הדף — נשמר בטופס הגוגל "משוב על אפליקציית מסר השעה" =====
@@ -293,6 +294,7 @@ function show(min){
   $("rate").hidden = !ok; if (ok) showRate(min); else $("thanks").hidden = true;
   updateLeft();
   if (!ok){ if (lastKey !== min && typeof ev === "function") ev("meser_gate_shown"); lastKey = min; return; }
+  const c = $("cta"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
   el.classList.add("fade");
   setTimeout(() => { el.textContent = D.msgs[min]; el.classList.remove("fade"); }, lastKey < 0 ? 0 : 300);
   lastKey = min;
@@ -302,7 +304,7 @@ function show(min){
 
 function shareText(min){
   const t = pad(Math.floor(min/60)) + ":" + pad(min%60);
-  const open = registered || seen.includes(min);
+  const open = true;
   const body = open ? D.msgs[min] : "1,440 ניצוצות של אור קבלי — מסר לכל דקה ביממה.";
   return "✦ מסר השעה " + t + " ✦\n" + body + "\n\nהמסר של הרגע שלך מחכה כאן:\n" + appUrl();
 }
