@@ -29,7 +29,9 @@ BOOK_URL = "https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%
 COVER_SRC = "https://storage.googleapis.com/bookpod-public-images/cover-previews/34565/1795029335608-d13b2723-front.png"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
-CLOSING = "המידע בספר נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי."
+CLOSING = ("המידע בספר נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי.\n\n"
+           "אם הקטע הזה עזר לכם, אשמח שתדרגו את הפודקאסט בספוטיפיי או באפל פודקאסטס, "
+           "ותשתפו אותו עם מי שזה יכול לעזור לו. תודה, ונתראה בקטע הבא.")
 
 
 def load():
@@ -171,7 +173,9 @@ def cmd_tts():
     ep_title = f"{BOOK} – {title}"
     desc = (f"<p>{html.escape(title)} – מתוך ספר השמע \"{BOOK}: המדריך המשולב לריפוי הבית והגוף בעזרת צ'יגונג "
             "וחמשת היסודות\" מאת רם שמריהו מנשה. איך מצב הבית משפיע על הבריאות, ומה אפשר לתקן בבית ובגוף.</p>"
-            f"<p>הספר המודפס: <a href=\"{BOOK_URL}\">bookpod.co.il</a></p>"
+            f"<p>הספר המודפס: <a href=\"{BOOK_URL}\">bookpod.co.il</a> · פרקים לדוגמה במתנה: "
+            "<a href=\"https://r0542829332-code.github.io/omdim-social/refua/\">להורדה</a></p>"
+            "<p>⭐ אם הקטע עזר לכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p>"
             "<p>המידע נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי. לפני תרגול גופני, ובכל בעיה רפואית, יש להתייעץ עם רופא.</p>")
     inc = ROOT / "incoming"; inc.mkdir(exist_ok=True)
     shutil.copy(out, inc / f"refua_{n}.mp3")

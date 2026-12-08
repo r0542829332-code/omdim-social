@@ -256,6 +256,41 @@ def _vtt_cues(guid, start, length):
     return cues
 
 
+def refua_chapters(ep):
+    """פרקים (חותמות זמן) לתיאור ביוטיוב – לפי הכותרות בטקסט של הקטע והזמנים בתמלול (ביקש רם 8.12.2026).
+    כללי יוטיוב: מתחיל ב-0:00, לפחות 3 פרקים, כל פרק לפחות 10 שניות."""
+    try:
+        it = next(i for i in json.loads((ROOT / "episodes.json").read_text(encoding="utf-8"))["items"] if i["guid"] == ep["guid"])
+        txt = (ROOT / "refua" / "audio" / "text" / f"{int(it['episode']):02d}.txt").read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    cues = _vtt_cues(ep["guid"], 0, 10 ** 6)
+    if not cues:
+        return ""
+    norm = lambda t: re.sub(r"[^א-ת0-9 ]", " ", t).split()
+    heads = [l.strip() for l in txt.splitlines()[3:] if 3 <= len(l.strip()) <= 60 and not l.strip().endswith((".", ":", "?", "!", ","))]
+    flat = []  # (זמן, מילה) לכל המילים בתמלול
+    for a, b, t in cues:
+        for w in norm(t):
+            flat.append((a, w))
+    words = [w for _, w in flat]
+    out, pos, last = [(0, "פתיחה")], 0, 0
+    for h in heads:
+        key = norm(h)[:3]
+        if len(key) < 2:
+            continue
+        for k in range(pos, len(words) - len(key) + 1):
+            if words[k:k + len(key)] == key:
+                t = int(flat[k][0])
+                if t - last >= 10:
+                    out.append((t, h)); last = t
+                pos = k + len(key)
+                break
+    if len(out) < 3:
+        return ""
+    return "פרקים:\n" + "\n".join(f"{t // 60}:{t % 60:02d} {h}" for t, h in out) + "\n\n"
+
+
 def caption_png(text, path):
     """כתובית אחת בעברית (מימין לשמאל) על רקע כהה שקוף, ברוחב הסרטון האנכי."""
     img = Image.new("RGBA", (1080, 260), (0, 0, 0, 0))
@@ -520,7 +555,7 @@ def main():
             try:
                 mp4 = make_full_video(ep, eps.index(ep) + 1)
                 if ep["title"].startswith(REFUA):
-                    desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n🎧 התוכנית בספוטיפיי: {SHOW_URL}\n"
+                    desc = (f"{ep['title']}\n\n{refua_chapters(ep)}{ep['desc'][:1500]}\n\n🎧 התוכנית בספוטיפיי: {SHOW_URL}\n"
                             f"📖 הספר המודפס: {REFUA_BOOK_URL}\n\n#רפואה_בבית_האדם #ספר_שמע #בית_בריא #צ׳יגונג #רפואה_סינית")
                 else:
                   desc = (f"{ep['title']}\n\n{ep['desc'][:1500]}\n\n"
