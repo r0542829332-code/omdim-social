@@ -59,6 +59,8 @@ const CFG = {
   SHEET_ID: '1cm9n6KXQi43FWfwzoKxfu5gaLJbhRDF7vOpNTw7YKkk',                // מזהה גיליון התשובות של טופס ההרשמה
   DATA_URL: 'https://r0542829332-code.github.io/omdim-social/meser/data.json',
   APP_URL:  'https://r0542829332-code.github.io/omdim-social/meser/',
+  // כתובת קישור ההסרה הציבורית (ה-Web App שפורסם). חשוב: לא להשתמש בכתובת /dev – היא עובדת רק לבעלים.
+  UNSUB_URL: 'https://script.google.com/macros/s/AKfycbxC2cnYl_M2Fnj2z3SmmOLgYd7UlmAIOabplzi8pVtsnrrRNiI0IUKAU3CwknGmKfqD/exec',
   TZ: 'Asia/Jerusalem',                         // אזור הזמן לכל החישובים
   FROM_HOUR: 7,                                 // השעה המוקדמת ביותר לשליחה (כולל)
   TO_HOUR: 21,                                  // השעה המאוחרת ביותר (כולל, עד 21:59)
@@ -368,8 +370,8 @@ function token_(email) {
 
 /** קישור ההסרה האישי של נמען */
 function unsubLink_(email) {
-  const base = ScriptApp.getService().getUrl() || '';
-  if (!base) throw new Error('הסקריפט עדיין לא פורסם כ-Web App – אין קישור הסרה, לכן לא שולחים');
+  const base = CFG.UNSUB_URL || '';
+  if (!/\/exec$/.test(base)) throw new Error('חסרה כתובת הסרה ציבורית (CFG.UNSUB_URL) – לא שולחים');
   return base + '?u=' + encodeURIComponent(email.toLowerCase()) + '&t=' + token_(email);
 }
 
