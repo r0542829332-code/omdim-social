@@ -43,11 +43,18 @@ def gemini(prompt, search=True, json_out=False):
                 detail = e.read().decode("utf-8", "ignore")[:2000] if hasattr(e, "read") else ""
                 print(f"Gemini ({model}, חיפוש={search}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
                 ERRORS.append(f"{model} חיפוש={search} ניסיון {attempt + 1}: {str(e)[:150]} {detail[:600]}")
+                if search and getattr(e, "code", 0) == 429:
+                    print("החיפוש בגוגל של Gemini חסום כרגע (מכסה) – עוברים לכתיבה בלי חיפוש", flush=True)
+                    return None, []  # מכסת החיפוש משותפת לכל המודלים – לא מנסים את כולם (8.12.2026)
                 if "exceeded your current quota" in detail or getattr(e, "code", 0) == 404:
                     break  # מכסה נגמרה – לא מנסים שוב את אותו מודל (שומרים על כללי השירות, 8.12.2026)
                 time.sleep(20 * (attempt + 1))
     return None, []
 
+
+NO_SEARCH = ("\n\nחשוב (אין חיפוש בגוגל בריצה הזו): אל תכתוב שום מספר, סכום, אחוז, מספר ימים, תאריך, טלפון או תנאי זכאות "
+             "שלא מופיע כבר בספר עצמו (בתוכן העניינים ובפרק הקודם שלפניך) או שאינו ידוע ומבוסס היטב. "
+             "במקום פרטים מדויקים כתוב בכלליות, והוסף: \"כדאי לבדוק את הפרטים המעודכנים מול העובד הסוציאלי או באתר כל זכות\".")
 
 def main():
     if not KEY:
@@ -98,6 +105,9 @@ def main():
           + "פלט: רק טקסט הפרק בתחביר של הקובץ. שורה ראשונה בדיוק: \"# " + target.split(" – ")[0] + " – ...\" (כותרת קצרה). "
           "אחרי הפרק, שורה \"@@מקורות\" ואחריה רשימת המקורות שבהם השתמשת, כל אחד בשורה: \"- שם האתר: שם העמוד\".")
     draft, s1 = gemini(p1)
+    searched = bool(draft)
+    if not draft:
+        draft, s1 = gemini(p1 + NO_SEARCH, search=False)
     if not draft and os.environ.get("DIAG"):
         # בדיקה: האם רק החיפוש בגוגל חסום, או כל Gemini
         t, _ = gemini("ענה במילה אחת: שלום", search=False)
@@ -114,7 +124,10 @@ def main():
           "אל תוסיף תוכן חדש, אל תשנה סגנון, ושמור על התחביר (#, ##, -, >, טבלאות, **). "
           "השאר את שורת \"@@מקורות\" והרשימה שאחריה, והוסף אליה מקורות שבדקת.\n"
           "פלט: קודם שורה אחת \"@@בדיקה: N טענות נבדקו, M תוקנו, K נמחקו\", ואחריה הפרק המתוקן המלא בלבד.\n\n" + draft)
-    checked, s2 = gemini(p2)
+    checked, s2 = gemini(p2) if searched else (None, [])
+    if not checked:
+        checked, s2 = gemini(p2.replace("ובדוק אותה בחיפוש בגוגל", "ובדוק אותה לפי הידע שלך") + NO_SEARCH
+                             + "\nבלי חיפוש: מחק או הכלל כל פרט מדויק שאינך בטוח בו לגמרי.", search=False)
     if not checked or "# פרק" not in checked:
         sys.exit("בדיקת העובדות נכשלה - לא מפרסם פרק שלא נבדק")
     report = ""
