@@ -11,7 +11,7 @@ import utm
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHAT", "@omdim_al_haraglayim").strip()
 LINKS = "https://r0542829332-code.github.io/omdim-social/links/"
-MAX = int(os.environ.get("TG_MAX_PER_RUN", "1"))
+MAX = int(os.environ.get("TG_MAX_PER_RUN", "2"))  # קטע מכל ספר חדש ביום (8.12.2026)
 
 
 def tg(method, **params):
@@ -52,11 +52,7 @@ def main():
     state = post.load_state()
     done = set(state.get("telegram", []))
     todo = [e for e in post.read_feed() if e["guid"] not in done]
-    zz = [e for e in todo if e["title"].startswith(post.ZCHUT)]; oo = [e for e in todo if not e["title"].startswith(post.ZCHUT)]
-    if zz and oo:  # חלוקה שווה בין שני הספרים
-        first, second = (zz, oo) if state.get("tg_last_book") != "zchut" else (oo, zz)
-        todo = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
-    todo = todo[:MAX]
+    todo = post.daily_pick(todo, MAX)
     if not todo:
         print("אין פרקים חדשים לטלגרם"); return
     for ep in todo:

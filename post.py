@@ -154,6 +154,16 @@ def read_feed():
     return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])]
 
 
+def daily_pick(todo, n):
+    """כל יום (ביקש רם 8.12.2026): קטע אחד של "רפואה בבית האדם" וקטע אחד של "זכות, לא בושה".
+    אם אחד מהם עוד לא מוכן, המקום הפנוי הולך ל"עומדים על הרגליים"."""
+    rr = [e for e in todo if e["title"].startswith(REFUA)][:1]
+    zz = [e for e in todo if e["title"].startswith(ZCHUT)][:1]
+    oo = [e for e in todo if not e["title"].startswith((REFUA, ZCHUT))]
+    picks = rr + zz
+    return (picks + oo)[:max(n, len(picks))]
+
+
 # ---------- 2. כיתוב ----------
 def caption_for(ep):
     link = ep["link"] or SHOW_URL
@@ -497,19 +507,7 @@ def main():
         if not targets:
             sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
     todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
-    # חלוקה שווה בין שני הספרים (ביקש רם 4.12.2026): לסירוגין - פעם "עומדים", פעם "זכות, לא בושה"
-    zz = [e for e in todo if e["title"].startswith(ZCHUT)]; oo = [e for e in todo if not e["title"].startswith((ZCHUT, REFUA))]
-    zz += [e for e in todo if e["title"].startswith(REFUA)]  # מסודרים מחדש למטה
-    if zz and oo:
-        first, second = (zz, oo) if state.get("last_book") != "zchut" else (oo, zz)
-        todo = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
-    # "רפואה בבית האדם" קודם (ביקש רם 8.12.2026: כולם ישמעו כל יום קטע אחד מהספר החדש)
-    rr = [e for e in todo if e["title"].startswith(REFUA)]
-    if rr:
-        todo = rr + [e for e in todo if not e["title"].startswith(REFUA)]
-    todo = todo[:MAX_PER_RUN]
-    if todo and mode == "publish" and not todo[0]["title"].startswith(REFUA):
-        state["last_book"] = "zchut" if todo[0]["title"].startswith(ZCHUT) else "omdim"
+    todo = daily_pick(todo, MAX_PER_RUN)
     # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
     import datetime as _dt
     _today = (_dt.datetime.utcnow() + _dt.timedelta(hours=2)).date().isoformat()
@@ -550,7 +548,7 @@ def main():
     # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
     if mode == "publish" and "youtube" in targets:
         full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])]
-        full_todo = sorted(full_todo, key=lambda e: not e["title"].startswith(REFUA))[:MAX_FULL_PER_RUN]  # הספר החדש קודם
+        full_todo = sorted(full_todo, key=lambda e: 0 if e["title"].startswith(REFUA) else 1 if e["title"].startswith(ZCHUT) else 2)[:MAX_FULL_PER_RUN]  # הספרים החדשים קודם
         for ep in full_todo:
             try:
                 mp4 = make_full_video(ep, eps.index(ep) + 1)
