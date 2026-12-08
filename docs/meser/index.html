@@ -54,6 +54,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .gbtn{background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:17px;min-height:50px;padding:0 26px}
 .after{font-size:14px;color:var(--soft);margin:16px 0 0!important}
 .after button{min-height:38px;font-size:14px;margin-inline-start:6px}
+.rate{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 0;font-size:14px;color:var(--soft)}
+.rate button{min-height:40px;font-size:14px;padding:0 14px}
+.rate button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.thanks{font-size:14px;color:var(--gold);margin:8px 0 0}
 .left{font-size:13px;color:var(--soft);margin:12px 0 0}
 .mode{font-size:14px;color:var(--soft);margin:14px 0 0}
 .mode button{min-height:36px;font-size:14px;margin-inline-start:6px}
@@ -76,6 +80,12 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     <a class="btn gbtn" id="gForm" href="https://docs.google.com/forms/d/e/1FAIpQLScTm3ox4awPVIILAF6-JjDpeKGZVcMAW3OuxRwHFSiJH5Lt5A/viewform">הרשמה עם Google</a>
     <p class="after">סיימת את ההרשמה? <button type="button" id="gDone">נרשמתי, המשך</button></p>
   </div>
+  <div class="rate" id="rate">
+    <span>איך המסר הזה?</span>
+    <button type="button" data-v="love" aria-label="המסר נגע בי">❤ נגע בי</button>
+    <button type="button" data-v="less" aria-label="המסר פחות דיבר אליי">פחות דיבר אליי</button>
+  </div>
+  <p class="thanks" id="thanks" role="status" hidden>תודה על המשוב ✦</p>
   <p class="left" id="left" hidden></p>
   <p class="mode" id="mode" hidden>מוצג מסר לשעה שבחרת <button type="button" id="backNow">חזרה לרגע הזה</button></p>
 </section>
@@ -153,6 +163,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
   <ul class="hours" id="hours"></ul>
 </section>
 
+<section class="band fbk">
+  <h2>יש לך משוב?</h2>
+  <p>מה דעתך על המסרים ועל האפליקציה? רעיון לשיפור? אשמח לשמוע.</p>
+  <a class="btn" id="fbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSf0MdtNchmZ25fcQ2NDU3gWS3fp3uuBZAV4Y6NnHoSxgcyNXg/viewform">לכתיבת משוב</a>
+</section>
+<style>.fbk{text-align:center}.fbk h2{font-size:24px}.fbk p{color:var(--soft);margin:6px 0 16px}</style>
 <footer>✦ מסר השעה · כל הזכויות שמורות למחבר ✦</footer>
 </main>
 
@@ -204,6 +220,21 @@ $("gDone").addEventListener("click", () => {
   $("gate").hidden = true; lastKey = -1; show(current());
 });
 
+// ===== דירוג מסר =====
+const rated = store.get("mh_rated", {});
+function showRate(min){
+  const r = rated[min];
+  document.querySelectorAll("#rate button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === r)));
+  $("thanks").hidden = !r;
+}
+document.querySelectorAll("#rate button").forEach(b => b.addEventListener("click", () => {
+  const min = current(); if (rated[min] === b.dataset.v) return;
+  rated[min] = b.dataset.v; store.set("mh_rated", rated);
+  if (typeof ev === "function") ev("meser_rate", {rating: b.dataset.v, minute: pad(Math.floor(min/60)) + ":" + pad(min%60)});
+  showRate(min);
+}));
+$("fbForm").addEventListener("click", () => { if (typeof ev === "function") ev("meser_feedback_click"); });
+
 function show(min){
   const h = Math.floor(min / 60), m = min % 60;
   $("clock").innerHTML = pad(h) + "<span>:</span>" + pad(m);
@@ -215,6 +246,7 @@ function show(min){
   const ok = allowed(min);
   $("gate").hidden = ok;
   el.hidden = !ok;
+  $("rate").hidden = !ok; if (ok) showRate(min); else $("thanks").hidden = true;
   updateLeft();
   if (!ok){ if (lastKey !== min && typeof ev === "function") ev("meser_gate_shown"); lastKey = min; return; }
   el.classList.add("fade");
