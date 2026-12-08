@@ -10,6 +10,8 @@ NAMES = {"facebook": "פייסבוק", "m.facebook.com": "פייסבוק", "l.fa
          "omdim-al-haraglayim.blogspot.com": "הבלוג", "salshikum.blogspot.com": "בלוג סל שיקום"}
 CLICKS = {"bookpod_click": "בוקפוד", "buy_click": "קנייה", "lecture_click": "הרצאות", "whatsapp_click": "וואטסאפ",
           "join_click": "ד\"ר סבתא", "rate_click": "דירוג", "review_click": "ביקורת באמזון"}
+MESER = {"meser_share_click": "שיתופים", "meser_gate_shown": "הגיעו להרשמה", "meser_register_click": "פתחו טופס הרשמה",
+         "meser_registered": "לחצו נרשמתי", "meser_special_moment": "רגע מיוחד"}
 
 
 def lines():
@@ -44,6 +46,24 @@ def lines():
                     "inListFilter": {"values": list(CLICKS)}}}})
         cl = ", ".join(f"{CLICKS[r['dimensionValues'][0]['value']]} {r['metricValues'][0]['value']}" for r in rows)
         out.append("• לחיצות ב-7 ימים: " + (cl or "עוד אין"))
+        # אפליקציית "מסר השעה" (docs/meser/)
+        try:
+            pf = {"filter": {"fieldName": "pagePath", "stringFilter": {"matchType": "CONTAINS", "value": "/meser/"}}}
+            parts = []
+            for label, start in (("אתמול", "yesterday"), ("7 ימים", "7daysAgo")):
+                r = run({"dateRanges": [{"startDate": start, "endDate": "yesterday"}], "metrics": [{"name": "activeUsers"}, {"name": "screenPageViews"}],
+                         "dimensionFilter": pf})
+                u, v = (r[0]["metricValues"][0]["value"], r[0]["metricValues"][1]["value"]) if r else ("0", "0")
+                parts.append(f"{label}: {u} מבקרים, {v} כניסות")
+            ev = run({"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensions": [{"name": "eventName"}],
+                      "metrics": [{"name": "eventCount"}], "dimensionFilter": {"filter": {"fieldName": "eventName",
+                      "inListFilter": {"values": list(MESER)}}}})
+            evs = ", ".join(f"{MESER[x['dimensionValues'][0]['value']]} {x['metricValues'][0]['value']}" for x in ev)
+            out.append("<b>✦ אפליקציית מסר השעה</b>")
+            out.append("• " + " | ".join(parts))
+            out.append("• פעולות ב-7 ימים: " + (evs or "עוד אין"))
+        except Exception as e:
+            print("Analytics meser:", e)
         return out
     except Exception as e:
         print("Analytics:", e)

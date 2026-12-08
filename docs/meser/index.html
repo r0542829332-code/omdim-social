@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסר השעה – מסר קבלי לכל דקה ביממה</title>
+<meta name="claude:search" content="אפליקציית מסר לכל דקה ביממה, מתוך הספר מסר השעה: 1,440 מסרים קבליים קצרים. המבקר רואה שעון גדול ואת המסר של הדקה הנוכחית, שמתחלף מעצמו, ויכול לבחור שעה מיוחדת ולשתף את המסר בוואטסאפ, בפייסבוק או בטלגרם. עיצוב של עמוד ספר בהיר עם מסגרת זהב ודיו כחול כהה, ובמצב לילה כחול עמוק. דומה ליישומון 'מסר יומי' או לוח שנה רוחני.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");function ev(n,p){try{gtag("event",n,Object.assign({transport_type:"beacon"},p||{}))}catch(_){}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":h.indexOf("docs.google.com/forms")>-1?"meser_register_click":(a.id&&a.id.indexOf("sh")===0)?"meser_share_click":h.indexOf("spotify.com")>-1?"spotify_click":"";if(v)ev(v,{link_url:h});});</script>
+<link rel="canonical" href="https://r0542829332-code.github.io/omdim-social/meser/">
+<meta property="og:title" content="מסר השעה – מסר קבלי לכל דקה ביממה">
+<meta property="og:description" content="1,440 ניצוצות של אור קבלי: פתחו וקבלו את המסר של הדקה שלכם עכשיו.">
+<meta property="og:url" content="https://r0542829332-code.github.io/omdim-social/meser/">
+<meta property="og:image" content="https://r0542829332-code.github.io/omdim-social/og.jpg">
+<meta name="description" content="מסר השעה – מסר קבלי לכל דקה ביממה, גם לשעת רצון שלך. 1,440 מסרים קצרים מתוך הספר של רם שמריהו מנשה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: שקט, רוחני, מכבד — כמו עמוד בספר שנפתח בדקה הנכונה
+   IDEA: עמוד הספר עצמו — מסגרת זהב, תג הדקה, מסר אחד בלבד
+   PICTURE: שעון גדול במרכז ומסר הדקה תחתיו, בתוך מסגרת הספר
+   COLOUR and TYPE: נייר בהיר, דיו כחול כהה #1f2a3a, זהב #8a6a3c (צבעי הספר); בלילה כחול עמוק; Frank Ruhl Libre למסר, Heebo לממשק
+   LAYOUT: טור אחד ממורכז; שעון, מסר, שיתוף, רכישה, רגע מיוחד, מפת השעות */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f1622);--paper:light-dark(#ffffff,#172132);--ink:light-dark(#1f2a3a,#ece4d4);--soft:light-dark(#5c5547,#b8ad98);--gold:light-dark(#8a6a3c,#d2ad6e);--tag:light-dark(#f1e6d2,#2a3347);--line:light-dark(#e4d8c2,#2c3850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--gold)}
+button,.btn{font:500 16px/1 Heebo,Arial,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.book{background:var(--paper);border:1.5px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;margin:14px;padding:clamp(24px,5vw,56px) clamp(18px,4vw,48px);text-align:center}
+.orn{color:var(--gold);letter-spacing:6px;font-size:18px}
+.top h1{font-size:clamp(34px,7vw,52px);margin-top:6px}
+.sub{color:var(--soft);font-size:15px;margin:6px 0 0}
+.clock{font:700 clamp(64px,18vw,128px)/1 "Frank Ruhl Libre",Georgia,serif;direction:ltr;margin:clamp(18px,4vw,30px) 0 6px;font-variant-numeric:tabular-nums}
+.clock span{color:var(--gold);animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hour{display:inline-block;background:var(--tag);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:500;font-size:15px}
+.axis{color:var(--soft);font-size:14px;margin:8px 0 0}
+.rule{width:180px;height:1px;background:var(--gold);margin:24px auto;border:0}
+.msg{font:500 clamp(22px,4.6vw,30px)/1.55 "Frank Ruhl Libre",Georgia,serif;margin:0 auto;max-width:30ch;min-height:3.1em;transition:opacity .6s}
+.msg.fade{opacity:0}
+.gate{max-width:440px;margin:0 auto;padding:22px 18px;border:1px dashed var(--gold);border-radius:16px;background:var(--tag)}
+.gate p{margin:0 0 14px}
+.gate .gt{font:700 22px/1.3 "Frank Ruhl Libre",Georgia,serif;color:var(--gold)}
+.gbtn{background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:17px;min-height:50px;padding:0 26px}
+.after{font-size:14px;color:var(--soft);margin:16px 0 0!important}
+.after button{min-height:38px;font-size:14px;margin-inline-start:6px}
+.left{font-size:13px;color:var(--soft);margin:12px 0 0}
+.mode{font-size:14px;color:var(--soft);margin:14px 0 0}
+.mode button{min-height:36px;font-size:14px;margin-inline-start:6px}
+</style>
+<main class="wrap">
+<section class="book" aria-live="polite">
+  <div class="top">
+    <div class="orn">✦ ❖ ✦</div>
+    <h1>מסר השעה</h1>
+    <p class="sub">1,440 ניצוצות של אור קבלי — מסר לכל דקה ביממה</p>
+  </div>
+  <div class="clock" id="clock">--<span>:</span>--</div>
+  <div class="hour" id="hourName">&nbsp;</div>
+  <p class="axis" id="axis">&nbsp;</p>
+  <hr class="rule">
+  <p class="msg" id="msg">טוען את המסר…</p>
+  <div class="gate" id="gate" hidden>
+    <p class="gt">קיבלת 3 מסרים במתנה ✦</p>
+    <p>כדי להמשיך לקבל את מסר הדקה בכל רגע ביום, נשאר רק להירשם. ההרשמה בחינם, עם חשבון גוגל.</p>
+    <a class="btn gbtn" id="gForm" href="https://docs.google.com/forms/d/e/1FAIpQLScTm3ox4awPVIILAF6-JjDpeKGZVcMAW3OuxRwHFSiJH5Lt5A/viewform">הרשמה עם Google</a>
+    <p class="after">סיימת את ההרשמה? <button type="button" id="gDone">נרשמתי, המשך</button></p>
+  </div>
+  <p class="left" id="left" hidden></p>
+  <p class="mode" id="mode" hidden>מוצג מסר לשעה שבחרת <button type="button" id="backNow">חזרה לרגע הזה</button></p>
+</section>
+
+<style>
+.share{text-align:center}
+.share h2{font-size:24px;margin-bottom:6px}
+.share p{color:var(--soft);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.done{background:var(--gold);color:var(--paper)}
+</style>
+<section class="band share">
+  <h2>המסר נגע בך? שתף אותו</h2>
+  <p>שלח את מסר הדקה למי שאתה אוהב, עם קישור לאפליקציה</p>
+  <div class="row">
+    <a class="btn wa" id="shWa" href="#">וואטסאפ</a>
+    <a class="btn" id="shFb" href="#">פייסבוק</a>
+    <a class="btn" id="shTg" href="#">טלגרם</a>
+    <button type="button" id="shCopy">העתק מסר וקישור</button>
+    <button type="button" id="shApp">העתק קישור לאפליקציה</button>
+  </div>
+</section>
+
+<style>
+.buy{background:var(--ink);color:var(--bg);text-align:center}
+.buy h2{font-size:clamp(26px,5vw,36px)}
+.buy p{margin:10px auto 20px;max-width:48ch;opacity:.85}
+.buy .btn{background:var(--gold);border-color:var(--gold);color:#fff;font-size:18px;min-height:52px;padding:0 28px}
+.soon{font-size:14px;opacity:.7;margin-top:10px}
+</style>
+<section class="band buy">
+  <h2>זה רק ניצוץ אחד מתוך 1,440</h2>
+  <p>הספר המלא "מסר השעה" ילווה אותך לאורך כל היממה: מסר כללי לכל שעה, ומסר קצר לכל דקה, מחצות ועד חצות.</p>
+  <a class="btn" id="buyBtn" href="#">לרכישת הספר</a>
+  <div class="soon" id="buySoon" hidden>קישור הרכישה יתווסף בקרוב</div>
+</section>
+
+<style>
+.assets{text-align:center}
+.assets h2{font-size:22px;margin-bottom:14px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px}
+</style>
+<section class="band assets" id="assetsBox" hidden>
+  <h2>עוד ממני: ספרים, האזנה ואיכות חיים</h2>
+  <div class="row" id="assets"></div>
+</section>
+<style>
+.special{text-align:center}
+.special h2{font-size:24px}
+.special p{color:var(--soft);margin:6px 0 16px}
+.special form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.special input{font:500 20px Heebo,Arial,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);direction:ltr}
+</style>
+<section class="band special">
+  <h2>המסר של רגע מיוחד</h2>
+  <p>שעת לידה, שעת חתונה, רגע שלא תשכח — בחר שעה וקבל את המסר שלה</p>
+  <form id="pick">
+    <label for="t" hidden>שעה</label>
+    <input type="time" id="t" required value="12:00">
+    <button type="submit">הצג את המסר</button>
+  </form>
+</section>
+
+<style>
+.map h2{font-size:24px;text-align:center;margin-bottom:16px}
+.hours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.hours li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.hours b{direction:ltr;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours li.now{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.hours small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+</style>
+<section class="band map">
+  <h2>מפת השעות הקבלית</h2>
+  <ul class="hours" id="hours"></ul>
+</section>
+
+<footer>✦ מסר השעה · כל הזכויות שמורות למחבר ✦</footer>
+</main>
+
+<script>
+{
+// ===== קישורים — למלא כאן בהמשך =====
+const LINKS = {
+  app: "https://r0542829332-code.github.io/omdim-social/meser/",        // הקישור הציבורי לאפליקציה הזו
+  buy: "https://bookpod.co.il/book/%D7%9E%D7%A1%D7%A8-%D7%94%D7%A9%D7%A2%D7%94-%E2%80%93-%D7%9E%D7%A1%D7%A8-%D7%A7%D7%91%D7%9C%D7%99-%D7%9C%D7%9B%D7%9C-%D7%93%D7%A7%D7%94,-%D7%92%D7%9D-%D7%9C%D7%A9%D7%A2%D7%AA-%D7%A8%D7%A6%D7%95%D7%9F-%D7%A9%D7%9C%D7%9A-37528",        // דף הספר בבוקפוד
+  assets: [       // נכסים נוספים: { label: "שם", url: "https://..." }
+    { label: "ספרי שמע ב-Spotify", url: "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob" },
+    { label: "חנות FOREVER", url: "https://flpil.co.il/?agent=22978" },
+    { label: "כל הספרים שלי בבוקפוד", url: "https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94" },
+    { label: "יוטיוב", url: "https://www.youtube.com/channel/UCp42msKfLL-Tm70Fm-X0PCQ" },
+    { label: "פייסבוק", url: "https://www.facebook.com/1413052251897549" },
+    { label: "אינסטגרם", url: "https://www.instagram.com/r0542829332/" }
+  ]
+};
+// =====================================
+
+const $ = id => document.getElementById(id);
+let D = null, pinned = null, lastKey = -1;
+const pad = n => String(n).padStart(2, "0");
+const appUrl = () => LINKS.app || location.href.split("#")[0];
+
+// ===== מגבלת 3 מסרים לפני הרשמה =====
+const FREE = 3;
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let seen = store.get("mh_seen", []);
+let registered = store.get("mh_registered", false);
+function allowed(min){
+  if (registered || seen.includes(min)) return true;
+  if (seen.length < FREE){ seen.push(min); store.set("mh_seen", seen); return true; }
+  return false;
+}
+function updateLeft(){
+  const l = $("left");
+  if (registered){ l.hidden = true; return; }
+  const n = Math.max(0, FREE - seen.length);
+  l.hidden = false;
+  l.textContent = n > 0 ? "נותרו לך עוד " + n + " מסרים במתנה לפני ההרשמה" : "";
+  if (!n) l.hidden = true;
+}
+$("gDone").addEventListener("click", () => {
+  registered = true; store.set("mh_registered", true); if (typeof ev === "function") ev("meser_registered");
+  $("gate").hidden = true; lastKey = -1; show(current());
+});
+
+function show(min){
+  const h = Math.floor(min / 60), m = min % 60;
+  $("clock").innerHTML = pad(h) + "<span>:</span>" + pad(m);
+  if (!D) return;
+  const H = D.hours[h];
+  $("hourName").textContent = H.name;
+  $("axis").textContent = H.axis;
+  const el = $("msg");
+  const ok = allowed(min);
+  $("gate").hidden = ok;
+  el.hidden = !ok;
+  updateLeft();
+  if (!ok){ if (lastKey !== min && typeof ev === "function") ev("meser_gate_shown"); lastKey = min; return; }
+  el.classList.add("fade");
+  setTimeout(() => { el.textContent = D.msgs[min]; el.classList.remove("fade"); }, lastKey < 0 ? 0 : 300);
+  lastKey = min;
+  document.querySelectorAll(".hours li").forEach((li, i) => li.classList.toggle("now", i === h));
+  updateShare(min);
+}
+
+function shareText(min){
+  const t = pad(Math.floor(min/60)) + ":" + pad(min%60);
+  const open = registered || seen.includes(min);
+  const body = open ? D.msgs[min] : "1,440 ניצוצות של אור קבלי — מסר לכל דקה ביממה.";
+  return "✦ מסר השעה " + t + " ✦\n" + body + "\n\nהמסר של הרגע שלך מחכה כאן:\n" + appUrl();
+}
+function updateShare(min){
+  const txt = encodeURIComponent(shareText(min)), u = encodeURIComponent(appUrl());
+  $("shWa").href = "https://wa.me/?text=" + txt;
+  $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
+  $("shTg").href = "https://t.me/share/url?url=" + u + "&text=" + encodeURIComponent(shareText(min).split("\n\n")[0]);
+}
+async function copy(btn, text, label){
+  try { await navigator.clipboard.writeText(text); btn.textContent = "הועתק ✓"; btn.classList.add("done"); }
+  catch(e){ btn.textContent = "לא ניתן להעתיק כאן"; }
+  setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 2200);
+}
+$("shCopy").addEventListener("click", e => copy(e.currentTarget, shareText(current()), "העתק מסר וקישור"));
+$("shApp").addEventListener("click", e => copy(e.currentTarget, appUrl(), "העתק קישור לאפליקציה"));
+
+function nowMin(){ const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function current(){ return pinned ?? nowMin(); }
+function tick(){ if (pinned === null && nowMin() !== lastKey) show(nowMin()); }
+
+$("pick").addEventListener("submit", e => {
+  e.preventDefault();
+  const [h, m] = $("t").value.split(":").map(Number);
+  if (isNaN(h)) return;
+  pinned = h * 60 + m; $("mode").hidden = false; show(pinned); if (typeof ev === "function") ev("meser_special_moment");
+  document.querySelector(".book").scrollIntoView({behavior: "smooth", block: "start"});
+});
+$("backNow").addEventListener("click", () => { pinned = null; $("mode").hidden = true; show(nowMin()); });
+
+if (LINKS.buy) $("buyBtn").href = LINKS.buy;
+else { $("buyBtn").removeAttribute("href"); $("buyBtn").setAttribute("aria-disabled", "true"); $("buySoon").hidden = false; }
+if (LINKS.assets.length){
+  $("assetsBox").hidden = false;
+  LINKS.assets.forEach(a => { const x = document.createElement("a"); x.className = "btn"; x.href = a.url; x.textContent = a.label; $("assets").appendChild(x); });
+}
+
+show(nowMin());
+setInterval(tick, 1000);
+
+fetch("data.json").then(r => r.json()).then(j => {
+  D = j;
+  $("hours").innerHTML = D.hours.map((H, i) => "<li><b>" + pad(i) + ":00</b><div></div></li>").join("");
+  document.querySelectorAll(".hours li div").forEach((el, i) => {
+    el.textContent = D.hours[i].name;
+    const s = document.createElement("small"); s.textContent = D.hours[i].axis; el.appendChild(s);
+  });
+  lastKey = -1; show(current());
+}).catch(() => { $("msg").textContent = "לא ניתן לטעון את המסרים כרגע. נסה לרענן את הדף."; });
+}
+</script>
+</body>
+</html>
