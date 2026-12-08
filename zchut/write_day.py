@@ -11,6 +11,7 @@ from pathlib import Path
 
 D = Path(__file__).parent
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+ERRORS = []  # שגיאות Gemini – נשמרות ב-zchut/last_error.txt כדי לבדוק למה הכתיבה נכשלה (8.12.2026)
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
 
@@ -39,6 +40,7 @@ def gemini(prompt, search=True, json_out=False):
             except Exception as e:
                 detail = e.read().decode("utf-8", "ignore")[:300] if hasattr(e, "read") else ""
                 print(f"Gemini ({model}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
+                ERRORS.append(f"{model} ניסיון {attempt + 1}: {str(e)[:150]} {detail[:250]}")
                 time.sleep(20 * (attempt + 1))
     return None, []
 
@@ -144,5 +146,16 @@ def log_pages():
     print("עמודים:", pages)
 
 
+def run_main():
+    err = D / "last_error.txt"
+    try:
+        main()
+        err.unlink(missing_ok=True)
+    except SystemExit as e:
+        if e.code not in (None, 0):
+            err.write_text(f"{TODAY}: {e.code}\n" + "\n".join(ERRORS[-6:]) + "\n", encoding="utf-8")
+        raise
+
+
 if __name__ == "__main__":
-    (log_pages if len(sys.argv) > 1 and sys.argv[1] == "log" else main)()
+    (log_pages if len(sys.argv) > 1 and sys.argv[1] == "log" else run_main)()
