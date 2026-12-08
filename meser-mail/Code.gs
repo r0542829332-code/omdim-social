@@ -6,6 +6,8 @@
  *
  *  מה הסקריפט עושה
  *  ---------------
+ *  (שני מצבים – ראו CFG.MODE: 'group' = מסר אחד ביום לכולם דרך קבוצת גוגל,
+ *   'personal' = מייל אישי לכל נרשם בשעה אקראית משלו. התיאור למטה הוא של המצב האישי.)
  *  1. קורא את גיליון התשובות של טופס ההרשמה לאפליקציה "מסר השעה".
  *  2. כל יום מגריל לכל נרשם שעה אקראית בין 07:00 ל-21:59 (שעון ישראל).
  *  3. כשמגיעה השעה שהוגרלה, שולח לנרשם במייל את המסר של אותה דקה מהספר.
@@ -67,6 +69,12 @@ const CFG = {
   SENDER_NAME: 'מסר השעה – רם שמריהו מנשה',     // שם השולח שהנמען רואה
   SENDER_EMAIL: 'r0542829332@gmail.com',        // מוצג בתחתית המייל (חובה לפי חוק)
   PAUSE_MS: 1500,                               // הפסקה בין מיילים
+  // מצב שליחה:
+  //   'group'    – מסר אחד ביום לכולם, דרך קבוצת גוגל (בלי מגבלת 100 נמענים; גוגל מנהל הסרה)
+  //   'personal' – מייל אישי לכל נרשם בשעה אקראית משלו (עד ~100 נרשמים ביום)
+  MODE: 'group',
+  GROUP_EMAIL: 'meser-hashaa-yomi@googlegroups.com',
+  GROUP_URL: 'https://groups.google.com/g/meser-hashaa-yomi',
   TAB_PEOPLE: 'מעקב נרשמים',                    // שם לשונית מעקב הנרשמים
   TAB_LOG: 'יומן שליחות'                        // שם לשונית יומן השליחות
 };
@@ -124,7 +132,29 @@ function tick() {
         : { m: -1, sent: true, name: r.name, email: r.email };   // נרשם מאוחר מדי – מתחיל מחר
     });
 
-    // --- שליחה למי שהגיע זמנו ---
+    // --- מצב קבוצה: מסר אחד ביום לכל חברי הקבוצה ---
+    if (CFG.MODE === 'group') {
+      if (!plan.group) {
+        const lo = Math.max(CFG.FROM_HOUR * 60, nowMin + 1), hi = CFG.TO_HOUR * 60 + 59;
+        plan.group = lo <= hi ? { m: lo + Math.floor(Math.random() * (hi - lo + 1)), sent: false }
+                              : { m: -1, sent: true };
+      }
+      if (!plan.group.sent && plan.group.m <= nowMin && MailApp.getRemainingDailyQuota() > 0) {
+        const data = loadData_();
+        try {
+          sendGroup_(plan.group.m, data);
+          plan.group.sent = true;
+          logSend_(CFG.GROUP_EMAIL, plan.group.m, data, 'נשלח לקבוצה');
+        } catch (e) {
+          logSend_(CFG.GROUP_EMAIL, plan.group.m, data, 'שגיאה: ' + e.message);
+        }
+      }
+      props.setProperty('PLAN', JSON.stringify(plan));
+      updatePeopleTab_(regs, plan);
+      return;
+    }
+
+    // --- מצב אישי: שליחה למי שהגיע זמנו ---
     const unsub = getUnsub_();
     let data = null;
     for (const key in plan.items) {
@@ -357,6 +387,42 @@ function sendMessage_(email, name, min, data) {
 }
 
 
+/**
+ * מצב קבוצה: שולח את המסר של הדקה min לכתובת קבוצת הגוגל.
+ * גוגל מעביר אותו לכל החברים ומוסיף בתחתית קישור עזיבה (הסרה) משלו.
+ * תשובות למייל מגיעות אליך (replyTo), לא לכל הקבוצה.
+ */
+function sendGroup_(min, data) {
+  const h = Math.floor(min / 60), t = pad_(h) + ':' + pad_(min % 60);
+  const hour = data.hours[h], msg = data.msgs[min];
+  const esc = s => String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const html =
+    '<div dir="rtl" style="background:#1b1d55;padding:28px 12px;font-family:Arial,sans-serif">' +
+      '<div style="max-width:520px;margin:0 auto;background:#fbf8f2;border:2px solid #c9a35c;border-radius:6px;padding:28px 22px;text-align:center;color:#1f2a3a">' +
+        '<div style="color:#8a6a3c;font-size:18px;letter-spacing:6px">✦ ❖ ✦</div>' +
+        '<div style="font-size:15px;color:#5c5547;margin-top:6px">המסר היומי שלך – לשעה</div>' +
+        '<div style="font-size:52px;font-weight:bold;color:#1f2a3a;direction:ltr;margin:6px 0">' + t + '</div>' +
+        '<div style="display:inline-block;background:#f1e6d2;border-radius:999px;padding:6px 16px;font-size:15px">' + esc(hour.name) + '</div>' +
+        '<div style="width:160px;height:1px;background:#8a6a3c;margin:20px auto"></div>' +
+        '<div style="font-size:22px;line-height:1.6;font-family:Georgia,serif">' + esc(msg) + '</div>' +
+        '<div style="margin-top:26px"><a href="' + CFG.APP_URL + '" style="background:#1f2a3a;color:#fbf8f2;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:16px;display:inline-block">למסר של הרגע הזה באפליקציה</a></div>' +
+        '<div style="font-size:13px;color:#5c5547;margin-top:22px">מתוך הספר "מסר השעה" – 1,440 ניצוצות של אור קבלי</div>' +
+      '</div>' +
+      '<div style="max-width:520px;margin:14px auto 0;color:#cfc8e6;font-size:12px;text-align:center;line-height:1.7">' +
+        'קיבלת מייל זה כי הצטרפת לרשימת המסר היומי של אפליקציית מסר השעה.<br>' +
+        'שולח: רם שמריהו מנשה · ' + CFG.SENDER_EMAIL + '<br>' +
+        'להסרה: קישור העזיבה שגוגל מוסיף בתחתית מייל זה, או השיבו למייל במילה "הסר".' +
+      '</div>' +
+    '</div>';
+  const text = 'מסר השעה ' + t + ' – ' + hour.name + '\n\n' + msg + '\n\nלאפליקציה: ' + CFG.APP_URL +
+    '\n\n---\nקיבלת מייל זה כי הצטרפת לרשימת המסר היומי של אפליקציית מסר השעה.\nשולח: רם שמריהו מנשה · ' + CFG.SENDER_EMAIL +
+    '\nלהסרה: קישור העזיבה בתחתית המייל, או השיבו במילה "הסר".';
+  MailApp.sendEmail({ to: CFG.GROUP_EMAIL, replyTo: CFG.SENDER_EMAIL, subject: '✦ מסר השעה ' + t + ' – ' + hour.name,
+                      body: text, htmlBody: html, name: CFG.SENDER_NAME });
+}
+
+
 /* ============================================================================
  *  הסרה מהרשימה – Web App
  * ========================================================================== */
@@ -432,4 +498,13 @@ function testToMe() {
   sendMessage_(me, 'רם', min, data);
   logSend_(me, min, data, 'נשלח (בדיקה)');
   Logger.log('נשלח מייל בדיקה אל ' + me);
+}
+
+/** בדיקה: שולח עכשיו מסר אחד לקבוצה (לכל החברים), ורושם ביומן */
+function testGroupNow() {
+  const data = loadData_();
+  const min = minutesNow_();
+  sendGroup_(min, data);
+  logSend_(CFG.GROUP_EMAIL, min, data, 'נשלח לקבוצה (בדיקה)');
+  Logger.log('נשלח מסר בדיקה לקבוצה ' + CFG.GROUP_EMAIL);
 }
