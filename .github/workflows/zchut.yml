@@ -8,6 +8,9 @@ on:
       force:
         description: "לכתוב גם אם כבר נכתב פרק היום (1 = כן)"
         default: ""
+      diag:
+        description: "בדיקת אבחון למכסה (1 = כן)"
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +27,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GH_TOKEN: ${{ github.token }}
       FORCE: ${{ github.event.inputs.force }}
+      DIAG: ${{ github.event.inputs.diag }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

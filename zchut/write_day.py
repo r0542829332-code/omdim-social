@@ -38,9 +38,11 @@ def gemini(prompt, search=True, json_out=False):
                 if text:
                     return text, srcs
             except Exception as e:
-                detail = e.read().decode("utf-8", "ignore")[:300] if hasattr(e, "read") else ""
-                print(f"Gemini ({model}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
-                ERRORS.append(f"{model} ניסיון {attempt + 1}: {str(e)[:150]} {detail[:250]}")
+                detail = e.read().decode("utf-8", "ignore")[:2000] if hasattr(e, "read") else ""
+                print(f"Gemini ({model}, חיפוש={search}) ניסיון {attempt + 1} נכשל:", str(e)[:200], detail, flush=True)
+                ERRORS.append(f"{model} חיפוש={search} ניסיון {attempt + 1}: {str(e)[:150]} {detail[:600]}")
+                if "exceeded your current quota" in detail:
+                    break  # מכסה נגמרה – לא מנסים שוב את אותו מודל (שומרים על כללי השירות, 8.12.2026)
                 time.sleep(20 * (attempt + 1))
     return None, []
 
@@ -86,6 +88,10 @@ def main():
           + "פלט: רק טקסט הפרק בתחביר של הקובץ. שורה ראשונה בדיוק: \"# " + target.split(" – ")[0] + " – ...\" (כותרת קצרה). "
           "אחרי הפרק, שורה \"@@מקורות\" ואחריה רשימת המקורות שבהם השתמשת, כל אחד בשורה: \"- שם האתר: שם העמוד\".")
     draft, s1 = gemini(p1)
+    if not draft and os.environ.get("DIAG"):
+        # בדיקה: האם רק החיפוש בגוגל חסום, או כל Gemini
+        t, _ = gemini("ענה במילה אחת: שלום", search=False)
+        print("בדיקת אבחון – Gemini בלי חיפוש:", "עובד" if t else "גם הוא חסום", flush=True)
     if not draft or not draft.lstrip().startswith("# פרק"):
         sys.exit("הכתיבה נכשלה - לא משנה כלום")
 
