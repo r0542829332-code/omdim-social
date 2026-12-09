@@ -13,6 +13,9 @@ STATE = ROOT / "audio_rotation.json"
 BOOKS = [
     ("רפואה בבית האדם", "refua/audio/refua_audio.py", "refua/audio/status.json", "ready"),
     ("זכות, לא בושה", "zchut/audio/zchut_audio.py", "zchut/audio/status.json", "approved"),
+    ("נגע בעור", "books/audio_book.py nega", "books/nega/status.json", "ready"),  # נוספו 9.12.2026
+    ("מילה שבונה", "books/audio_book.py mila", "books/mila/status.json", "ready"),
+    ("היום שבו כולם יצאו לפנסיה", "books/audio_book.py pensia", "books/pensia/status.json", "ready"),
 ]
 DAILY_CALLS = int(os.environ.get("DAILY_TTS_CALLS", "10"))  # המכסה החינמית של Gemini TTS (כ-10 ביום)
 
@@ -24,7 +27,8 @@ def parts(status_file):
 
 def run(script, cmd, calls):
     env = dict(os.environ, TTS_MAX_CALLS=str(max(1, calls)))
-    r = subprocess.run([sys.executable, str(ROOT / script), cmd], env=env, capture_output=True, text=True)
+    path, *args = script.split()
+    r = subprocess.run([sys.executable, str(ROOT / path), *args, cmd], env=env, capture_output=True, text=True)
     print(r.stdout[-1500:], r.stderr[-1500:], flush=True)
     m = re.search(r"קטעים חדשים היום: (\d+)", r.stdout)
     return int(m.group(1)) if m else 0, r.stdout

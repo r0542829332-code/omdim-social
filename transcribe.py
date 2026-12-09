@@ -27,7 +27,7 @@ HOME = "https://r0542829332-code.github.io/omdim-social/"
 
 def items():
     db = json.loads((ROOT / "episodes.json").read_text(encoding="utf-8"))
-    return [i for i in db["items"] if i.get("book") in ("omdim", "refua")]  # רפואה בבית האדם: תמלול + עמוד מאמר לכל קטע (8.12.2026)
+    return [i for i in db["items"] if i.get("book") not in ("zchut", None)]  # רפואה בבית האדם: תמלול + עמוד מאמר לכל קטע (8.12.2026)
 
 
 def todo():
