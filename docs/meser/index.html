@@ -64,14 +64,55 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .left{font-size:13px;color:var(--soft);margin:12px 0 0}
 .mode{font-size:14px;color:var(--soft);margin:14px 0 0}
 .mode button{min-height:36px;font-size:14px;margin-inline-start:6px}
+[hidden]{display:none!important}
+.tabs{display:inline-flex;gap:6px;margin:18px auto 0;padding:5px;border:1px solid var(--gold);border-radius:999px;background:var(--tag)}
+.tabs button{border:0;min-height:42px;padding:0 20px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pform{max-width:440px;margin:22px auto 0;text-align:start;display:grid;gap:12px}
+.pform label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.pform input,.pform select{font:400 17px Heebo,Arial,sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.pform small,.phint{color:var(--soft);font-size:13px;font-weight:400;margin:0;line-height:1.5}
+.pform fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin:0;display:grid;gap:10px}
+.pform legend{font-weight:500;font-size:15px;padding:0 6px}
+.cal{display:flex;gap:18px}.cal label{display:flex;gap:6px;align-items:center;font-weight:400}
+.pform .cal input,.pform .chk input{width:20px;min-height:20px;accent-color:var(--gold)}
+#bGreg{display:grid;gap:4px}.two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.pform .chk{display:flex;align-items:center;gap:8px;font-weight:400}
+.perr{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:0}
+.pform .gbtn{justify-self:center;margin-top:4px}
+.asking .clock,.asking .hour,.asking .axis,.asking .rule,.asking #msg,.asking #rate,.asking #thanks,.asking #cta{display:none}
+.pmeta{max-width:46ch;margin:18px auto 0;font-size:14px;color:var(--soft);line-height:1.8}
+.pmeta b{color:var(--gold);font-weight:700}
+.pmeta .note{display:block;margin-top:6px;font-style:italic}
+.pmeta button{min-height:36px;font-size:13px;margin:8px 4px 0;padding:0 12px}
 </style>
 <main class="wrap">
-<section class="book" aria-live="polite">
+<section class="book" id="book">
   <div class="top">
     <div class="orn">✦ ❖ ✦</div>
     <h1>מסר השעה</h1>
     <p class="sub">1,440 ניצוצות של אור קבלי — מסר לכל דקה ביממה</p>
   </div>
+  <div class="tabs" role="group" aria-label="סוג המסר">
+    <button type="button" id="tabGen" aria-pressed="true">מסר כללי</button>
+    <button type="button" id="tabMe" aria-pressed="false">מסר אישי</button>
+  </div>
+  <form class="pform" id="pform" hidden novalidate>
+    <p class="phint">המסר האישי מחושב לפי גימטריית השם, תאריך הלידה העברי, התאריך העברי של היום והשעה הנוכחית. הפרטים נשמרים רק במכשיר שלך ולא נשלחים לשום מקום.</p>
+    <label for="pFirst">שם פרטי<input id="pFirst" autocomplete="given-name"></label>
+    <label for="pLast">שם משפחה<input id="pLast" autocomplete="family-name"></label>
+    <label for="pMother">שם האם <small>(רשות, כמו "פלוני בן פלונית")</small><input id="pMother"></label>
+    <small class="phint">כתבו את השמות באותיות עבריות, כפי שהם כתובים בתעודת הזהות (למשל: יצחק ולא איצחק)</small>
+    <fieldset>
+      <legend>תאריך לידה</legend>
+      <div class="cal"><label><input type="radio" name="cal" id="calG" checked> לועזי</label><label><input type="radio" name="cal" id="calH"> עברי</label></div>
+      <div id="bGreg"><input type="date" id="pDate" aria-label="תאריך לידה לועזי"><small>התאריך יומר אוטומטית לתאריך העברי</small></div>
+      <div class="two" id="bHeb" hidden><select id="pDay" aria-label="יום בחודש העברי"></select><select id="pMonth" aria-label="חודש עברי"></select></div>
+    </fieldset>
+    <label class="chk"><input type="checkbox" id="pRemember" checked> זכור אותי במכשיר הזה</label>
+    <p class="perr" id="perr" role="alert" hidden></p>
+    <button type="submit" class="btn gbtn">קבל מסר</button>
+  </form>
   <div class="clock" id="clock">--<span>:</span>--</div>
   <div class="hour" id="hourName">&nbsp;</div>
   <p class="axis" id="axis">&nbsp;</p>
@@ -93,6 +134,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   <p class="thanks" id="thanks" role="status" hidden>תודה על המשוב ✦</p>
   <p class="left" id="left" hidden></p>
   <p class="mode" id="mode" hidden>מוצג מסר לשעה שבחרת <button type="button" id="backNow">חזרה לרגע הזה</button></p>
+  <div class="pmeta" id="pmeta" aria-live="polite" hidden></div>
 </section>
 
 <style>
@@ -102,6 +144,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
 .done{background:var(--gold);color:var(--paper)}
+.ov{position:fixed;inset:0;background:rgba(10,14,22,.72);display:grid;place-items:center;padding:16px;z-index:50}
+.ovin{background:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.ovin img{width:100%;height:auto;border-radius:8px;display:block}
+.ovin p{color:var(--soft);font-size:14px;margin:12px 0}
 </style>
 <section class="band share">
   <h2>המסר נגע בך? שתף אותו</h2>
@@ -112,6 +158,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     <a class="btn" id="shTg" href="#">טלגרם</a>
     <button type="button" id="shCopy">העתק מסר וקישור</button>
     <button type="button" id="shApp">העתק קישור לאפליקציה</button>
+    <button type="button" id="shCard">כרטיס תמונה לשיתוף</button>
   </div>
 </section>
 
@@ -300,13 +347,17 @@ function show(min){
   lastKey = min;
   document.querySelectorAll(".hours li").forEach((li, i) => li.classList.toggle("now", i === h));
   updateShare(min);
+  renderMeta();
 }
 
 function shareText(min){
   const t = pad(Math.floor(min/60)) + ":" + pad(min%60);
   const open = true;
   const body = open ? D.msgs[min] : "1,440 ניצוצות של אור קבלי — מסר לכל דקה ביממה.";
-  return "✦ מסר השעה " + t + " ✦\n" + body + "\n\nהמסר של הרגע שלך מחכה כאן:\n" + appUrl();
+  const book = "\n\nהספר המלא \"מסר השעה\":\n" + LINKS.buy;
+  if (mode === "me" && P && pinned === null)
+    return "✦ המסר האישי שלי לשעה " + pad(Math.floor(min/60)) + ":00 ✦\n" + body + "\n\nלקבלת המסר האישי שלך:\n" + appUrl() + book;
+  return "✦ מסר השעה " + t + " ✦\n" + body + "\n\nהמסר של הרגע שלך מחכה כאן:\n" + appUrl() + book;
 }
 function updateShare(min){
   const txt = encodeURIComponent(shareText(min)), u = encodeURIComponent(appUrl());
@@ -323,13 +374,14 @@ $("shCopy").addEventListener("click", e => copy(e.currentTarget, shareText(curre
 $("shApp").addEventListener("click", e => copy(e.currentTarget, appUrl(), "העתק קישור לאפליקציה"));
 
 function nowMin(){ const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
-function current(){ return pinned ?? nowMin(); }
-function tick(){ if (pinned === null && nowMin() !== lastKey) show(nowMin()); }
+function current(){ return pinned ?? (mode === "me" && P ? calc().idx : nowMin()); }
+function tick(){ if (pinned !== null) return; const c = current(); if (c !== lastKey) show(c); }
 
 $("pick").addEventListener("submit", e => {
   e.preventDefault();
   const [h, m] = $("t").value.split(":").map(Number);
   if (isNaN(h)) return;
+  if (mode === "me") setMode("gen", true);
   pinned = h * 60 + m; $("mode").hidden = false; show(pinned); if (typeof ev === "function") ev("meser_special_moment");
   document.querySelector(".book").scrollIntoView({behavior: "smooth", block: "start"});
 });
@@ -342,7 +394,152 @@ if (LINKS.assets.length){
   LINKS.assets.forEach(a => { const x = document.createElement("a"); x.className = "btn"; x.href = a.url; x.textContent = a.label; $("assets").appendChild(x); });
 }
 
-show(nowMin());
+// ===== מסר אישי: גימטריה + תאריך לידה עברי + התאריך העברי של היום + השעה =====
+const GV = {"א":1,"ב":2,"ג":3,"ד":4,"ה":5,"ו":6,"ז":7,"ח":8,"ט":9,"י":10,"כ":20,"ך":20,"ל":30,"מ":40,"ם":40,"נ":50,"ן":50,"ס":60,"ע":70,"פ":80,"ף":80,"צ":90,"ץ":90,"ק":100,"ר":200,"ש":300,"ת":400};
+const gem = s => [...(s || "")].reduce((a, c) => a + (GV[c] || 0), 0);
+const hasHeb = s => [...(s || "")].some(c => GV[c]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// [שם בעברית, מספר החודש מניסן, השם שהדפדפן מחזיר]
+const MON = [["תשרי",7,"Tishri"],["חשוון",8,"Heshvan"],["כסלו",9,"Kislev"],["טבת",10,"Tevet"],["שבט",11,"Shevat"],["אדר",12,"Adar"],["אדר א׳",12,"Adar I"],["אדר ב׳",13,"Adar II"],["ניסן",1,"Nisan"],["אייר",2,"Iyar"],["סיוון",3,"Sivan"],["תמוז",4,"Tamuz"],["אב",5,"Av"],["אלול",6,"Elul"]];
+function hebNum(n){
+  const u = ["","א","ב","ג","ד","ה","ו","ז","ח","ט"], t = ["","י","כ","ל"];
+  const s = n === 15 ? "טו" : n === 16 ? "טז" : t[Math.floor(n / 10)] + u[n % 10];
+  return s.length > 1 ? s.slice(0, -1) + "״" + s.slice(-1) : s + "׳";
+}
+function hebDate(d){
+  try {
+    const p = new Intl.DateTimeFormat("en-u-ca-hebrew", {day: "numeric", month: "long"}).formatToParts(d);
+    const day = parseInt(p.find(x => x.type === "day").value, 10), en = p.find(x => x.type === "month").value;
+    const m = MON.find(x => x[2] === en);
+    if (m && day) return {day, mv: m[1], label: hebNum(day) + " ב" + m[0]};
+  } catch(e){}
+  return {day: d.getDate(), mv: d.getMonth() + 1, label: d.getDate() + "/" + (d.getMonth() + 1)};
+}
+let mode = "gen", P = store.get("mh_person", null), draft = P;
+function birth(){
+  if (P.cal === "h"){ const m = MON[P.hm] || MON[8]; return {day: P.hd, mv: m[1], label: hebNum(P.hd) + " ב" + m[0]}; }
+  const [y, mo, da] = P.date.split("-").map(Number);
+  return hebDate(new Date(y, mo - 1, da, 12));
+}
+function calc(){
+  const now = new Date(), h = now.getHours();
+  const g1 = gem(P.first) + gem(P.last), g2 = gem(P.mother), b = birth(), t = hebDate(now);
+  const sum = g1 + g2 + b.day + b.mv + t.day + t.mv, minute = sum % 60;
+  return {h, g1, g2, b, t, sum, minute, idx: h * 60 + minute};
+}
+function renderMeta(){
+  const box = $("pmeta"), on = mode === "me" && !!P && pinned === null;
+  box.hidden = !on; if (!on) return;
+  const c = calc();
+  box.innerHTML = "גימטריית השם " + esc(P.first + " " + P.last) + ": <b>" + c.g1 + "</b>" +
+    (P.mother ? " · שם האם " + esc(P.mother) + ": <b>" + c.g2 + "</b>" : "") +
+    " · יום הולדתך: <b>" + c.b.label + "</b> · היום: <b>" + c.t.label + "</b> · השעה: <b>" + pad(c.h) + ":00</b>" +
+    "<br>הדקה האישית שלך בשעה הזו: <b>" + pad(c.h) + ":" + pad(c.minute) + "</b>" +
+    "<span class='note'>✦ מסר להשראה ולהתבוננות, לא תחזית. המסר שלך מתחלף בכל שעה עגולה ✦</span>" +
+    "<button type='button' data-a='edit'>שינוי פרטים</button><button type='button' data-a='forget'>מחק את הפרטים שלי</button>";
+}
+$("pmeta").addEventListener("click", e => {
+  const a = e.target.dataset && e.target.dataset.a; if (!a) return;
+  if (a === "forget"){ try { localStorage.removeItem("mh_person"); } catch(err){} draft = null; $("pform").reset(); syncCal(); }
+  else draft = P;
+  P = null; setMode("me");
+});
+const td = new Date(); $("pDate").max = td.getFullYear() + "-" + pad(td.getMonth() + 1) + "-" + pad(td.getDate());
+$("pDay").innerHTML = Array.from({length: 30}, (_, i) => "<option value='" + (i + 1) + "'>" + hebNum(i + 1) + "</option>").join("");
+$("pMonth").innerHTML = MON.map((m, i) => "<option value='" + i + "'>" + m[0] + "</option>").join("");
+function syncCal(){ const h = $("calH").checked; $("bHeb").hidden = !h; $("bGreg").hidden = h; }
+$("calG").addEventListener("change", syncCal); $("calH").addEventListener("change", syncCal);
+function fillForm(p){
+  if (!p) return;
+  $("pFirst").value = p.first || ""; $("pLast").value = p.last || ""; $("pMother").value = p.mother || "";
+  $("calH").checked = p.cal === "h"; $("calG").checked = p.cal !== "h";
+  $("pDate").value = p.date || ""; $("pDay").value = String(p.hd || 1); $("pMonth").value = String(p.hm || 0);
+  syncCal();
+}
+function setMode(m, quiet){
+  mode = m; pinned = null; $("mode").hidden = true;
+  $("tabGen").setAttribute("aria-pressed", String(m === "gen"));
+  $("tabMe").setAttribute("aria-pressed", String(m === "me"));
+  const ask = m === "me" && !P;
+  $("pform").hidden = !ask; $("book").classList.toggle("asking", ask);
+  if (ask) fillForm(draft);
+  lastKey = -1; if (!quiet) show(current());
+  renderMeta();
+}
+$("tabGen").addEventListener("click", () => setMode("gen"));
+$("tabMe").addEventListener("click", () => { setMode("me"); if (typeof ev === "function") ev("meser_personal_tab"); });
+$("pform").addEventListener("submit", e => {
+  e.preventDefault();
+  const first = $("pFirst").value.trim(), last = $("pLast").value.trim(), mother = $("pMother").value.trim(), heb = $("calH").checked, err = $("perr");
+  const bad = !hasHeb(first) || !hasHeb(last) ? "נא לכתוב שם פרטי ושם משפחה באותיות עבריות"
+    : mother && !hasHeb(mother) ? "נא לכתוב את שם האם באותיות עבריות"
+    : !heb && !$("pDate").value ? "נא לבחור תאריך לידה" : "";
+  err.textContent = bad; err.hidden = !bad; if (bad) return;
+  P = {first, last, mother, cal: heb ? "h" : "g", date: $("pDate").value, hd: +$("pDay").value, hm: +$("pMonth").value};
+  draft = P;
+  if ($("pRemember").checked) store.set("mh_person", P); else { try { localStorage.removeItem("mh_person"); } catch(x){} }
+  setMode("me");
+  if (typeof ev === "function") ev("meser_personal");
+  $("book").scrollIntoView({behavior: "smooth", block: "start"});
+});
+
+// ===== כרטיס תמונה לשיתוף =====
+function wrapLines(x, text, maxW){
+  const out = []; let line = "";
+  for (const w of text.split(/\s+/)){ const t = line ? line + " " + w : w; if (x.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; }
+  if (line) out.push(line); return out;
+}
+async function makeCard(min){
+  const W = 1080, c = document.createElement("canvas"); c.width = W; c.height = W; const x = c.getContext("2d");
+  try { await Promise.all([document.fonts.load('700 72px "Frank Ruhl Libre"'), document.fonts.load('500 48px "Frank Ruhl Libre"'), document.fonts.load('400 28px Heebo')]); } catch(e){}
+  const me = mode === "me" && !!P && pinned === null, H = pad(Math.floor(min / 60));
+  x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, W);
+  x.fillStyle = "#ffffff"; x.fillRect(60, 60, W - 120, W - 120);
+  x.strokeStyle = "#8a6a3c"; x.lineWidth = 3; x.strokeRect(60, 60, W - 120, W - 120); x.lineWidth = 1.5; x.strokeRect(44, 44, W - 88, W - 88);
+  x.direction = "rtl"; x.textAlign = "center";
+  x.fillStyle = "#8a6a3c"; x.font = "400 30px Heebo, Arial"; x.fillText("✦ ❖ ✦", W / 2, 150);
+  x.fillStyle = "#1f2a3a"; x.font = '700 72px "Frank Ruhl Libre", Georgia, serif'; x.fillText("מסר השעה", W / 2, 235);
+  x.fillStyle = "#8a6a3c"; x.font = "500 34px Heebo, Arial"; x.fillText(me ? "המסר האישי שלי · שעה " + H + ":00" : "המסר של " + H + ":" + pad(min % 60), W / 2, 295);
+  x.fillRect(W / 2 - 110, 330, 220, 2);
+  let size = 50, lines = [];
+  for (; size >= 28; size -= 2){ x.font = '500 ' + size + 'px "Frank Ruhl Libre", Georgia, serif'; lines = wrapLines(x, D.msgs[min], W - 240); if (lines.length * size * 1.55 <= 460) break; }
+  const lh = size * 1.55; let y = 350 + (490 - lines.length * lh) / 2 + size;
+  x.fillStyle = "#1f2a3a"; lines.forEach(l => { x.fillText(l, W / 2, y); y += lh; });
+  x.fillStyle = "#8a6a3c"; x.fillRect(W / 2 - 110, 860, 220, 2);
+  x.fillStyle = "#5c5547"; x.font = "400 28px Heebo, Arial";
+  x.fillText(me ? "קבלו גם אתם מסר אישי – באפליקציית מסר השעה" : "המסר של הרגע שלכם – באפליקציית מסר השעה", W / 2, 910);
+  x.direction = "ltr"; x.fillStyle = "#8a6a3c"; x.font = "500 26px Heebo, Arial"; x.fillText(appUrl().replace(/^https?:\/\//, ""), W / 2, 955);
+  x.direction = "rtl"; x.fillStyle = "#5c5547"; x.font = "400 24px Heebo, Arial"; x.fillText("הספר המלא \"מסר השעה\" – בבוקפוד", W / 2, 995);
+  return c;
+}
+function closeCard(){ const o = $("cardBox"); if (o) o.remove(); }
+$("shCard").addEventListener("click", async e => {
+  if (!D) return;
+  const btn = e.currentTarget, min = current(); btn.textContent = "מכין כרטיס…";
+  const c = await makeCard(min); btn.textContent = "כרטיס תמונה לשיתוף";
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  let file = null; try { file = new File([blob], "meser-hashaa.png", {type: "image/png"}); } catch(err){}
+  const canFile = !!(file && navigator.canShare && navigator.canShare({files: [file]}));
+  closeCard();
+  const o = document.createElement("div"); o.id = "cardBox"; o.className = "ov";
+  o.innerHTML = "<div class='ovin' role='dialog' aria-modal='true' aria-label='כרטיס המסר לשיתוף'><img alt='כרטיס המסר לשיתוף' src='" + c.toDataURL("image/png") + "'>" +
+    "<p>לשמירת התמונה: לחיצה ארוכה עליה בטלפון, או קליק ימני ושמירה במחשב</p><div class='row'>" +
+    (canFile ? "<button type='button' class='btn wa' data-a='share'>שתף את התמונה</button>" : "") +
+    "<button type='button' data-a='copy'>העתק טקסט וקישור</button><button type='button' data-a='close'>סגירה</button></div></div>";
+  document.body.appendChild(o);
+  o.addEventListener("click", async ev2 => {
+    const a = ev2.target.dataset && ev2.target.dataset.a;
+    if (ev2.target === o || a === "close") closeCard();
+    else if (a === "copy") copy(ev2.target, shareText(min), "העתק טקסט וקישור");
+    else if (a === "share"){ try { await navigator.share({files: [file], text: shareText(min)}); } catch(err){} }
+  });
+  o.querySelector("[data-a=close]").focus();
+  if (typeof ev === "function") ev("meser_card");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+
+if (P) setMode("me", true);
+show(current());
 setInterval(tick, 1000);
 
 fetch("data.json").then(r => r.json()).then(j => {
