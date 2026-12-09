@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מסר השעה – מסר קבלי לכל דקה ביממה</title>
-<meta name="claude:search" content="אפליקציית מסר לכל דקה ביממה, מתוך הספר מסר השעה: 1,440 מסרים קבליים קצרים. המבקר רואה שעון גדול ואת המסר של הדקה הנוכחית, שמתחלף מעצמו, ויכול לבחור שעה מיוחדת ולשתף את המסר בוואטסאפ, בפייסבוק או בטלגרם. עיצוב של עמוד ספר בהיר עם מסגרת זהב ודיו כחול כהה, ובמצב לילה כחול עמוק. דומה ליישומון 'מסר יומי' או לוח שנה רוחני.">
+<meta name="claude:search" content="אפליקציית מסר לכל דקה ביממה, מתוך הספר מסר השעה: 1,440 מסרים קבליים קצרים. יש בה מסר כללי, מסר אישי לפי השם ותאריך הלידה העברי, כרטיס תמונה לשיתוף, יומן אישי לשמירת מסרים, ואפשרות לשאול את הספר שאלה ולקבל מסר מתאים. המבקר רואה שעון גדול ואת המסר של הדקה הנוכחית, שמתחלף מעצמו, ויכול לבחור שעה מיוחדת ולשתף את המסר בוואטסאפ, בפייסבוק או בטלגרם. עיצוב של עמוד ספר בהיר עם מסגרת זהב ודיו כחול כהה, ובמצב לילה כחול עמוק. דומה ליישומון 'מסר יומי' או לוח שנה רוחני.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");function ev(n,p){try{gtag("event",n,Object.assign({transport_type:"beacon"},p||{}))}catch(_){}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":h.indexOf("docs.google.com/forms")>-1?"meser_register_click":(a.id&&a.id.indexOf("sh")===0)?"meser_share_click":h.indexOf("spotify.com")>-1?"spotify_click":"";if(v)ev(v,{link_url:h});});</script>
 <link rel="canonical" href="https://r0542829332-code.github.io/omdim-social/meser/">
 <meta property="og:title" content="מסר השעה – מסר קבלי לכל דקה ביממה">
@@ -131,6 +131,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     <button type="button" data-v="love" aria-label="המסר נגע בי">❤ נגע בי</button>
     <button type="button" data-v="less" aria-label="המסר פחות דיבר אליי">פחות דיבר אליי</button>
   </div>
+  <div><button type="button" id="jSave" class="jsave" aria-pressed="false">✦ שמור ליומן</button></div>
   <p class="thanks" id="thanks" role="status" hidden>תודה על המשוב ✦</p>
   <p class="left" id="left" hidden></p>
   <p class="mode" id="mode" hidden>מוצג מסר לשעה שבחרת <button type="button" id="backNow">חזרה לרגע הזה</button></p>
@@ -192,6 +193,75 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
 .special form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .special input{font:500 20px Heebo,Arial,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);direction:ltr}
 </style>
+<style>
+.ask{text-align:center}
+.ask h2{font-size:24px}
+.alead{color:var(--soft);margin:6px auto 16px;max-width:52ch}
+.ask form{display:grid;gap:10px;max-width:560px;margin:0 auto}
+.ask textarea{font:400 17px/1.5 Heebo,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);resize:vertical;width:100%}
+.ask form .gbtn{justify-self:center}
+.qex{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.qex button{min-height:36px;font-size:13px;padding:0 12px;border-color:var(--line)}
+.qres{max-width:600px;margin:20px auto 0;background:var(--paper);border:1.5px solid var(--gold);border-radius:16px;padding:20px 18px}
+.qq{color:var(--soft);font-size:14px;margin:0 0 6px;font-style:italic}
+.qmeta{color:var(--gold);font-size:14px;margin:0}
+.qmsg{font:500 clamp(20px,4.4vw,26px)/1.55 "Frank Ruhl Libre",Georgia,serif;margin:10px auto 14px;max-width:32ch}
+.qexp,.qref{text-align:start;font-size:15px;margin:0 0 10px;line-height:1.7}
+.qexp b,.qref b{color:var(--gold)}
+.qwhy,.qnote{font-size:13px;color:var(--soft);margin:8px 0 0}
+.qres .row{margin-top:14px}
+</style>
+<section class="band ask" id="ask">
+  <h2>שאל את הספר</h2>
+  <p class="alead">כתוב שאלה שמעסיקה אותך, והאפליקציה תמצא את המסר המתאים לה מתוך 1,440 המסרים בספר, עם הסבר קצר ושאלה להתבוננות.</p>
+  <form id="qForm">
+    <label for="qText" hidden>השאלה שלך</label>
+    <textarea id="qText" rows="2" maxlength="300" placeholder="למשל: איך אני מוצא שקט בתקופה עמוסה?"></textarea>
+    <div class="qex" id="qEx">
+      <button type="button">איך מוצאים שקט פנימי?</button>
+      <button type="button">מה עושים עם פחד?</button>
+      <button type="button">איך לחזק את הזוגיות?</button>
+      <button type="button">איך לקבל החלטה נכונה?</button>
+      <button type="button">איך להביא שפע לפרנסה?</button>
+    </div>
+    <button type="submit" class="btn gbtn">קבל תשובה מהספר</button>
+  </form>
+  <div class="qres" id="qRes" aria-live="polite" hidden></div>
+</section>
+
+<style>
+.journal{text-align:center}
+.journal h2{font-size:24px}
+.jlead{color:var(--soft);margin:6px auto 18px;max-width:52ch}
+.jstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto}
+.jstats div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13px;color:var(--soft)}
+.jstats b{display:block;font:700 28px/1.1 "Frank Ruhl Libre",Georgia,serif;color:var(--gold)}
+.jtop{font-size:14px;color:var(--soft);margin:12px 0 0}.jtop b{color:var(--ink)}
+.jweeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:420px;margin:16px auto 6px;height:120px}
+.jweeks div{display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;height:100%}
+.jweeks i{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.jweeks span{width:60%;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}
+.jweeks em{font-style:normal;font-size:13px;color:var(--ink)}.jweeks small{font-size:12px;color:var(--soft)}
+.jlist{display:grid;gap:12px;max-width:640px;margin:20px auto 0;text-align:start}
+.jent{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.jent header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--gold)}
+.jent header button{min-height:36px;padding:0 12px;font-size:13px;border-color:var(--line)}
+.jent p{font:500 18px/1.55 "Frank Ruhl Libre",Georgia,serif;margin:8px 0 10px}
+.jent label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.jent textarea{font:400 16px/1.5 Heebo,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;width:100%}
+.jempty{color:var(--soft);max-width:44ch;margin:0 auto}
+.jsave{margin-top:14px;min-height:40px;font-size:14px}
+.jsave[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.asking #jSave{display:none}
+</style>
+<section class="band journal" id="journal">
+  <h2>היומן שלי</h2>
+  <p class="jlead">שמור מסרים שנגעו בך, כתוב מה עשית איתם, וראה איך הדרך שלך מתפתחת לאורך החודש. היומן נשמר רק במכשיר שלך.</p>
+  <div id="jSum"></div>
+  <div class="jlist" id="jList"></div>
+  <p><button type="button" id="jCopy" hidden>העתק את כל היומן</button></p>
+</section>
+
 <section class="band special">
   <h2>המסר של רגע מיוחד</h2>
   <p>שעת לידה, שעת חתונה, רגע שלא תשכח — בחר שעה וקבל את המסר שלה</p>
@@ -348,6 +418,7 @@ function show(min){
   document.querySelectorAll(".hours li").forEach((li, i) => li.classList.toggle("now", i === h));
   updateShare(min);
   renderMeta();
+  jMark(min);
 }
 
 function shareText(min){
@@ -538,6 +609,137 @@ $("shCard").addEventListener("click", async e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
 
+// ===== יומן מסרים אישי =====
+let J = store.get("mh_journal", []);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const jid = min => today() + "-" + min;
+const hm = min => pad(Math.floor(min / 60)) + ":" + pad(min % 60);
+function jMark(min){
+  const b = $("jSave"), on = J.some(e => e.id === jid(min));
+  b.textContent = on ? "✓ נשמר ביומן" : "✦ שמור ליומן"; b.setAttribute("aria-pressed", String(on));
+}
+$("jSave").addEventListener("click", () => {
+  if (!D) return;
+  const min = current(), id = jid(min), i = J.findIndex(e => e.id === id);
+  if (i >= 0) J.splice(i, 1);
+  else { J.unshift({id, day: today(), min, text: D.msgs[min], me: mode === "me" && !!P && pinned === null, note: ""}); if (typeof ev === "function") ev("meser_journal_save"); }
+  store.set("mh_journal", J); jMark(min); jRender();
+});
+function fmtDay(s){ const [y, m, d] = s.split("-").map(Number); return d + "." + m + "." + y + " · " + hebDate(new Date(y, m - 1, d, 12)).label; }
+function streak(){
+  const days = new Set(J.map(e => e.day)), d = new Date(); let n = 0;
+  if (!days.has(today())) d.setDate(d.getDate() - 1);
+  for (;;){ const k = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); if (!days.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function jRender(){
+  const list = $("jList"), sum = $("jSum");
+  $("jCopy").hidden = !J.length;
+  if (!J.length){ sum.innerHTML = ""; list.innerHTML = "<p class='jempty'>עוד לא שמרת מסרים. כשמסר נוגע בך, לחץ על \"שמור ליומן\" מתחת למסר, וכתוב כאן מה עשית איתו.</p>"; return; }
+  const now = new Date(), mk = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+  const month = J.filter(e => e.day.startsWith(mk)), notes = month.filter(e => e.note.trim()).length;
+  const hc = {}; month.forEach(e => { const h = Math.floor(e.min / 60); hc[h] = (hc[h] || 0) + 1; });
+  const top = Object.keys(hc).sort((a, b) => hc[b] - hc[a])[0];
+  const weeks = [0, 0, 0, 0], t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  J.forEach(e => { const [y, m, d] = e.day.split("-").map(Number); const ago = Math.round((t0 - new Date(y, m - 1, d)) / 864e5); if (ago >= 0 && ago < 28) weeks[3 - Math.floor(ago / 7)]++; });
+  const mx = Math.max(1, ...weeks), wl = ["לפני 3 שבועות", "לפני שבועיים", "שבוע שעבר", "השבוע"];
+  sum.innerHTML = "<div class='jstats'><div><b>" + month.length + "</b>מסרים החודש</div><div><b>" + notes + "</b>תובנות שכתבת</div><div><b>" + streak() + "</b>ימים ברצף</div></div>" +
+    (top !== undefined && D ? "<p class='jtop'>השעה שהכי מדברת אליך החודש: <b>" + esc(D.hours[top].name) + "</b></p>" : "") +
+    "<div class='jweeks' role='img' aria-label='מסרים שנשמרו בארבעת השבועות האחרונים: " + weeks.join(", ") + "'>" +
+    weeks.map((w, i) => "<div><i><span style='height:" + Math.round(w / mx * 100) + "%'></span></i><em>" + w + "</em><small>" + wl[i] + "</small></div>").join("") + "</div>";
+  list.innerHTML = J.map((e, i) => "<article class='jent'><header><span>" + fmtDay(e.day) + " · " + hm(e.min) + (e.me ? " · מסר אישי" : "") + "</span><button type='button' data-del='" + i + "' aria-label='מחיקת המסר מהיומן'>מחיקה</button></header><p>" + esc(e.text) +
+    "</p><label>מה עשיתי עם המסר?<textarea data-i='" + i + "' rows='2' placeholder='מה הרגשתי, מה החלטתי, מה עשיתי בעקבותיו…'>" + esc(e.note) + "</textarea></label></article>").join("");
+}
+$("jList").addEventListener("input", e => { const i = e.target.dataset.i; if (i === undefined || !J[i]) return; J[i].note = e.target.value; store.set("mh_journal", J); });
+$("jList").addEventListener("change", e => { if (e.target.dataset.i !== undefined){ jRender(); if (typeof ev === "function") ev("meser_journal_note"); } });
+$("jList").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  if (!b.dataset.sure){ b.dataset.sure = "1"; b.textContent = "למחוק? לחץ שוב"; setTimeout(() => { if (b.isConnected){ delete b.dataset.sure; b.textContent = "מחיקה"; } }, 3000); return; }
+  J.splice(+b.dataset.del, 1); store.set("mh_journal", J); jRender(); jMark(current());
+});
+$("jCopy").addEventListener("click", e => copy(e.currentTarget, "✦ היומן שלי – מסר השעה ✦\n\n" + J.map(x => fmtDay(x.day) + " · " + hm(x.min) + "\n" + x.text + (x.note.trim() ? "\nמה עשיתי: " + x.note.trim() : "")).join("\n\n") + "\n\n" + appUrl(), "העתק את כל היומן"));
+jRender();
+// ===== שאל את הספר =====
+const STOP = new Set("של את אל הוא היא על כל גם מה לא או רק יש לך אני אתה זה זו זאת איך למה מתי האם אם עם כי מי שלי לי אותי הם הן אנחנו עוד כבר אבל כמו היה יהיה להיות צריך רוצה יכול אפשר אותו אותה שלך היום הזה עושים להביא לחזק לקבל למצוא לעשות מוצאים מקבלים יודע לדעת ללכת הרבה מאוד קצת ממש".split(" "));
+const SYN = {
+  "זוגיות": "אהבה לב חסד חיבור", "זוג": "אהבה לב חיבור", "אישה": "אהבה בית שלום", "בעל": "אהבה בית שלום", "אהבה": "אהבה לב חסד",
+  "כסף": "שפע ברכה פרנסה", "פרנסה": "שפע ברכה עשייה", "עבודה": "עשייה מלאכה שפע", "שפע": "שפע ברכה",
+  "פחד": "פחד ביטחון אמונה שקט", "חרדה": "ביטחון אמונה שקט נשימה", "לחץ": "שקט נשימה מנוחה",
+  "כעס": "סבלנות שלום רחמים", "עצב": "שמחה אור נחמה", "בדידות": "חיבור אהבה לב", "עייפות": "מנוחה כוח שקט",
+  "בריאות": "ריפוי גוף נשמה", "מחלה": "ריפוי גוף אמונה", "גוף": "גוף נשמה",
+  "החלטה": "בחירה דרך חכמה צעד", "דרך": "דרך צעד בחירה", "שינוי": "התחדשות צעד דרך",
+  "ילדים": "בית חסד אהבה", "משפחה": "בית שלום חסד", "שמחה": "שמחה אור הודיה", "תודה": "הודיה שמחה",
+  "סליחה": "סליחה רחמים תשובה", "אמונה": "אמונה ביטחון", "שקט": "שקט מנוחה", "מטרה": "ייעוד דרך שליחות",
+  "ייעוד": "ייעוד שליחות נשמה", "זמן": "זמן רגע עכשיו", "פנימי": "לב נשמה פנים"
+};
+const REFL = ["מה הצעד הקטן שאתה יכול לעשות היום ברוח המסר?", "איפה המסר הזה כבר מופיע בחיים שלך?", "מה ישתנה אם תאמין במסר הזה עד הסוף?",
+  "את מי המסר הזה מזכיר לך, ולמה?", "מה המסר מבקש ממך לשחרר?", "איך תדע מחר שהמסר עבד?"];
+const toks = t => t.match(/[א-ת]+/g) || [];
+function vars(w){
+  const out = new Set([w]); let b = w;
+  for (let k = 0; k < 2; k++){ if (b.length > 3 && "והבלמשכ".includes(b[0])){ b = b.slice(1); out.add(b); } else break; }
+  [...out].forEach(x => { if (x.length > 4 && /(ים|ות)$/.test(x)) out.add(x.slice(0, -2)); if (x.length > 3 && /[הך]$/.test(x)) out.add(x.slice(0, -1)); });
+  return out;
+}
+let QI = null;
+function qIndex(){
+  if (QI) return QI;
+  const df = {};
+  const docs = D.msgs.map(m => { const v = new Set(); toks(m).forEach(w => vars(w).forEach(x => v.add(x))); v.forEach(x => df[x] = (df[x] || 0) + 1); return v; });
+  return QI = {docs, df};
+}
+function ask(q){
+  const {docs, df} = qIndex(), terms = new Map();
+  toks(q).forEach(w => {
+    if (STOP.has(w) || w.length < 2) return;
+    const vs = vars(w);
+    vs.forEach(x => { const sy = SYN[x]; if (sy) sy.split(" ").forEach(y => { if (!terms.has(y)) terms.set(y, [.7, w]); }); });
+    vs.forEach(x => { if (!STOP.has(x) && x.length > 1) terms.set(x, [1, w]); });
+  });
+  const hits = [];
+  docs.forEach((v, i) => { let sc = 0; const used = []; terms.forEach(([wt, o], t) => { if (v.has(t)){ sc += wt * Math.log(1441 / df[t]); if (!used.includes(o)) used.push(o); } }); if (sc > 0) hits.push({i, sc, used}); });
+  const seed = gem(q) + new Date().getHours();
+  hits.sort((a, b) => b.sc - a.sc || ((a.i + seed) % 1440) - ((b.i + seed) % 1440));
+  return hits;
+}
+let QH = [], QP = 0, QQ = "";
+function qShow(){
+  const box = $("qRes"), h = QH[QP], i = h.i, H = D.hours[Math.floor(i / 60)];
+  const gen = (H.general || "").split(/(?<=[.!?])\s/)[0];
+  const st = "✦ שאלתי את הספר \"מסר השעה\" ✦\nהשאלה: " + QQ + "\nהמסר: " + D.msgs[i] + "\n\nשאלו גם אתם:\n" + appUrl() + "#ask\n\nהספר המלא:\n" + LINKS.buy;
+  const saved = J.some(e => e.id === "q-" + today() + "-" + i);
+  box.innerHTML = "<p class='qq'>שאלת: " + esc(QQ) + "</p><p class='qmeta'>המסר מתוך הספר · " + hm(i) + " · " + esc(H.name) + "</p>" +
+    "<p class='qmsg'>" + esc(D.msgs[i]) + "</p>" +
+    "<p class='qexp'><b>הסבר:</b> המסר שייך ל" + esc(H.name) + ", בסימן " + esc(H.axis) + ". " + esc(gen) + "</p>" +
+    "<p class='qref'><b>שאלה להתבוננות:</b> " + REFL[i % REFL.length] + "</p>" +
+    (h.used.length ? "<p class='qwhy'>המסר נבחר לפי המילים בשאלה: " + esc(h.used.slice(0, 5).join(", ")) + "</p>" : "<p class='qwhy'>לא נמצא מסר שמדבר בדיוק על המילים האלה, ולכן המסר נבחר לפי גימטריית השאלה.</p>") +
+    "<div class='row'><button type='button' data-q='save' aria-pressed='" + saved + "'>" + (saved ? "✓ נשמר ביומן" : "✦ שמור ליומן") + "</button>" +
+    "<a class='btn wa' href='https://wa.me/?text=" + encodeURIComponent(st) + "'>שתף בוואטסאפ</a>" +
+    (QH.length > 1 ? "<button type='button' data-q='next'>מסר נוסף לשאלה (" + (QP + 1) + "/" + QH.length + ")</button>" : "") + "</div>" +
+    "<p class='qnote'>המסר נבחר מתוך 1,440 המסרים בספר לפי המילים בשאלה שלך. הוא נועד להשראה ולהתבוננות, ואינו תחזית או ייעוץ מקצועי. השאלה לא נשמרת ולא נשלחת לשום מקום.</p>";
+  box.hidden = false;
+}
+$("qForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("qText").value.trim();
+  if (!D) return;
+  if (!q || !toks(q).length){ $("qText").focus(); $("qText").placeholder = "נא לכתוב שאלה בעברית"; return; }
+  QQ = q; QP = 0;
+  QH = ask(q).slice(0, 5);
+  if (!QH.length) QH = [{i: (gem(q) + new Date().getHours() * 60) % 1440, sc: 0, used: []}];
+  qShow();
+  if (typeof ev === "function") ev("meser_ask");
+  $("qRes").scrollIntoView({behavior: "smooth", block: "nearest"});
+});
+$("qEx").addEventListener("click", e => { if (e.target.tagName !== "BUTTON") return; $("qText").value = e.target.textContent; $("qForm").requestSubmit(); });
+$("qRes").addEventListener("click", e => {
+  const a = e.target.dataset && e.target.dataset.q; if (!a) return;
+  if (a === "next"){ QP = (QP + 1) % QH.length; qShow(); return; }
+  const i = QH[QP].i, id = "q-" + today() + "-" + i, k = J.findIndex(x => x.id === id);
+  if (k >= 0) J.splice(k, 1);
+  else { J.unshift({id, day: today(), min: i, text: D.msgs[i], me: false, note: "שאלתי: " + QQ}); if (typeof ev === "function") ev("meser_ask_save"); }
+  store.set("mh_journal", J); jRender(); qShow();
+});
 if (P) setMode("me", true);
 show(current());
 setInterval(tick, 1000);
@@ -549,7 +751,7 @@ fetch("data.json").then(r => r.json()).then(j => {
     el.textContent = D.hours[i].name;
     const s = document.createElement("small"); s.textContent = D.hours[i].axis; el.appendChild(s);
   });
-  lastKey = -1; show(current());
+  lastKey = -1; show(current()); jRender();
 }).catch(() => { $("msg").textContent = "לא ניתן לטעון את המסרים כרגע. נסה לרענן את הדף."; });
 }
 </script>
