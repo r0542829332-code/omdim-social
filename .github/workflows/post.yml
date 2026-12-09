@@ -69,7 +69,8 @@ jobs:
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
           git add state.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "עדכון מצב פרסום" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "עדכון מצב פרסום")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
