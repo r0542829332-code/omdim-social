@@ -175,6 +175,9 @@ def caption_for(ep):
                 f"📖 הספר המודפס: {REFUA_BOOK_URL}\n\n"
                 "המידע נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי.\n\n"
                 "#רפואה_בבית_האדם #ספר_שמע #בית_בריא #בריאות #צ׳יגונג #רפואה_סינית #חמשת_היסודות #איכות_חיים")
+    omdim_extra = ("\n🌱 אתגר 21 יום, בחינם: " + utm.tag("https://r0542829332-code.github.io/omdim-social/challenge/", "facebook", "episode")
+                   + "\n📖 הספר המודפס בבוקפוד: https://bookpod.co.il/book/%D7%A2%D7%95%D7%9E%D7%93%D7%99%D7%9D-%D7%A2%D7%9C-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%9D-34836"
+                   + "\n✈️ ערוץ הטלגרם: https://t.me/omdim_al_haraglayim")
     base_tags = "#עומדים_על_הרגליים #ספר_שמע #שיווי_משקל #צ׳יקונג #טאי_צ׳י #בריאות #גיל_הזהב #הליכה_בטוחה"
     if GEMINI_KEY:
         prompt = (
@@ -191,13 +194,13 @@ def caption_for(ep):
                     data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}, timeout=30))
                 text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
                 if text:
-                    return f"{text}\n\n🎧 להאזנה בספוטיפיי: {link}\n\n{base_tags}"
+                    return f"{text}\n\n🎧 להאזנה בספוטיפיי: {link}{omdim_extra}\n\n{base_tags}"
             except Exception as e:
                 log(f"Gemini ({model}) נכשל:", e)
                 time.sleep(3)
         log("משתמש בכיתוב מתבנית")
     return (f"🎧 פרק חדש בספר השמע \"עומדים על הרגליים\"\n{ep['title']}\n\n"
-            f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}\n\n{base_tags}")
+            f"{ep['desc'][:300]}\n\nלהאזנה בספוטיפיי: {link}{omdim_extra}\n\n{base_tags}")
 
 
 # ---------- 3. סרטון ----------

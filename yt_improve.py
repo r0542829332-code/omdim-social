@@ -93,7 +93,8 @@ def main(mode):
     if mode != "run":
         return
     if not can_edit:
-        sys.exit("להרשאה של יוטיוב אין זכות עריכה - צריך לחבר מחדש עם הרשאת youtube.force-ssl")
+        print("⏸️ ממתין לחיבור מחדש של יוטיוב עם הרשאת עריכה (youtube.force-ssl) - רם צריך לאשר פעם אחת. מדלג בינתיים.")
+        return
     st = json.loads(ST.read_text(encoding="utf-8")) if ST.exists() else {}
     budget = DAILY
     # רשימת השמעה לפרקי הספר

@@ -17,7 +17,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       R: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: בדיקת מפתחות הגישה
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

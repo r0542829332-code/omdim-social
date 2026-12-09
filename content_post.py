@@ -66,10 +66,22 @@ def card(p, path):
     bg.save(path, quality=90)
 
 
+TG_CHANNEL = "https://t.me/omdim_al_haraglayim"
+
+
 def caption(p, network):
+    # קישור אחד ברור לפעולה: לסירוגין אתגר 21 יום / מתנה (ביקש רם 9.12.2026)
+    alt = (len(p.get("headline", "")) % 2 == 0)
     if p["type"] == "product":  # כבר מסתיים ב"החנות שלי כמפיץ מורשה של FOREVER" + הקישור
-        return f"{p['text']}\n\n{PRODUCT_TAGS}"
-    link = f"🎧 כל המפגשים בחינם: {utm.tag(HOME, 'facebook', 'content')}" if network == "facebook" else "🎧 הקישור לכל המפגשים בפרופיל"
+        routine = ("🌿 אצלי זה חלק משגרת בוקר: 15 דקות תרגול, ואחר כך רגע של טיפוח. "
+                   + (f"7 תרגילי הבוקר בחינם: {utm.tag(HOME + 'subscribe/', network, 'product')}" if network == "facebook" else "7 תרגילי הבוקר בחינם – הקישור בפרופיל"))
+        return f"{p['text']}\n\n{routine}\n\n{PRODUCT_TAGS}"
+    if network == "facebook":
+        link = (f"🌱 אתגר 21 יום – תרגיל קצר כל יום, בחינם: {utm.tag(HOME + 'challenge/', 'facebook', 'content')}" if alt else
+                f"🎁 7 תרגילי בוקר לשיווי משקל (PDF חינם): {utm.tag(HOME + 'subscribe/', 'facebook', 'content')}")
+        link += f"\n✈️ ערוץ הטלגרם: {TG_CHANNEL}"
+    else:
+        link = "🌱 אתגר 21 יום ו-🎁 7 תרגילי בוקר חינם – הקישור בפרופיל"
     return f"{p['text']}\n\n{link}\n{DISCLAIMER}\n\n{BASE_TAGS} {p.get('tag', '')}".strip()
 
 

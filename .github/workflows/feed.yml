@@ -26,8 +26,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: התקנות
@@ -39,7 +39,9 @@ jobs:
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
           git add -A episodes.json docs incoming
-          git diff --cached --quiet || (git commit -m "עדכון פיד הפודקאסט" && git push)
+          git diff --cached --quiet || git commit -m "עדכון פיד הפודקאסט"
+          # פעולה אחרת יכולה לשמור באותו רגע - מושכים ומנסים שוב (התקלה של 8.12.2026)
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*8)); done
       - name: עדכון מיידי ב-Podcast Index (ומשם ל-Pocket Casts, Castbox, Podcast Addict ועוד)
         continue-on-error: true
         run: |

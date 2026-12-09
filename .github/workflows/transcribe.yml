@@ -24,7 +24,7 @@ jobs:
     outputs:
       groups: ${{ steps.p.outputs.groups }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: p
         run: echo "groups=$(python3 transcribe.py plan ${{ github.event.inputs.shards || '4' }})" >> "$GITHUB_OUTPUT"
 
@@ -38,8 +38,8 @@ jobs:
       matrix:
         group: ${{ fromJson(needs.plan.outputs.groups) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - uses: actions/cache@v4
@@ -63,7 +63,7 @@ jobs:
     if: ${{ always() && needs.plan.outputs.groups != '[]' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           pattern: tr-*

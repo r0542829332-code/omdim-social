@@ -33,8 +33,8 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       DASH_ONLY: ${{ inputs.dash_only && '1' || '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0 google-auth==2.38.0 requests==2.32.3 cryptography==44.0.0
