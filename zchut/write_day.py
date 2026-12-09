@@ -184,6 +184,10 @@ def run_main():
         if e.code not in (None, 0):
             err.write_text(f"{TODAY}: {e.code}\n" + "\n".join(ERRORS[-6:]) + "\n", encoding="utf-8")
         raise
+    except Exception:
+        import traceback
+        err.write_text(f"{TODAY}: שגיאה בקוד\n{traceback.format_exc()[-1500:]}\n" + "\n".join(ERRORS[-6:]) + "\n", encoding="utf-8")
+        raise
 
 
 if __name__ == "__main__":
