@@ -20,7 +20,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: pip install -q cryptography==44.0.0
       - name: דוח
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python weekly.py >> "$GITHUB_STEP_SUMMARY"
       - name: שמירה
         run: |

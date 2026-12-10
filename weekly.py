@@ -92,12 +92,68 @@ def main():
             f" · Shorts ביוטיוב: {len(state.get('youtube', []))}",
             f"- מופיע באפל פודקאסטים: {'כן' if last.get('apple_listed') == '1' else 'לא ידוע'}",
             f"- מופיע ב-Podcast Index: {podcast_index()}", ""]
+    # YouTube Analytics (נאסף כל בוקר ב-stats.py, מאז 10.12.2026)
+    ya_p = ROOT / "stats" / "yt_analytics.json"
+    if ya_p.exists():
+        ya = json.loads(ya_p.read_text(encoding="utf-8"))
+        src = {"SHORTS": "גלילה בשורטס", "YT_SEARCH": "חיפוש ביוטיוב", "RELATED_VIDEO": "סרטונים מוצעים",
+               "SUBSCRIBER": "מנויים", "EXT_URL": "קישורים מבחוץ", "YT_CHANNEL": "דף הערוץ", "PLAYLIST": "רשימות השמעה"}
+        out += ["## יוטיוב – 28 הימים האחרונים", "",
+                f"- צפיות: {ya['views']} · דקות צפייה: {ya['minutes']} · מנויים חדשים: {ya['subs_gained']} · צפייה ממוצעת: {ya['avg_view_seconds']} שניות",
+                "- הנצפים ביותר: " + "; ".join(f"{v['title'].split('|')[0].strip()} ({v['views']})" for v in ya["top_videos"][:3]),
+                "- מאיפה הגיעו: " + ", ".join(f"{src.get(s['source'], s['source'])} {s['views']}" for s in ya["traffic_sources"][:4]), ""]
+        tot = sum(s["views"] for s in ya["traffic_sources"]) or 1
+        search = next((s["views"] for s in ya["traffic_sources"] if s["source"] == "YT_SEARCH"), 0)
+        if search / tot < 0.1:
+            tip = "רק מעט צופים הגיעו מחיפוש – הכותרות מתעדכנות בהדרגה עם ביטויי חיפוש; נבדוק את השינוי בשבוע הבא."
+        elif ya["avg_view_seconds"] < 30:
+            tip = "הצופים עוזבים מהר – הפתיחה החדשה בשתי השניות הראשונות אמורה לעזור; נשווה בשבוע הבא."
+        else:
+            tip = f"הסרטון המוביל: \"{ya['top_videos'][0]['title'].split('|')[0].strip()}\" – כדאי להכין עוד קטעים בנושא דומה."
+        out += ["## המלצה לשבוע הבא", "", f"- {tip}", ""]
     errs = (last.get("errors") or "").strip()
     if errs:
         short = " | ".join(e.split(":")[0] for e in errs.split(" | "))
         out += ["## נתונים שלא נקראו", "", f"- {short} (פרטים ב-stats/history.csv)", ""]
     OUT.write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
+    send_telegram("\n".join(out))
+
+
+def send_telegram(md):
+    """שולח את הדוח לרם בטלגרם (לאותו צ'אט של דוח הבוקר). בלי טבלת Markdown – טקסט פשוט."""
+    import os, urllib.parse, urllib.request
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not tok:
+        return
+    state = json.loads((ROOT / "state.json").read_text(encoding="utf-8")) if (ROOT / "state.json").exists() else {}
+    chat = state.get("report_chat")
+    if not chat:
+        try:
+            import challenge
+            chat = challenge.load().get("report_chat")
+        except Exception as e:
+            print("קריאת מזהה הצ'אט נכשלה:", e)
+    if not chat:
+        return
+    lines = []
+    for ln in md.splitlines():
+        if ln.startswith("|---"):
+            continue
+        if ln.startswith("|"):
+            c = [x.strip() for x in ln.strip("|").split("|")]
+            if c[0] == "מדד":
+                continue
+            ln = f"• {c[0]}: {c[2]} ({c[3]})"
+        lines.append(ln.replace("## ", "📌 ").replace("# ", "📊 "))
+    text = "\n".join(lines)[:4000]
+    try:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
+                                     data=urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode())
+        with polite.urlopen(req, timeout=30) as r:
+            print("נשלח בטלגרם" if json.loads(r.read()).get("ok") else "שליחה נכשלה")
+    except Exception as e:
+        print("שליחה לטלגרם נכשלה:", str(e)[:150])
 
 
 if __name__ == "__main__":
