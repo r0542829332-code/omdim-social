@@ -61,6 +61,7 @@ jobs:
           rm -f zchut/today.json
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
-          git add -A zchut/last_error.txt 2>/dev/null; git add zchut/content.txt zchut/plan.md zchut/status.json zchut/stories_used.json docs/zchut docs/pins docs/pins_zchut.xml 2>/dev/null || true
+          [ -f zchut/last_error.txt ] && git add zchut/last_error.txt || git rm -q --cached --ignore-unmatch zchut/last_error.txt || true
+          git add zchut/content.txt zchut/plan.md zchut/status.json zchut/stories_used.json docs/zchut docs/pins docs/pins_zchut.xml 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "זכות, לא בושה – פרק חדש")
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
