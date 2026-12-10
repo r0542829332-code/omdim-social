@@ -314,6 +314,27 @@ def refua_chapters(ep):
     return "פרקים:\n" + "\n".join(f"{t // 60}:{t % 60:02d} {h}" for t, h in out) + "\n\n"
 
 
+HOOKS = ("רגע לפני שאתם גוללים…", "דבר אחד שכדאי לדעת:", "דקה אחת שיכולה לשנות את היום:",
+         "מה שאף אחד לא סיפר לכם:", "שווה לעצור לשנייה:")
+
+
+def hook_png(title, idx, path):
+    """פתיחה חזקה לשתי השניות הראשונות (ביקש רם 10.12.2026, בהשראת 'פרק 2' שהצליח פי 4): משפט מסקרן גדול במרכז."""
+    W, H = 1080, 1920
+    img = Image.new("RGBA", (W, H), (8, 10, 24, 228))
+    d = ImageDraw.Draw(img)
+    f1 = ImageFont.truetype(str(FONT), 70, layout_engine=ImageFont.Layout.BASIC); f1.set_variation_by_name("Bold")
+    f2 = ImageFont.truetype(str(FONT), 96, layout_engine=ImageFont.Layout.BASIC); f2.set_variation_by_name("Bold")
+    lines = [(HOOKS[idx % len(HOOKS)], f1, (255, 214, 140, 255))] + [(l, f2, (255, 255, 255, 255)) for l in wrap_rtl(d, strip_book(title), f2, W - 120)[:3]]
+    y = 820 - 65 * len(lines)
+    for t, f, col in lines:
+        vis = get_display(t)
+        w = d.textlength(vis, font=f)
+        d.text(((W - w) / 2, y), vis, font=f, fill=col, stroke_width=4, stroke_fill=(0, 0, 0, 220))
+        y += 130
+    img.save(path)
+
+
 def caption_png(text, path):
     """כתובית אחת בעברית (מימין לשמאל) על רקע כהה שקוף, ברוחב הסרטון האנכי."""
     img = Image.new("RGBA", (1080, 260), (0, 0, 0, 0))
@@ -348,13 +369,18 @@ def make_video(ep, idx):
             "[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];")
     # כתוביות בעברית מהתמלול (ביקש רם 7.12.2026): רוב הצופים גוללים בלי קול
     cues = _vtt_cues(ep["guid"], CLIP_START, CLIP_SECONDS)[:40]
-    cap_inputs, cap_flt, last = [], "", "c0"
+    cues = [(max(a, 2.2), b, t) for a, b, t in cues if b > 2.2]  # שתי השניות הראשונות שמורות לפתיחה
+    hk = OUT / f"{stem}_cap_hook.png"
+    hook_png(ep["title"], idx, hk)
+    cap_inputs, cap_flt, last = ["-loop", "1", "-i", str(hk)], "", "c0"
+    cap_flt = ";[c0][4:v]overlay=0:0:enable='lt(t,2.2)'[h0]"
+    last = "h0"
     for i, (a, b, txt) in enumerate(cues):
         png = OUT / f"{stem}_cap{i}.png"
         caption_png(txt, png)
         cap_inputs += ["-loop", "1", "-i", str(png)]
         nxt = f"c{i + 1}"
-        cap_flt += f";[{last}][{4 + i}:v]overlay=0:1150:enable='between(t,{a:.2f},{b:.2f})'[{nxt}]"
+        cap_flt += f";[{last}][{5 + i}:v]overlay=0:1150:enable='between(t,{a:.2f},{b:.2f})'[{nxt}]"
         last = nxt
     flt = (
         bg_f +
@@ -432,7 +458,30 @@ def make_full_video(ep, idx):
 
 
 # ---------- 4. פרסום ----------
+def post_facebook_reel(mp4, caption):
+    """ריל בפייסבוק דרך ה-API הרשמי (video_reels): התחלה, העלאה, פרסום. סרטון אנכי 9:16 עד 90 שניות."""
+    start = graph_post(f"{FB_PAGE_ID}/video_reels", {"upload_phase": "start"})
+    vid = start["video_id"]
+    data = Path(mp4).read_bytes()
+    try:
+        http(start.get("upload_url") or f"https://rupload.facebook.com/video-upload/v21.0/{vid}", data=data,
+             headers={"Authorization": f"OAuth {FB_TOKEN}", "offset": "0", "file_size": str(len(data))}, timeout=600)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Facebook Reel upload: {e.code} {e.read().decode()[:400]}")
+    graph_post(f"{FB_PAGE_ID}/video_reels", {"upload_phase": "finish", "video_id": vid,
+                                             "video_state": "PUBLISHED", "description": caption})
+    return vid
+
+
 def post_facebook(mp4, caption):
+    try:
+        return post_facebook_reel(mp4, caption)
+    except Exception as e:
+        log("ריל בפייסבוק נכשל, מפרסם כסרטון רגיל:", str(e)[:300])
+    return post_facebook_video(mp4, caption)
+
+
+def post_facebook_video(mp4, caption):
     with open(mp4, "rb") as f:
         data = f.read()
     boundary = "----omdim" + str(int(time.time()))
