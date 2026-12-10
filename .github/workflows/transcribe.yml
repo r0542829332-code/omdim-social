@@ -48,7 +48,7 @@ jobs:
           key: whisper-ivrit-turbo-ct2
       - name: התקנות
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; echo "ניסיון התקנה $i נכשל – מנסים שוב"; sleep $((i*20)); done; which ffmpeg
           pip install -q faster-whisper==1.1.1 requests
       - name: תמלול
         run: python transcribe.py run "${{ matrix.group }}"

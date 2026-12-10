@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: התקנות
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; echo "ניסיון התקנה $i נכשל – מנסים שוב"; sleep $((i*20)); done; which ffmpeg
       - name: עדכון הפיד
         run: python feed.py ${{ github.event.inputs.mode || 'add' }}
       - name: שמירה

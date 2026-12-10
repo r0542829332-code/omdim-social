@@ -83,6 +83,9 @@ def main(mode):
     scopes = info.get("scope", "")
     print("הרשאות:", scopes)
     can_edit = any(s in scopes for s in ("auth/youtube ", "auth/youtube.force-ssl")) or scopes.endswith("auth/youtube")
+    if not can_edit:  # ההרשאה הנוכחית מאפשרת רק העלאה – גם קריאת רשימת הסרטונים דורשת הרשאה רחבה יותר (9.12.2026)
+        print("⏸️ ממתין לחיבור מחדש של יוטיוב עם הרשאת עריכה (youtube.force-ssl) - רם צריך לאשר פעם אחת. מדלג בינתיים.")
+        return
     ids = uploads(tok)
     vs = videos(tok, ids)
     todo = [v for v in vs if MARK not in v["snippet"].get("description", "")]

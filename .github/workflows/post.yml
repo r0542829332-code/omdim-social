@@ -44,7 +44,7 @@ jobs:
           python-version: "3.12"
       - name: התקנות
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; echo "ניסיון התקנה $i נכשל – מנסים שוב"; sleep $((i*20)); done; which ffmpeg
           pip install -q python-bidi==0.6.6 Pillow==11.1.0
       - name: יצירת סרטונים
         run: python post.py make
