@@ -36,7 +36,8 @@ FIELDS = [
     "date", "fb_followers", "fb_post_impressions_28d", "fb_video_views_28d",
     "ig_followers", "ig_posts", "ig_reach_28d", "ig_views_28d",
     "yt_subscribers", "yt_views_total", "yt_videos",
-    "feed_episodes", "apple_listed", "fb_scheduled_14d", "fb_posts_7d", "errors",
+    "feed_episodes", "apple_listed", "fb_scheduled_14d", "fb_posts_7d",
+    "yt_views_28d", "yt_minutes_28d", "yt_subs_gained_28d", "errors",
 ]
 errors = []
 
@@ -118,6 +119,40 @@ def scheduled_posts():
     return len(days)
 
 
+def yt_token():
+    body = urllib.parse.urlencode({"client_id": YT_CID, "client_secret": YT_SECRET,
+                                   "refresh_token": YT_REFRESH, "grant_type": "refresh_token"}).encode()
+    return get("https://oauth2.googleapis.com/token", data=body)["access_token"]
+
+
+def yt_analytics():
+    """נתוני YouTube Analytics (הרשאת yt-analytics.readonly): צפיות, דקות צפייה ומנויים ב-28 יום, והסרטונים המובילים."""
+    tok = yt_token()
+    h = {"Authorization": f"Bearer {tok}"}
+    end = dt.date.today()
+    start = end - dt.timedelta(days=28)
+    base = {"ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat()}
+    tot = get("https://youtubeanalytics.googleapis.com/v2/reports",
+              {**base, "metrics": "views,estimatedMinutesWatched,subscribersGained,averageViewDuration"}, headers=h)
+    r = (tot.get("rows") or [[0, 0, 0, 0]])[0]
+    top = get("https://youtubeanalytics.googleapis.com/v2/reports",
+              {**base, "dimensions": "video", "metrics": "views,estimatedMinutesWatched",
+               "sort": "-views", "maxResults": 5}, headers=h).get("rows") or []
+    src = get("https://youtubeanalytics.googleapis.com/v2/reports",
+              {**base, "dimensions": "insightTrafficSourceType", "metrics": "views", "sort": "-views"}, headers=h).get("rows") or []
+    titles = {}
+    if top:
+        v = get("https://www.googleapis.com/youtube/v3/videos",
+                {"part": "snippet", "id": ",".join(t[0] for t in top)}, headers=h)
+        titles = {i["id"]: i["snippet"]["title"] for i in v.get("items", [])}
+    out = {"from": start.isoformat(), "to": end.isoformat(), "views": r[0], "minutes": r[1],
+           "subs_gained": r[2], "avg_view_seconds": r[3],
+           "top_videos": [{"title": titles.get(t[0], t[0]), "url": f"https://youtu.be/{t[0]}", "views": t[1], "minutes": t[2]} for t in top],
+           "traffic_sources": [{"source": t[0], "views": t[1]} for t in src]}
+    (OUT / "yt_analytics.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date().isoformat()
@@ -147,6 +182,11 @@ def main():
         row["yt_subscribers"] = s.get("subscriberCount", "")
         row["yt_views_total"] = s.get("viewCount", "")
         row["yt_videos"] = s.get("videoCount", "")
+    if YT_CID and YT_REFRESH:
+        a = safe("yt_analytics", yt_analytics) or {}
+        row["yt_views_28d"] = a.get("views", "")
+        row["yt_minutes_28d"] = a.get("minutes", "")
+        row["yt_subs_gained_28d"] = a.get("subs_gained", "")
 
     if row["yt_videos"] in ("", None):
         # בלי הרשאת קריאה: הפיד הציבורי של הערוץ מראה עד 15 סרטונים אחרונים
@@ -185,7 +225,8 @@ def main():
     he = ["תאריך", "עוקבים בפייסבוק", "צפיות בפייסבוק 28 יום", "צפיות וידאו בפייסבוק 28 יום",
           "עוקבים באינסטגרם", "פוסטים באינסטגרם", "חשיפה באינסטגרם 28 יום", "צפיות באינסטגרם 28 יום",
           "מנויים ביוטיוב", "צפיות ביוטיוב (סך הכול)", "סרטונים ביוטיוב",
-          "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)", "פוסטים שפורסמו בפייסבוק (7 ימים)"]
+          "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)", "פוסטים שפורסמו בפייסבוק (7 ימים)",
+          "צפיות ביוטיוב 28 יום", "דקות צפייה ביוטיוב 28 יום", "מנויים חדשים ביוטיוב 28 יום"]
     with (OUT / "sheet.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(he)
