@@ -35,13 +35,14 @@ def gemini(prompt, search=True):
                 return txt, links
             except Exception as e:
                 print(f"Gemini ({model}) נכשל:", str(e)[:200], flush=True)
+                if "429" in str(e):
+                    break  # המכסה נגמרה - לא מציפים את השירות בניסיונות חוזרים, עוברים למודל הבא
                 time.sleep(45 * (attempt + 1))  # עומס רגעי - מחכים יותר בכל ניסיון
     return None, []
 
 
-RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.israel21c.org/feed/", "https://nocamels.com/feed/",
-       "https://www.davar1.co.il/feed/", "https://www.geektime.co.il/feed/", "https://www.maariv.co.il/Rss/RssChadashot",
-       "https://www.kikar.co.il/rss", "https://www.srugim.co.il/feed")
+RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.geektime.co.il/feed/", "https://www.maariv.co.il/Rss/RssChadashot",
+       "https://www.srugim.co.il/feed")
 
 
 def rss_items(used):
