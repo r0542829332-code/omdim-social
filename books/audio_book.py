@@ -171,7 +171,8 @@ def cmd_tts():
     ep_title = f"{BOOK} – {title}"
     desc = (f"<p>{html.escape(title)} – מתוך ספר השמע \"{html.escape(CFG['full'])}\" מאת רם שמריהו מנשה. "
             f"{html.escape(CFG['about'])}</p>"
-            f"<p>הספר המודפס: <a href=\"{BOOK_URL}\">bookpod.co.il</a></p>"
+            f"<p>הספר המודפס: <a href=\"{BOOK_URL}\">bookpod.co.il</a> · פרקים לדוגמה במתנה: "
+            f"<a href=\"https://r0542829332-code.github.io/omdim-social/{SLUG}/\">להורדה</a></p>"
             "<p>⭐ אם הקטע מצא חן בעיניכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p>"
             f"<p>{html.escape(CFG['closing'])}</p>")
     inc = ROOT / "incoming"; inc.mkdir(exist_ok=True)

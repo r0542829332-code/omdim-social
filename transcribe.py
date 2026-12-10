@@ -169,7 +169,7 @@ def write_sitemap():
     import datetime
     docs = ROOT / "docs"
     today = datetime.date.today().isoformat()
-    urls = [HOME, f"{HOME}links/", f"{HOME}book-production/", f"{HOME}books/", f"{HOME}zchut/", f"{HOME}refua/", f"{HOME}dr-savta/", f"{HOME}lectures/", f"{HOME}subscribe/", f"{HOME}transcripts/", f"{HOME}challenge/", f"{HOME}articles/"] + [f"{HOME}articles/{d.name}/" for d in sorted((ROOT / "docs" / "articles").glob("*")) if d.is_dir()] + [f"{HOME}books/{d.name}/" for d in sorted((ROOT / "docs" / "books").glob("*")) if d.is_dir()] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
+    urls = [HOME, f"{HOME}links/", f"{HOME}book-production/", f"{HOME}books/", f"{HOME}zchut/", f"{HOME}refua/", f"{HOME}nega/", f"{HOME}mila/", f"{HOME}pensia/", f"{HOME}dr-savta/", f"{HOME}lectures/", f"{HOME}subscribe/", f"{HOME}transcripts/", f"{HOME}challenge/", f"{HOME}articles/"] + [f"{HOME}articles/{d.name}/" for d in sorted((ROOT / "docs" / "articles").glob("*")) if d.is_dir()] + [f"{HOME}books/{d.name}/" for d in sorted((ROOT / "docs" / "books").glob("*")) if d.is_dir()] + [f"{HOME}transcripts/{p.name}" for p in sorted(OUT.glob("*.html")) if p.name != "index.html"]
     body = "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n", encoding="utf-8")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n", encoding="utf-8")
