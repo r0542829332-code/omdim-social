@@ -106,6 +106,22 @@ def cmd_pins():
                    f"<description>{e(desc[:480])}</description>"
                    f"<enclosure url=\"{imgurl}\" type=\"image/jpeg\" length=\"0\"/>"
                    f"<media:content url=\"{imgurl}\" medium=\"image\" type=\"image/jpeg\"/></item>")
+    # פין לכל ספר: עטיפה שמובילה לדף המתנה (10.12.2026)
+    import shutil
+    covers = {"refua": ROOT / "refua" / "cover.jpg", **{p.parent.name: p for p in (ROOT / "books").glob("*/cover.jpg")}}
+    for slug, cov in covers.items():
+        if not cov.exists():
+            continue
+        bk = books_info.get(slug)
+        dst = pins / f"book_{slug}.jpg"
+        if not dst.exists():
+            shutil.copy(cov, dst)
+        url, imgurl = bk["gift"], f"{HOME}pins/{dst.name}"
+        rss.append(f"<item><title>{e(bk['name'])} – ספר שמע חינם ופרקים לדוגמה במתנה</title><link>{url}</link><guid>{url}</guid>"
+                   f"<pubDate>{email.utils.formatdate()}</pubDate>"
+                   f"<description>{e((bk['about'] + ' האזנה חינם בספוטיפיי ובאפל, והספר המלא בבוקפוד.')[:480])}</description>"
+                   f"<enclosure url=\"{imgurl}\" type=\"image/jpeg\" length=\"0\"/>"
+                   f"<media:content url=\"{imgurl}\" medium=\"image\" type=\"image/jpeg\"/></item>")
     rss.append("</channel></rss>")
     (ROOT / "docs" / "pins.xml").write_text("\n".join(rss) + "\n", encoding="utf-8")
     print(f"פינים: {len(items)}")
