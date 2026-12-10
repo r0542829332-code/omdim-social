@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-10T06:14:18Z",
+"updated": "2026-12-10T08:54:40Z",
 "data_date": "2026-12-10",
 "goal": {
 "name": "יעד המיליון",
@@ -106,6 +106,16 @@
 {
 "name": "לחיצות על ספרים בבוקפוד (7 ימים)",
 "key": "bookpod_clicks_7d",
+"group": "אתר"
+},
+{
+"name": "נרשמים לניוזלטר (7 ימים)",
+"key": "signups_7d",
+"group": "אתר"
+},
+{
+"name": "הורדות מתנה – פרקים לדוגמה (7 ימים)",
+"key": "gift_downloads_7d",
 "group": "אתר"
 },
 {
@@ -567,9 +577,24 @@
 13856.0
 ]
 ],
-"yt_views_7d": [],
-"yt_watch_hours_7d": [],
-"yt_subs_gained_7d": [],
+"yt_views_7d": [
+[
+"2026-12-10",
+287.0
+]
+],
+"yt_watch_hours_7d": [
+[
+"2026-12-10",
+1.0
+]
+],
+"yt_subs_gained_7d": [
+[
+"2026-12-10",
+2.0
+]
+],
 "tg_avg_views": [
 [
 "2026-12-07",
@@ -670,6 +695,18 @@
 6.0
 ]
 ],
+"signups_7d": [
+[
+"2026-12-10",
+1.0
+]
+],
+"gift_downloads_7d": [
+[
+"2026-12-10",
+0.0
+]
+],
 "feed_episodes": [
 [
 "2026-11-29",
@@ -717,7 +754,7 @@
 ],
 [
 "2026-12-10",
-96.0
+100.0
 ]
 ],
 "yt_videos": [
@@ -890,21 +927,19 @@
 ]
 },
 "status": {
-"audio_done": 5,
+"audio_done": 6,
 "audio_waiting": [],
-"zchut_pages": 80,
-"zchut_last": "פרק 15: ליווי ותיאום טיפול, סומכות שיקומית, טיפולי שיניים וציוד לדירה",
+"zchut_pages": 88,
+"zchut_last": "פרק 16: המשפחה – שירותי תמיכה למשפחות, איך לדבר, איך לעזור בלי להשתלט",
 "failed": [
+"החדשה הטובה של היום – פייסבוק",
 "כתיבה יומית – זכות, לא בושה (Gemini)",
-"עמודי פרקים, סיכומים (Gemini) ופינים",
-"פרסום פרקים לפייסבוק ואינסטגרם",
-"שיפור ערוץ היוטיוב (הזמנה להירשם, קישורים ורשימת השמעה)",
-"תמלול פרקים"
+"שיפור ערוץ היוטיוב (הזמנה להירשם, קישורים ורשימת השמעה)"
 ],
 "visitors": [
 "🌐 מבקרים באתר ובבלוגים",
-"• אתמול: 23 מבקרים (ישיר 15, פייסבוק 3, (not set) 2, facebook.com 1, בלוסקיי 1)",
-"• 7 ימים: 58 מבקרים (ישיר 44, (not set) 5, פייסבוק 4, facebook.com 3, בלוסקיי 1)",
+"• אתמול: 21 מבקרים (ישיר 15, פייסבוק 3, facebook.com 1, בלוסקיי 1, Threads 1)",
+"• 7 ימים: 56 מבקרים (ישיר 44, פייסבוק 4, (not set) 3, facebook.com 3, בלוסקיי 1)",
 "• לחיצות ב-7 ימים: בוקפוד 4, קנייה 2",
 "✦ אפליקציית מסר השעה",
 "• אתמול: 14 מבקרים, 23 כניסות | 7 ימים: 35 מבקרים, 64 כניסות",
@@ -929,34 +964,34 @@
 ],
 "top_videos": [
 {
-"title": "מפגש 4: להרים את הראש | עומדים על הרגליים #Shorts",
-"url": "https://youtu.be/1HLxXmvtBjY",
-"views": 49,
-"subs": null
-},
-{
 "title": "פתח דבר: למה יש לך טלפון נייד? | זכות, לא בושה #Shorts",
 "url": "https://youtu.be/SzwmOtXks9s",
-"views": 44,
-"subs": null
+"views": 43,
+"subs": 0
 },
 {
-"title": "פרק 1: מה זה סל שיקום, ולמי מגיע | זכות, לא בושה #Shorts",
-"url": "https://youtu.be/gM5dyOeDeEs",
-"views": 36,
-"subs": null
+"title": "מפגש 4: להרים את הראש | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/1HLxXmvtBjY",
+"views": 40,
+"subs": 0
 },
 {
 "title": "מפגש 3: הנשימה | עומדים על הרגליים #Shorts",
 "url": "https://youtu.be/o7IaQEALJ4A",
-"views": 36,
-"subs": null
+"views": 35,
+"subs": 0
 },
 {
-"title": "מפגש 5: רגל אחת בכל פעם | עומדים על הרגליים #Shorts",
-"url": "https://youtu.be/HQGUt-4AHLw",
-"views": 34,
-"subs": null
+"title": "פרק 13: פתיחת שלב ראשון: שורשים ויציבות | עומדים על הרגליים …",
+"url": "https://youtu.be/LaEHe2vozbQ",
+"views": 22,
+"subs": 0
+},
+{
+"title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
+"url": "https://youtu.be/O9WbZORpIio",
+"views": 20,
+"subs": 0
 }
 ],
 "visitors_daily": [
@@ -995,12 +1030,12 @@
 44
 ],
 [
-"(not set)",
-5
-],
-[
 "פייסבוק",
 4
+],
+[
+"(not set)",
+3
 ],
 [
 "facebook.com",
@@ -1014,6 +1049,143 @@
 "ת'רדס",
 1
 ]
+],
+"pages_7d": [
+{
+"path": "/meser/",
+"name": "מסר השעה",
+"visitors": 35,
+"views": 64,
+"signups": 0,
+"gifts": 0,
+"bookpod": 2
+},
+{
+"path": "/",
+"name": "דף הבית",
+"visitors": 14,
+"views": 19,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/mila/",
+"name": "מילה שבונה",
+"visitors": 4,
+"views": 11,
+"signups": 0,
+"gifts": 0,
+"bookpod": 1
+},
+{
+"path": "/subscribe/",
+"name": "הרשמה לניוזלטר",
+"visitors": 4,
+"views": 4,
+"signups": 1,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/books/",
+"name": "הספרים",
+"visitors": 2,
+"views": 4,
+"signups": 0,
+"gifts": 0,
+"bookpod": 2
+},
+{
+"path": "/refua/",
+"name": "רפואה בבית האדם",
+"visitors": 1,
+"views": 3,
+"signups": 0,
+"gifts": 0,
+"bookpod": 1
+},
+{
+"path": "/dr-savta/",
+"name": "ד\"ר סבתא",
+"visitors": 1,
+"views": 1,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/book-production/",
+"name": "הפקת ספרים",
+"visitors": 1,
+"views": 1,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/nega/",
+"name": "נגע בעור",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/pensia/",
+"name": "היום שבו כולם יצאו לפנסיה",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/zchut/",
+"name": "זכות, לא בושה",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/hamelech/",
+"name": "המלך",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/articles/",
+"name": "כתבות",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/episodes/",
+"name": "עמודי פרקים",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+},
+{
+"path": "/challenge/",
+"name": "אתגר 21 יום",
+"visitors": 0,
+"views": 0,
+"signups": 0,
+"gifts": 0,
+"bookpod": 0
+}
 ]
 }
 },
@@ -1073,7 +1245,12 @@
 "bsky_followers": 0,
 "bsky_posts": 3,
 "blog_omdim": 40,
-"blog_zchut": 10
+"blog_zchut": 10,
+"yt_views_7d": 287,
+"yt_watch_hours_7d": 1.0,
+"yt_subs_gained_7d": 2,
+"signups_7d": 1,
+"gift_downloads_7d": 0
 }
 }
 }
