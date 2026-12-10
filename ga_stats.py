@@ -13,7 +13,7 @@ CLICKS = {"bookpod_click": "בוקפוד", "buy_click": "קנייה", "lecture_c
 MESER = {"meser_share_click": "שיתופים", "meser_gate_shown": "הגיעו להרשמה", "meser_register_click": "פתחו טופס הרשמה",
          "meser_registered": "לחצו נרשמתי", "meser_special_moment": "רגע מיוחד",
          "meser_rate": "דירוגי מסרים", "meser_feedback_click": "פתחו טופס משוב",
-         "meser_join_click": "לחצו הירשם למסר יומי"}
+         "meser_join_click": "לחצו הירשם למסר יומי", "meser_gift_click": "לחצו על המתנה (ניוזלטר)"}
 
 
 def lines():
