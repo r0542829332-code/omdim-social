@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המלך · HaMelech – קלפי הבעה | Expression Cards</title>
+<meta name="description" content="אפליקציה חינמית לתרגול קלפי המלך מאת רם שמריהו מנשה: 54 קלפים בשיטת ה-מ-ל-ך (רוח, מחשבות, לב, עשייה). Free practice app for the HaMelech expression cards.">
+<link rel="canonical" href="https://r0542829332-code.github.io/omdim-social/hamelech/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="המלך · HaMelech – 54 קלפי הבעה | 54 expression cards">
+<meta property="og:description" content="כשמילים לא מספיקות – קלף אחד פותח שיחה. When words are not enough, one card opens a conversation.">
+<meta property="og:url" content="https://r0542829332-code.github.io/omdim-social/hamelech/">
+<meta property="og:image" content="https://r0542829332-code.github.io/omdim-social/hamelech/img/01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2340;--navy:#26305c;--gold:#c99a2e;--gold2:#f3e2b3;--paper:#fbf8f1;--soft:#efe9dc;--muted:#5d6380;--he:#8a3b2e;--mem:#2e5c8a;--lev:#a33a5c;--kaf:#3b7a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;line-height:1.55}
+.en{direction:ltr;text-align:left;color:var(--muted);font-size:.86em;display:block}
+body.lang-he .en{display:none}
+body.lang-en .he{display:none}
+body.lang-en .en{font-size:1em;color:var(--ink)}
+header{background:linear-gradient(160deg,var(--navy),var(--ink));color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{font-family:'Frank Ruhl Libre',serif;font-size:2.3rem;margin:0;color:var(--gold2);letter-spacing:.04em}
+header .sub{margin:.3em 0 0;opacity:.92}
+header .en{color:#c9cde3;text-align:center}
+.langs{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.langs button{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:16px}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.legend div{background:#fff;border-radius:12px;padding:8px 6px;text-align:center;border-top:4px solid;font-size:.85rem}
+.legend b{font-family:'Frank Ruhl Libre',serif;font-size:1.4rem;display:block}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;padding:10px 12px;border:1px solid #d9d2c1;border-radius:10px;font:inherit;background:#fff}
+.tools .count{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e7dfcc;border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;padding:0 0 8px;transition:transform .15s,box-shadow .15s;font:inherit;color:inherit}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(38,48,92,.15);outline:none}
+.card img{width:100%;aspect-ratio:5/7;object-fit:contain;background:#fff;display:block}
+.card .num{font-size:.75rem;color:var(--gold);font-weight:700;margin-top:4px}
+.card .t{font-weight:700;font-size:.95rem;padding:0 6px}
+.card .en{text-align:center;font-size:.78rem}
+dialog{border:none;border-radius:18px;padding:0;max-width:560px;width:94vw;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(20,24,45,.6)}
+.dlg-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--navy);color:#fff}
+.dlg-top button{background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+.dlg-body{padding:14px 16px 18px;max-height:78vh;overflow:auto}
+.dlg-body img{display:block;margin:0 auto 10px;max-height:300px;max-width:100%;border-radius:10px;background:#fff}
+.dlg-body h2{font-family:'Frank Ruhl Libre',serif;text-align:center;margin:0;font-size:1.7rem}
+.dlg-body h2 .en{text-align:center;font-family:Heebo,sans-serif;font-size:1rem}
+.field{background:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;border-inline-start:5px solid}
+.field .lbl{font-weight:700;font-size:.85rem;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.nav button,.btn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.nav button.skip{background:var(--soft);color:var(--ink)}
+.box{background:#fff;border-radius:14px;padding:14px 16px;margin-top:22px;border:1px solid #e7dfcc}
+.box h3{margin:0 0 6px;font-family:'Frank Ruhl Libre',serif}
+.road{list-style:none;padding:0;margin:0;columns:2;column-gap:18px;font-size:.88rem}
+.road li{break-inside:avoid;padding:3px 0}
+.road li.done{color:var(--kaf);font-weight:700}
+.road li.done::before{content:"✓ "}
+.road li:not(.done)::before{content:"○ ";color:#aaa}
+.road .en{display:inline;font-size:.8rem}
+body.lang-he .road .en{display:none}
+footer{text-align:center;font-size:.82rem;color:var(--muted);padding:20px 16px 40px;max-width:760px;margin:0 auto}
+footer a{color:var(--navy)}
+.buy{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border-radius:24px;padding:10px 18px;margin:8px 4px}
+@media(max-width:520px){.road{columns:1}header h1{font-size:2rem}}
+</style>
+</head>
+<body class="lang-both">
+<header>
+  <h1>המלך</h1>
+  <p class="sub"><span class="he">54 קלפי הבעה · כשמילים לא מספיקות</span><span class="en">HaMelech · 54 expression cards · when words are not enough</span></p>
+  <div class="langs" role="group" aria-label="שפה / Language">
+    <button data-lang="both" aria-pressed="true">עברית + English</button>
+    <button data-lang="he" aria-pressed="false">עברית</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<main>
+  <section aria-label="מקרא ה-מ-ל-ך">
+    <div class="legend">
+      <div style="border-color:var(--he)"><b style="color:var(--he)">ה</b><span class="he">הרוח</span><span class="en">Spirit</span></div>
+      <div style="border-color:var(--mem)"><b style="color:var(--mem)">מ</b><span class="he">מחשבות</span><span class="en">Thoughts</span></div>
+      <div style="border-color:var(--lev)"><b style="color:var(--lev)">ל</b><span class="he">לב, רגשות</span><span class="en">Heart</span></div>
+      <div style="border-color:var(--kaf)"><b style="color:var(--kaf)">ך</b><span class="he">עשייה</span><span class="en">Action</span></div>
+    </div>
+  </section>
+
+  <section id="library" aria-label="ספריית הקלפים">
+    <div class="tools">
+      <input id="q" type="search" placeholder="חיפוש לפי שם או מספר · Search by name or number" aria-label="חיפוש קלף">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="box" aria-label="מה בונים">
+    <h3><span class="he">מה נבנה כאן, יום אחרי יום</span><span class="en">What we are building, day by day</span></h3>
+    <ul class="road" id="road"></ul>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-top"><span id="dlgNum" dir="ltr"></span><button id="close" aria-label="סגירה / Close">×</button></div>
+  <div class="dlg-body">
+    <img id="dlgImg" alt="">
+    <h2 id="dlgTitle"></h2>
+    <div id="fields"></div>
+    <div class="nav">
+      <button id="prev">→ <span class="he">הקודם</span><span class="en">Prev</span></button>
+      <button id="skip" class="skip"><span class="he">דלג על הקלף</span><span class="en">Skip this card</span></button>
+      <button id="next"><span class="he">הבא</span><span class="en">Next</span> ←</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <p><span class="he">מתוך הספר <b>"המלך – מדריך למטפל"</b> מאת רם שמריהו מנשה</span><span class="en">From the book "HaMelech – A Therapist's Guide" by Ram Shmaryahu Menashe</span></p>
+  <a class="buy" href="https://bookpod.co.il/book/%D7%94%D7%9E%D7%9C%D7%9A-27438" target="_blank" rel="noopener"><span class="he">לרכישת הספר והחפיסה</span><span class="en">Buy the book</span></a>
+  <a class="buy" style="background:var(--soft)" href="https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94" target="_blank" rel="noopener"><span class="he">כל הספרים בבוקפוד</span><span class="en">All books on BookPod</span></a>
+  <p><span class="he">הקלפים הם כלי לפתיחת שיחה ולתרגול הבעה, ואינם טיפול, אבחון או תחליף לעזרה מקצועית. במצוקה רגשית: ער"ן 1201, סה"ר sahar.org.il. בחירום: מד"א 101.</span><span class="en">The cards are a tool for opening conversation and practicing expression. They are not therapy, diagnosis, or a substitute for professional help. In emotional distress in Israel: ERAN 1201. Emergency: 101.</span></p>
+  <p>© רם שמריהו מנשה · SANSHIN – MySunshine.club</p>
+</footer>
+
+<script>
+const ROAD=[
+["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר ולחפיסה","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"]];
+const DONE=[1];
+const COLORS={s:'var(--he)',m:'var(--mem)',l:'var(--lev)',k:'var(--kaf)',sh:'var(--gold)'};
+const LBL={s:['ה — הרוח','Spirit'],m:['מ — מחשבות','Thoughts'],l:['ל — לב, רגשות','Heart & feelings'],k:['ך — עשייה','Action'],sh:['ש — שיתוף','Sharing']};
+let CARDS=[],shown=[],cur=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function setLang(l){document.body.className='lang-'+l;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));store('hm_lang',l)}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(store('hm_lang')||'both');
+$('#road').innerHTML=ROAD.map((r,i)=>`<li class="${DONE.includes(i+1)?'done':''}">${i+1}. ${esc(r[0])} <span class="en">· ${esc(r[1])}</span></li>`).join('');
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  shown=CARDS.filter(c=>!q||String(c.id)===q||c.he.t.includes(q)||c.en.t.toLowerCase().includes(q));
+  $('#grid').innerHTML=shown.map((c,i)=>`<button class="card" data-i="${i}" aria-label="${esc(c.he.t)} – ${esc(c.en.t)}"><img loading="lazy" src="img/${String(c.id).padStart(2,'0')}.jpg" alt=""><div class="num">${c.id}</div><div class="t he">${esc(c.he.t)}</div><span class="en">${esc(c.en.t)}</span></button>`).join('');
+  $('#count').innerHTML=`<span class="he">${shown.length} קלפים</span><span class="en">${shown.length} cards</span>`;
+  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+}
+function open(i){
+  if(!shown.length)return;
+  cur=(i+shown.length)%shown.length;const c=shown[cur];
+  $('#dlgNum').textContent=`${c.id} / 54`;
+  $('#dlgImg').src=`img/${String(c.id).padStart(2,'0')}.jpg`;$('#dlgImg').alt=c.he.t;
+  $('#dlgTitle').innerHTML=`<span class="he">${esc(c.he.t)}</span><span class="en">${esc(c.en.t)}</span>`;
+  $('#fields').innerHTML=['s','m','l','k','sh'].filter(f=>c.he[f]).map(f=>`<div class="field" style="border-color:${COLORS[f]}"><div class="lbl" style="color:${COLORS[f]}"><span class="he">${LBL[f][0]}</span><span class="en">${LBL[f][1]}</span></div><span class="he">${esc(c.he[f])}</span><span class="en">${esc(c.en[f])}</span></div>`).join('');
+  const d=$('#dlg');if(!d.open)d.showModal();
+}
+$('#prev').onclick=()=>open(cur-1);
+$('#next').onclick=()=>open(cur+1);
+$('#skip').onclick=()=>open(cur+1);
+$('#close').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+document.addEventListener('keydown',e=>{if(!$('#dlg').open)return;if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
+$('#q').addEventListener('input',render);
+fetch('cards.json').then(r=>r.json()).then(d=>{CARDS=d;render()}).catch(()=>{$('#grid').innerHTML='<p>לא הצלחנו לטעון את הקלפים. Could not load the cards.</p>'});
+</script>
+</body>
+</html>
