@@ -192,6 +192,10 @@ function render(d){
   if(h.sources_7d&&h.sources_7d.length)
     hb+=`<div class="box"><h3>🧭 מאיפה הגיעו המבקרים (7 ימים)</h3>`+h.sources_7d.map(([n,v])=>
       `<div class="row"><span>${esc(n)}</span><b>${fmt(v)}</b></div>`).join("")+`</div>`;
+  if(h.pages_7d&&h.pages_7d.length)
+    hb+=`<div class="box" style="grid-column:1/-1"><h3>🗂️ כל דף באתר (7 ימים)</h3>`+
+      `<div class="row" style="opacity:.7"><span>דף</span><b>מבקרים · הרשמות · מתנות · בוקפוד</b></div>`+
+      h.pages_7d.map(p=>`<div class="row"><a href="https://r0542829332-code.github.io/omdim-social${esc(p.path)}" target="_blank" rel="noopener">${esc(p.name)}</a><b>${fmt(p.visitors)} · ${fmt(p.signups)} · ${fmt(p.gifts)} · ${fmt(p.bookpod)}</b></div>`).join("")+`</div>`;
   document.getElementById("hl").innerHTML = hb ? `<h2>✨ השבוע במבט אחד</h2><div class="hlgrid">${hb}</div>` : "";
   if(s.failed!=null){
     lamps.push(s.failed.length

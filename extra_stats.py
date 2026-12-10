@@ -145,7 +145,13 @@ def youtube():
 
 
 # ---------- אתר ובלוגים (Google Analytics) ----------
-CLICK_EVENTS = {"forever_click": "forever_clicks_7d", "bookpod_click": "bookpod_clicks_7d", "buy_click": "bookpod_clicks_7d"}
+CLICK_EVENTS = {"forever_click": "forever_clicks_7d", "bookpod_click": "bookpod_clicks_7d", "buy_click": "bookpod_clicks_7d",
+                "newsletter_signup": "signups_7d", "gift_download": "gift_downloads_7d"}
+# דפי האתר לפי שם (ביקש רם 10.12.2026: אנליטיקה לכל הדפים החדשים)
+PAGES = (("/refua/", "רפואה בבית האדם"), ("/nega/", "נגע בעור"), ("/mila/", "מילה שבונה"), ("/pensia/", "היום שבו כולם יצאו לפנסיה"),
+         ("/subscribe/", "הרשמה לניוזלטר"), ("/meser/", "מסר השעה"), ("/zchut/", "זכות, לא בושה"), ("/hamelech/", "המלך"),
+         ("/articles/", "כתבות"), ("/episodes/", "עמודי פרקים"), ("/challenge/", "אתגר 21 יום"), ("/dr-savta/", "ד\"ר סבתא"),
+         ("/books/", "הספרים"), ("/book-production/", "הפקת ספרים"))
 NAMES = {"facebook": "פייסבוק", "m.facebook.com": "פייסבוק", "l.facebook.com": "פייסבוק", "lm.facebook.com": "פייסבוק",
          "instagram": "אינסטגרם", "l.instagram.com": "אינסטגרם", "telegram": "טלגרם", "t.me": "טלגרם",
          "web.telegram.org": "טלגרם", "threads": "ת'רדס", "youtube": "יוטיוב", "youtube.com": "יוטיוב",
@@ -191,10 +197,41 @@ def analytics():
     rows = run({"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}],
                 "dimensions": [{"name": "eventName"}], "metrics": [{"name": "eventCount"}],
                 "dimensionFilter": {"filter": {"fieldName": "eventName", "inListFilter": {"values": list(CLICK_EVENTS)}}}})
-    nums["forever_clicks_7d"] = 0
-    nums["bookpod_clicks_7d"] = 0
+    for k in set(CLICK_EVENTS.values()):
+        nums[k] = 0
     for r in rows:
         nums[CLICK_EVENTS[r["dimensionValues"][0]["value"]]] += int(r["metricValues"][0]["value"])
+    # כל דף באתר: מבקרים, הרשמות, הורדות מתנה ולחיצות לבוקפוד (7 ימים)
+    try:
+        def by_page(metrics, events=None):
+            body = {"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensions": [{"name": "pagePath"}],
+                    "metrics": [{"name": m} for m in metrics], "limit": 500}
+            if events:
+                body["dimensions"].append({"name": "eventName"})
+                body["dimensionFilter"] = {"filter": {"fieldName": "eventName", "inListFilter": {"values": events}}}
+            return run(body)
+        pages = {path: {"name": name, "visitors": 0, "views": 0, "signups": 0, "gifts": 0, "bookpod": 0} for path, name in PAGES}
+        pages["/"] = {"name": "דף הבית", "visitors": 0, "views": 0, "signups": 0, "gifts": 0, "bookpod": 0}
+
+        def find(path):
+            p = "/" + path.split("/omdim-social", 1)[-1].lstrip("/")
+            for key, _ in PAGES:
+                if p.startswith(key):
+                    return key
+            return "/" if p in ("/", "/index.html") else None
+        for r in by_page(["activeUsers", "screenPageViews"]):
+            k = find(r["dimensionValues"][0]["value"])
+            if k:
+                pages[k]["visitors"] += int(r["metricValues"][0]["value"])
+                pages[k]["views"] += int(r["metricValues"][1]["value"])
+        ev_key = {"newsletter_signup": "signups", "gift_download": "gifts", "bookpod_click": "bookpod", "buy_click": "bookpod"}
+        for r in by_page(["eventCount"], list(ev_key)):
+            k = find(r["dimensionValues"][0]["value"])
+            if k:
+                pages[k][ev_key[r["dimensionValues"][1]["value"]]] += int(r["metricValues"][0]["value"])
+        hl["pages_7d"] = sorted([{"path": k, **v} for k, v in pages.items()], key=lambda x: -x["visitors"])
+    except Exception as ex:
+        print("דפי האתר:", str(ex)[:200])
     return nums, hl
 
 
