@@ -1,0 +1,82 @@
+{
+ "from": "2026-11-12",
+ "to": "2026-12-10",
+ "views": 1253,
+ "minutes": 279,
+ "subs_gained": 6,
+ "avg_view_seconds": 42,
+ "top_videos": [
+  {
+   "title": "פרק 2: הבהרה חשובה לפני הכול | עומדים על הרגליים #Shorts",
+   "url": "https://youtu.be/QwmSbLdQNhQ",
+   "views": 288,
+   "minutes": 20
+  },
+  {
+   "title": "פרק 12: גמישות מחשבתית: להקשיב לגוף | עומדים על הרגליים #Shorts",
+   "url": "https://youtu.be/q_0PBuGwCT4",
+   "views": 69,
+   "minutes": 5
+  },
+  {
+   "title": "פרק 10: שמחה והליכה | עומדים על הרגליים #Shorts",
+   "url": "https://youtu.be/mqL4SpHz5Es",
+   "views": 65,
+   "minutes": 8
+  },
+  {
+   "title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
+   "url": "https://youtu.be/O9WbZORpIio",
+   "views": 61,
+   "minutes": 8
+  },
+  {
+   "title": "פרק 3: פתח דבר: אמא | עומדים על הרגליים #Shorts",
+   "url": "https://youtu.be/xVBH9aK691Q",
+   "views": 54,
+   "minutes": 2
+  }
+ ],
+ "traffic_sources": [
+  {
+   "source": "SHORTS",
+   "views": 1002
+  },
+  {
+   "source": "RELATED_VIDEO",
+   "views": 98
+  },
+  {
+   "source": "YT_SEARCH",
+   "views": 55
+  },
+  {
+   "source": "SUBSCRIBER",
+   "views": 43
+  },
+  {
+   "source": "YT_CHANNEL",
+   "views": 16
+  },
+  {
+   "source": "EXT_URL",
+   "views": 15
+  },
+  {
+   "source": "NO_LINK_OTHER",
+   "views": 10
+  },
+  {
+   "source": "PLAYLIST",
+   "views": 6
+  },
+  {
+   "source": "YT_OTHER_PAGE",
+   "views": 3
+  },
+  {
+   "source": "NOTIFICATION",
+   "views": 2
+  }
+ ]
+}
