@@ -6,6 +6,7 @@ python episode_pages.py pins           - תמונת פין לכל פרק (docs/p
 הסיכומים נשמרים ב-docs/transcripts/<guid>.summary.json, ו-transcribe.py index מכניס אותם לעמודי הפרקים.
 """
 import polite  # פניות מנומסות – ראו polite.py
+import books_info
 import html, json, os, sys, time, urllib.request, urllib.error, email.utils
 from pathlib import Path
 
@@ -46,12 +47,14 @@ def cmd_summarize(n="10"):
         text = txt.read_text(encoding="utf-8")
         if len(text) < 200:  # פרקים קצרים מאוד (שער, הקדשה) - בלי סיכום
             js.write_text(json.dumps({"skip": True}, ensure_ascii=False), encoding="utf-8"); continue
+        bk = books_info.get(it.get("book"))
+        reader = "שאדם מבוגר היה מחפש בגוגל" if it.get("book") in (None, "omdim") else "שקורא היה מחפש בגוגל"
         prompt = (
-            "אתה עורך תוכן בעברית. לפניך תמלול של פרק מספר השמע 'עומדים על הרגליים' מאת רם שמריהו מנשה "
-            "(תרגול עדין לשיווי משקל, יציבות והליכה בטוחה, בהשראת צ'יקונג וטאי צ'י).\n"
+            f"אתה עורך תוכן בעברית. לפניך תמלול של קטע מספר השמע '{bk['name']}' מאת רם שמריהו מנשה "
+            f"({bk['about']}).\n"
             "החזר JSON בלבד במבנה: {\"summary\": \"3-4 משפטים פשוטים על מה הפרק\", "
             "\"points\": [\"עד 5 נקודות עיקריות או תרגילים מהפרק, כל אחת משפט קצר\"], "
-            "\"faq\": [{\"q\": \"שאלה שאדם מבוגר היה מחפש בגוגל\", \"a\": \"תשובה של 1-2 משפטים לפי הפרק\"}] (3 שאלות), "
+            "\"faq\": [{\"q\": \"שאלה " + reader + "\", \"a\": \"תשובה של 1-2 משפטים לפי הפרק\"}] (3 שאלות), "
             "\"keywords\": \"5 מילות חיפוש מופרדות בפסיק\"}.\n"
             "כללים: עברית פשוטה, בלי הבטחות רפואיות, בלי להמציא מה שלא נאמר בפרק.\n\n"
             f"כותרת: {it['title']}\nתמלול:\n{text[:12000]}")
@@ -87,17 +90,18 @@ def cmd_pins():
         summ = ""
         if js.exists():
             summ = json.loads(js.read_text(encoding="utf-8")).get("summary", "")
-        desc = (summ or it.get("blurb") or headline) + " | ספר השמע עומדים על הרגליים – האזנה חינם"
+        bk = books_info.get(it.get("book"))
+        desc = (summ or it.get("blurb") or headline) + f" | ספר השמע {bk['name']} – האזנה חינם"
         items.append((it, img.name, desc))
     e = html.escape
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
-           "<title>עומדים על הרגליים – פרקים</title>", f"<link>{HOME}</link>",
-           "<description>פרקי ספר השמע עומדים על הרגליים מאת רם שמריהו מנשה</description>"]
+           "<title>ספרי השמע של רם שמריהו מנשה – קטעים</title>", f"<link>{HOME}</link>",
+           "<description>קטעים מספרי השמע של רם שמריהו מנשה: עומדים על הרגליים, רפואה בבית האדם, נגע בעור, מילה שבונה ועוד</description>"]
     for it, imgname, desc in items:
         url = f"{HOME}transcripts/{it['guid']}.html"
         imgurl = f"{HOME}pins/{imgname}"
-        rss.append(f"<item><title>{e(it['title'])} | עומדים על הרגליים</title><link>{url}</link><guid>{url}</guid>"
+        rss.append(f"<item><title>{e(it['title'])} | {e(books_info.get(it.get('book'))['name'])}</title><link>{url}</link><guid>{url}</guid>"
                    f"<pubDate>{e(it.get('pubDate') or email.utils.formatdate())}</pubDate>"
                    f"<description>{e(desc[:480])}</description>"
                    f"<enclosure url=\"{imgurl}\" type=\"image/jpeg\" length=\"0\"/>"

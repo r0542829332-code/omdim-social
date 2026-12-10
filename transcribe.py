@@ -9,7 +9,8 @@
 המודל: ivrit-ai/whisper-large-v3-turbo-ct2 (מותאם לעברית). אפשר להחליף עם WHISPER_MODEL.
 תמלול אוטומטי עלול לכלול טעויות, וזה כתוב גם בדפי התמלול.
 """
-import polite  # פניות מנומסות – ראו polite.py
+import polite
+import books_info  # פניות מנומסות – ראו polite.py
 import html
 import json
 import os
@@ -99,7 +100,7 @@ def cmd_run(guids):
 
 
 PAGE = """<!DOCTYPE html>
-<html lang="he" dir="rtl"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{gtag("event",v,{transport_type:"beacon",link_url:h})}catch(_){}});</script><meta charset="utf-8">
+<html lang="he" dir="rtl"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{{gtag("event",v,{{transport_type:"beacon",link_url:h}})}}catch(_){{}}}});</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -127,10 +128,11 @@ def cmd_index():
         name = f"{it['guid']}.html"
         sj = OUT / f"{it['guid']}.summary.json"
         sm = json.loads(sj.read_text(encoding="utf-8")) if sj.exists() else {}
-        extra, head, desc = "", "", f"תמלול מלא של {it['title']} מתוך ספר השמע עומדים על הרגליים: תרגול עדין לשיווי משקל."
+        bk = books_info.get(it.get("book"))
+        extra, head, desc = "", "", f"תמלול מלא של {it['title']} מתוך ספר השמע {bk['name']}: {bk['about']}"
         ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": it["title"], "url": f"{HOME}transcripts/{name}",
               "associatedMedia": {"@type": "MediaObject", "contentUrl": it["audio"]},
-              "partOfSeries": {"@type": "PodcastSeries", "name": "עומדים על הרגליים", "url": HOME},
+              "partOfSeries": {"@type": "PodcastSeries", "name": bk["name"], "url": HOME},
               "author": {"@type": "Person", "name": "רם שמריהו מנשה"}, "inLanguage": "he"}
         if sm.get("summary"):
             desc = sm["summary"][:300]
@@ -145,20 +147,24 @@ def cmd_index():
                                    for f in sm["faq"] if f.get("q")]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         head += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         body = (f"<h1>{e(it['title'])}</h1>"
-                f"<p class=\"note\">מתוך ספר השמע \"עומדים על הרגליים\" מאת רם שמריהו מנשה – תרגול עדין "
-                f"לשיווי משקל ולמניעת נפילות.</p>"
+                f"<p class=\"note\">מתוך ספר השמע \"{e(bk['name'])}\" מאת רם שמריהו מנשה – {e(bk['about'])}</p>"
                 f"<audio controls preload=\"none\" src=\"{e(it['audio'])}\"></audio>"
-                f"<p><a href=\"https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\">🎧 להאזנה בספוטיפיי</a></p>{extra}"
+                f"<p><a href=\"https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\">🎧 להאזנה בספוטיפיי</a> · "
+                f"<a href=\"{e(bk['store'])}\">📚 הספר המלא בבוקפוד</a> · <a href=\"{e(bk['gift'])}\">🎁 פרקים לדוגמה במתנה</a></p>{extra}"
                 f"<h2>תמלול הפרק</h2><p class=\"note\">התמלול נעשה אוטומטית ועלול לכלול טעויות.</p>{paras}"
                 f"<p><a href=\"index.html\">לכל הפרקים</a></p>")
-        (OUT / name).write_text(PAGE.format(title=e(f"{it['title']} | עומדים על הרגליים – ספר שמע"),
+        (OUT / name).write_text(PAGE.format(title=e(f"{it['title']} | {bk['name']} – ספר שמע"),
                                             desc=e(desc), head=head,
                                             canon=f"{HOME}transcripts/{name}", body=body, home=HOME), encoding="utf-8")
-        rows.append(f"<li><a href=\"{name}\">{e(it['title'])}</a></li>")
-    body = ("<h1>כל הפרקים – עומדים על הרגליים</h1>"
+        rows.append((bk["name"], f"<li><a href=\"{name}\">{e(it['title'])}</a></li>"))
+    groups = {}
+    for bn, li in rows:
+        groups.setdefault(bn, []).append(li)
+    body = ("<h1>כל הקטעים – ספרי השמע של רם שמריהו מנשה</h1>"
             "<p class=\"note\">התמלולים נעשו אוטומטית ועלולים לכלול טעויות.</p>"
-            + (f"<ol>{''.join(rows)}</ol>" if rows else "<p>התמלולים בדרך.</p>"))
-    (OUT / "index.html").write_text(PAGE.format(title="תמלולים – עומדים על הרגליים", desc="תמלולים של מפגשי התרגול בספר השמע עומדים על הרגליים.",
+            + "".join(f"<h2>{html.escape(bn)}</h2><ol>{''.join(lis)}</ol>" for bn, lis in groups.items())
+            + ("" if rows else "<p>התמלולים בדרך.</p>"))
+    (OUT / "index.html").write_text(PAGE.format(title="תמלולים – ספרי השמע של רם שמריהו מנשה", desc="תמלולים ותקצירים של קטעי ספרי השמע: עומדים על הרגליים, רפואה בבית האדם, נגע בעור, מילה שבונה ועוד.",
                                                 canon=f"{HOME}transcripts/", body=body, home=HOME, head=""), encoding="utf-8")
     write_sitemap()
     print(f"דפי תמלול: {len(rows)}")
