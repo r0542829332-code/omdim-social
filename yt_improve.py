@@ -10,6 +10,7 @@ import polite  # פניות מנומסות – ראו polite.py
 import json, os, sys, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 import utm
+import seo
 
 ROOT = Path(__file__).parent
 ST = ROOT / "stats" / "yt_improve.json"
@@ -18,7 +19,8 @@ MARK = "🔔 להרשמה לערוץ"
 SITE = "https://r0542829332-code.github.io/omdim-social/"
 SPOTIFY = "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob"
 PL_TITLE = "עומדים על הרגליים – ספר שמע לשיווי משקל (כל המפגשים)"
-DAILY = int(os.environ.get("YT_DAILY", "40"))  # 40 פעולות × 50 יחידות = 2,000 מתוך 10,000 ביום, כדי להשאיר מקום להעלאות
+DAILY = int(os.environ.get("YT_DAILY", "40"))
+COMMENTS_DAILY = int(os.environ.get("YT_COMMENTS_DAILY", "6"))  # תגובות עם קישור: מעט ביום, בניסוחים שונים, כדי לא להיראות כספאם  # 40 פעולות × 50 יחידות = 2,000 מתוך 10,000 ביום, כדי להשאיר מקום להעלאות
 
 
 def block(vid):
@@ -74,6 +76,90 @@ def videos(tok, ids):
 def is_omdim(v):
     t = v["snippet"]["title"] + " " + v["snippet"].get("description", "")[:300]
     return "עומדים על הרגליים" in t or "עומדים על הרגלים" in t
+
+
+COMMENT_TEXTS = (
+    "📚 הספר המלא \"{book}\" זמין בחנות: {store}\n🎁 פרקים לדוגמה במתנה: {gift}",
+    "אהבתם את הקטע? את כל הספר \"{book}\" אפשר להשיג כאן: {store}\nופרקים לדוגמה בחינם: {gift}",
+    "🎧 רוצים להמשיך? הספר \"{book}\" – {store}\nמתנה למצטרפים (פרקים לדוגמה): {gift}",
+)
+BOOKS = {  # ספר: (קישור לחנות, דף המתנה)
+    "עומדים על הרגליים": ("https://www.bookpod.co.il/index.php/component/virtuemart/manufacturer/1279?Itemid=0", SITE + "subscribe/"),
+    "זכות, לא בושה": ("https://www.bookpod.co.il/index.php/component/virtuemart/manufacturer/1279?Itemid=0", SITE + "subscribe/"),
+    "רפואה בבית האדם": ("https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%91%D7%99%D7%AA-%D7%94%D7%90%D7%93%D7%9D-34565", SITE + "refua/"),
+}
+
+
+def book_info(text):
+    for b, (store, gift) in BOOKS.items():
+        if b in text:
+            return b, store, gift
+    for p in (ROOT / "books").glob("*/book.json"):
+        bj = json.loads(p.read_text(encoding="utf-8"))
+        if bj["title"] in text:
+            return bj["title"], bj.get("url") or BOOKS["עומדים על הרגליים"][0], SITE + p.parent.name + "/"
+    return None
+
+
+def improve_titles(tok, vs, st, budget):
+    """מוסיף ביטוי חיפוש לכותרות קיימות (פעם אחת לכל סרטון)."""
+    done_ids = set(st.get("seo_titled", []))
+    n = 0
+    for v in vs:
+        if budget <= 0:
+            break
+        sn = v["snippet"]
+        if v["id"] in done_ids or v["status"]["privacyStatus"] != "public":
+            continue
+        topic = seo.topic_for(sn["title"])
+        if not topic or topic in sn["title"]:
+            done_ids.add(v["id"]); continue
+        parts = [p.strip() for p in sn["title"].replace("#Shorts", "").split("|")]
+        shorts = "#Shorts" in sn["title"]
+        full = "ספר שמע מלא" in sn["title"]
+        head = parts[0]
+        book = next((b for b, _ in seo.TOPICS if b in sn["title"]), parts[-1].replace(" – ספר שמע מלא", ""))
+        new = seo.seo_title(head, book, shorts=shorts, full=full)
+        body = {"id": v["id"], "snippet": {"title": new, "categoryId": sn.get("categoryId", "22"),
+                                           "description": sn.get("description", ""), "tags": sn.get("tags", [])}}
+        if sn.get("defaultLanguage"):
+            body["snippet"]["defaultLanguage"] = sn["defaultLanguage"]
+        try:
+            req(API + "videos?part=snippet", body, method="PUT", tok=tok)
+            done_ids.add(v["id"]); n += 1; budget -= 1
+        except RuntimeError as e:
+            print("כותרת נכשלה:", v["id"], str(e)[:150])
+            if "quota" in str(e).lower():
+                break
+    st["seo_titled"] = sorted(done_ids)
+    print(f"כותרות שעודכנו היום: {n}")
+    return budget
+
+
+def add_comments(tok, vs, st):
+    """תגובה אחת של הערוץ עם קישור לספר ולמתנה, מתחת לסרטונים הנצפים קודם. נעיצה אפשרית רק ידנית ביוטיוב סטודיו."""
+    done_ids = set(st.get("commented", []))
+    n = 0
+    for v in vs:
+        if n >= COMMENTS_DAILY:
+            break
+        if v["id"] in done_ids or v["status"]["privacyStatus"] != "public":
+            continue
+        info = book_info(v["snippet"]["title"] + " " + v["snippet"].get("description", "")[:200])
+        if not info:
+            done_ids.add(v["id"]); continue
+        book, store, gift = info
+        text = COMMENT_TEXTS[len(done_ids) % len(COMMENT_TEXTS)].format(
+            book=book, store=store, gift=utm.tag(gift, "youtube", "comment"))
+        try:
+            req(API + "commentThreads?part=snippet", {"snippet": {"videoId": v["id"], "topLevelComment": {"snippet": {"textOriginal": text}}}}, tok=tok)
+            done_ids.add(v["id"]); n += 1
+        except RuntimeError as e:
+            print("תגובה נכשלה:", v["id"], str(e)[:150])
+            if "quota" in str(e).lower() or "forbidden" in str(e).lower():
+                break
+    st["commented"] = sorted(done_ids)
+    print(f"תגובות עם קישור היום: {n}")
 
 
 def main(mode):
@@ -139,6 +225,17 @@ def main(mode):
             if "quota" in str(e).lower():
                 break
     st["descriptions_left"] = len(todo) - done
+    # סדר לפי צפיות: הנצפים קודם
+    try:
+        stats = {}
+        for k in range(0, len(vs), 50):
+            j = req(API + "videos?part=statistics&id=" + ",".join(x["id"] for x in vs[k:k + 50]), tok=tok)
+            stats.update({i["id"]: int(i["statistics"].get("viewCount", 0)) for i in j.get("items", [])})
+        vs = sorted(vs, key=lambda x: -stats.get(x["id"], 0))
+    except RuntimeError as e:
+        print("מיון לפי צפיות נכשל:", str(e)[:120])
+    budget = improve_titles(tok, vs, st, budget)
+    add_comments(tok, vs, st)
     ST.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"עודכנו היום {done} תיאורים, נשארו {len(todo) - done}. ברשימת ההשמעה: {len(added)} פרקים.")
 

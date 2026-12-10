@@ -15,6 +15,7 @@
   python post.py publish  - מייצר ומפרסם
 """
 import polite  # פניות מנומסות – ראו polite.py
+import seo
 import html
 import json
 import os
@@ -534,7 +535,7 @@ def post_youtube(mp4, title, caption, full=False):
     tok = yt_access_token()
     t = strip_book(title)
     bn = book_name(title)
-    yt_title = f"{t} | {bn} – ספר שמע מלא" if full else f"{t} | {bn} #Shorts"
+    yt_title = seo.seo_title(t, bn, full=full)  # כולל ביטוי חיפוש (10.12.2026)
     meta = {"snippet": {"title": yt_title[:100],
                         "description": (caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
                         "defaultLanguage": "he", "tags": (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else NEWBOOKS[bn]["tags"] if bn in NEWBOOKS else ["רפואה בבית האדם", "בית בריא", "צ'יגונג", "ספר שמע"] if bn == REFUA else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
