@@ -15,6 +15,7 @@ A = Path(__file__).parent
 ROOT = A.parents[1]
 sys.path.insert(0, str(ROOT))
 import polite  # פניות מנומסות – ראו polite.py
+import books_info
 
 PLAN = A / "plan.json"
 STATUS = A / "status.json"
@@ -31,7 +32,8 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 CLOSING = ("המידע בספר נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי.\n\n"
            "אם הקטע הזה עזר לכם, אשמח שתדרגו את הפודקאסט בספוטיפיי או באפל פודקאסטס, "
-           "ותשתפו אותו עם מי שזה יכול לעזור לו. תודה, ונתראה בקטע הבא.")
+           "ותשתפו אותו עם מי שזה יכול לעזור לו. "
+           + books_info.recommend_sentence("refua") + " תודה, ונתראה בקטע הבא.")
 
 
 def load():

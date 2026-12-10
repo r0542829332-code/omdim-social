@@ -83,7 +83,9 @@ def cmd_prepare():
             continue  # אחרית דבר רק בסוף
         n = f"{len(st['parts']) + 1:02d}"
         TEXT.mkdir(parents=True, exist_ok=True)
-        (TEXT / f"{n}.txt").write_text(to_speech(t, body), encoding="utf-8")
+        sys.path.insert(0, str(ROOT))
+        import books_info
+        (TEXT / f"{n}.txt").write_text(to_speech(t, body).rstrip() + "\n\n" + books_info.recommend_sentence("zchut") + "\n", encoding="utf-8")
         st["parts"][n] = {"title": t, "status": "approved"}  # בלי שלב אישור: קטע ביום אוטומטי (ביקש רם 8.12.2026)
         save(st)
         print("הוכן חלק", n, ":", t); return

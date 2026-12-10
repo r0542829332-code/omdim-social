@@ -11,6 +11,7 @@ A = Path(__file__).parent / SLUG
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 import polite  # פניות מנומסות – ראו polite.py
+import books_info
 
 CFG = json.loads((A / "book.json").read_text(encoding="utf-8"))
 PLAN = A / "plan.json"
@@ -28,7 +29,8 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 CLOSING = (CFG["closing"] + "\n\n"
            "אם הקטע הזה מצא חן בעיניכם, אשמח שתדרגו את הפודקאסט בספוטיפיי או באפל פודקאסטס, "
-           "ותשתפו אותו עם מי שזה יכול לעזור לו. תודה, ונתראה בקטע הבא.")
+           "ותשתפו אותו עם מי שזה יכול לעזור לו. "
+           + books_info.recommend_sentence(SLUG) + " תודה, ונתראה בקטע הבא.")
 
 
 def load():

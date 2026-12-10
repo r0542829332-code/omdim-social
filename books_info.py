@@ -21,6 +21,10 @@ for p in sorted((ROOT / "books").glob("*/book.json")):
     BOOKS[p.parent.name] = {"name": j["title"], "about": j.get("about", ""), "store": j.get("url") or STORE,
                             "gift": HOME + p.parent.name + "/", "kind": j.get("kind", "")}
 
+SHORT = {"omdim": "על שיווי משקל והליכה בטוחה.", "refua": "על רפואה טבעית ואורח חיים בריא בבית.",
+         "nega": "מסע אישי אל שלום עם העור.", "mila": "על הכוח של מילים לשנות את הגוף והרגש.",
+         "zchut": "המדריך הפשוט לזכויות בסל שיקום.", "pensia": "רומן על היום שבו כולם יצאו לפנסיה."}
+
 # המלצה הדדית: לכל ספר – ספר קרוב בנושא
 NEXT = {"omdim": "refua", "refua": "nega", "nega": "mila", "mila": "omdim", "zchut": "omdim", "pensia": "mila"}
 
@@ -35,4 +39,4 @@ def recommend_sentence(slug):
     if not nxt or nxt not in BOOKS:
         return ""
     b = BOOKS[nxt]
-    return f"ואם אהבתם, נסו גם את ספר השמע \"{b['name']}\" – {b['about'].rstrip('.')}. הוא מחכה לכם באותו פודקאסט."
+    return f"ואם אהבתם, נסו גם את ספר השמע \"{b['name']}\", {SHORT.get(nxt, '')} הוא מחכה לכם באותו פודקאסט.".replace(",  ", ". ")
