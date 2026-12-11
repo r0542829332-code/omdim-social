@@ -1,10 +1,10 @@
 {
- "from": "2026-11-12",
- "to": "2026-12-10",
- "views": 1253,
- "minutes": 279,
- "subs_gained": 6,
- "avg_view_seconds": 42,
+ "from": "2026-11-13",
+ "to": "2026-12-11",
+ "views": 1342,
+ "minutes": 313,
+ "subs_gained": 7,
+ "avg_view_seconds": 43,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | עומדים על הרגליים #Shorts",
@@ -15,7 +15,7 @@
   {
    "title": "פרק 12: גמישות מחשבתית: להקשיב לגוף | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/q_0PBuGwCT4",
-   "views": 69,
+   "views": 70,
    "minutes": 5
   },
   {
@@ -27,7 +27,7 @@
   {
    "title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/O9WbZORpIio",
-   "views": 61,
+   "views": 62,
    "minutes": 8
   },
   {
@@ -40,23 +40,23 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1002
+   "views": 1050
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 98
+   "views": 113
   },
   {
    "source": "YT_SEARCH",
-   "views": 55
+   "views": 64
   },
   {
    "source": "SUBSCRIBER",
-   "views": 43
+   "views": 45
   },
   {
    "source": "YT_CHANNEL",
-   "views": 16
+   "views": 33
   },
   {
    "source": "EXT_URL",
@@ -64,7 +64,7 @@
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 10
+   "views": 11
   },
   {
    "source": "PLAYLIST",
