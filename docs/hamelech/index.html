@@ -67,7 +67,43 @@ body.lang-he .road .en{display:none}
 footer{text-align:center;font-size:.82rem;color:var(--muted);padding:20px 16px 40px;max-width:760px;margin:0 auto}
 footer a{color:var(--navy)}
 .buy{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border-radius:24px;padding:10px 18px;margin:8px 4px}
-@media(max-width:520px){.road{columns:1}header h1{font-size:2rem}}
+.tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:2px solid #e7dfcc;flex-wrap:wrap}
+.tabs button{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 12px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs button .en{display:inline;font-weight:400}
+body.lang-both .tabs button .en::before{content:" · "}
+.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+.panel[hidden]{display:none}
+.deck-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.deck-bar .btn{font-size:.92rem;padding:9px 12px}
+.deck-bar .btn.alt{background:var(--soft);color:var(--ink)}
+.deck-bar .btn[disabled]{opacity:.45;cursor:default}
+.deck-bar .btn .en{display:inline;color:inherit;font-size:.8em;opacity:.85}
+body.lang-both .deck-bar .btn .en::before{content:" · "}
+.modes{display:flex;gap:4px;background:#fff;border:1px solid #e7dfcc;border-radius:20px;padding:3px}
+.modes button{border:none;background:none;border-radius:16px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--muted)}
+.modes button .en{display:inline;font-size:.8em;color:inherit}
+body.lang-both .modes button .en::before{content:" · "}
+.modes button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pile{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.stack{width:64px;aspect-ratio:5/7;border-radius:8px;background:repeating-linear-gradient(45deg,var(--navy) 0 6px,#2d3870 6px 12px);border:2px solid var(--gold);box-shadow:3px 3px 0 #d9cfb6,6px 6px 0 #e7dfcc;display:grid;place-items:center;color:var(--gold2);font-family:'Frank Ruhl Libre',serif;font-weight:700}
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px;min-height:60px}
+.spread .empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:16px;border:2px dashed #e0d7c2;border-radius:14px}
+.slot{perspective:900px;text-align:center}
+.flip{position:relative;width:100%;aspect-ratio:5/7;border:none;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .55s;font:inherit}
+.flip.up{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(38,48,92,.18)}
+.flip .back{background:repeating-linear-gradient(45deg,var(--navy) 0 7px,#2d3870 7px 14px);border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-family:'Frank Ruhl Libre',serif;font-size:1.3rem;letter-spacing:.15em}
+.flip .front{transform:rotateY(180deg);background:#fff;border:1px solid #e7dfcc}
+.flip .front img{width:100%;height:100%;object-fit:contain;display:block}
+.slot .cap{font-size:.82rem;font-weight:700;margin-top:4px;min-height:1.2em}
+.slot .cap .en{text-align:center;font-weight:400;font-size:.75rem}
+.slot .acts{display:flex;gap:4px;justify-content:center;margin-top:4px;flex-wrap:wrap}
+.slot .acts button{font:inherit;font-size:.72rem;border:1px solid #d9d2c1;background:#fff;border-radius:12px;padding:3px 7px;cursor:pointer;color:var(--ink)}
+.slot .acts button .en{display:inline;font-size:1em;color:inherit}
+body.lang-both .slot .acts button .en::before{content:" · "}
+.note{font-size:.82rem;color:var(--muted);margin-top:14px;background:var(--soft);border-radius:10px;padding:8px 12px}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+@media(max-width:520px){.road{columns:1}header h1{font-size:2rem}.spread{grid-template-columns:repeat(3,1fr);gap:8px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{gtag("event",v,{transport_type:"beacon",link_url:h})}catch(_){}});</script>
@@ -93,7 +129,32 @@ footer a{color:var(--navy)}
     </div>
   </section>
 
-  <section id="library" aria-label="ספריית הקלפים">
+  <div class="tabs" role="tablist" aria-label="תפריט · Menu">
+    <button role="tab" id="tab-library" aria-controls="library" aria-selected="true"><span class="he">ספריית הקלפים</span><span class="en">Card Library</span></button>
+    <button role="tab" id="tab-deck" aria-controls="deck" aria-selected="false"><span class="he">החפיסה</span><span class="en">The Deck</span></button>
+  </div>
+
+  <section id="deck" class="panel" role="tabpanel" aria-labelledby="tab-deck" hidden>
+    <div class="pile">
+      <div class="stack" aria-hidden="true">ה·מ·ל·ך</div>
+      <div><b id="deckCount"></b><span class="he" style="font-size:.85rem;color:var(--muted)">מערבבים, שולפים, הופכים בנגיעה, ומחזירים לחפיסה.</span><span class="en" style="font-size:.85rem">Shuffle, draw, tap to flip, and return to the deck.</span></div>
+    </div>
+    <div class="deck-bar">
+      <div class="modes" role="group" aria-label="אופן השליפה · Draw mode">
+        <button data-mode="up" aria-pressed="true"><span class="he">גלוי</span><span class="en">Face up</span></button>
+        <button data-mode="down" aria-pressed="false"><span class="he">סמוי</span><span class="en">Face down</span></button>
+      </div>
+      <button class="btn" id="dShuffle"><span class="he">ערבוב</span><span class="en">Shuffle</span></button>
+      <button class="btn" id="dDraw1"><span class="he">שלוף קלף</span><span class="en">Draw 1</span></button>
+      <button class="btn" id="dDraw3"><span class="he">שלוף 3</span><span class="en">Draw 3</span></button>
+      <button class="btn alt" id="dFlipAll"><span class="he">הפוך הכול</span><span class="en">Flip all</span></button>
+      <button class="btn alt" id="dReturn"><span class="he">החזר הכול לחפיסה</span><span class="en">Return all</span></button>
+    </div>
+    <div class="spread" id="spread" aria-live="polite"></div>
+    <p class="note"><span class="he">כל קלף מתאר משהו חיובי. זה כלי לפתיחת שיחה ולתרגול הבעה, לא טיפול. אפשר תמיד לדלג על קלף. אם עולה משהו קשה: ער"ן 1201.</span><span class="en">Every card describes something positive. This is a tool for opening conversation and practicing expression, not therapy. You can always skip a card. If something difficult comes up in Israel: ERAN 1201.</span></p>
+  </section>
+
+  <section id="library" class="panel" role="tabpanel" aria-labelledby="tab-library">
     <div class="tools">
       <input id="q" type="search" placeholder="חיפוש לפי שם או מספר · Search by name or number" aria-label="חיפוש קלף">
       <span class="count" id="count"></span>
@@ -131,8 +192,8 @@ footer a{color:var(--navy)}
 
 <script>
 const ROAD=[
-["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר ולחפיסה","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"]];
-const DONE=[1];
+["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר ולחפיסה","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"],["קישורים לכל האפליקציות","Links to all apps"]];
+const DONE=[1,2,26];
 const COLORS={s:'var(--he)',m:'var(--mem)',l:'var(--lev)',k:'var(--kaf)',sh:'var(--gold)'};
 const LBL={s:['ה — הרוח','Spirit'],m:['מ — מחשבות','Thoughts'],l:['ל — לב, רגשות','Heart & feelings'],k:['ך — עשייה','Action'],sh:['ש — שיתוף','Sharing']};
 let CARDS=[],shown=[],cur=0;
@@ -166,7 +227,50 @@ $('#close').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
 document.addEventListener('keydown',e=>{if(!$('#dlg').open)return;if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
 $('#q').addEventListener('input',render);
-fetch('cards.json').then(r=>r.json()).then(d=>{CARDS=d;render()}).catch(()=>{$('#grid').innerHTML='<p>לא הצלחנו לטעון את הקלפים. Could not load the cards.</p>'});
+/* ===== Tabs ===== */
+function showTab(id){document.querySelectorAll('.tabs [role=tab]').forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on});store('hm_tab',id)}
+document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.onclick=()=>showTab(t.getAttribute('aria-controls')));
+/* ===== Deck engine (function 2) – shared by all games =====
+   Deck.reset(), Deck.shuffle(), Deck.draw(n,faceUp) -> [{id,up}], Deck.flip(i), Deck.back(i), Deck.backAll(), Deck.left() */
+const Deck={pile:[],table:[],
+  reset(){this.pile=CARDS.map(c=>c.id);this.table=[];this.shuffle()},
+  shuffle(){const a=this.pile;for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}},
+  draw(n,up){const out=[];for(let i=0;i<n&&this.pile.length;i++){const o={id:this.pile.pop(),up:!!up};this.table.push(o);out.push(o)}this.save();return out},
+  flip(i){if(this.table[i])this.table[i].up=!this.table[i].up;this.save()},
+  back(i){const o=this.table.splice(i,1)[0];if(o){this.pile.unshift(o.id)}this.save()},
+  swap(i){const o=this.table[i];if(!o||!this.pile.length)return;this.pile.unshift(o.id);this.table[i]={id:this.pile.pop(),up:o.up};this.save()},
+  backAll(){this.table.forEach(o=>this.pile.push(o.id));this.table=[];this.shuffle();this.save()},
+  left(){return this.pile.length},
+  save(){store('hm_deck',JSON.stringify({p:this.pile,t:this.table}))},
+  load(){try{const d=JSON.parse(store('hm_deck')||'null');const ids=new Set(CARDS.map(c=>c.id));if(d&&Array.isArray(d.p)&&Array.isArray(d.t)&&d.p.length+d.t.length===CARDS.length&&d.p.concat(d.t.map(o=>o.id)).every(x=>ids.has(x))){this.pile=d.p;this.table=d.t;return}}catch(e){}this.reset()}
+};
+let drawUp=true;
+const byId=id=>CARDS.find(c=>c.id===id);
+function drawDeck(animIdx){
+  $('#deckCount').innerHTML=`<span class="he">${Deck.left()} קלפים בחפיסה · ${Deck.table.length} על השולחן</span><span class="en">${Deck.left()} in the deck · ${Deck.table.length} on the table</span>`;
+  $('#spread').innerHTML=Deck.table.length?Deck.table.map((o,i)=>{const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!(animIdx&&animIdx.includes(i))?'up':''}" data-i="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t)+' · הפוך · Flip':'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="img/${String(o.id).padStart(2,'0')}.jpg" alt=""></div></button><div class="cap">${o.up?`<span class="he">${esc(c.he.t)}</span><span class="en">${esc(c.en.t)}</span>`:'<span class="he">?</span><span class="en">?</span>'}</div><div class="acts">${o.up?`<button data-act="open" data-i="${i}"><span class="he">פרטים</span><span class="en">Details</span></button>`:''}<button data-act="skip" data-i="${i}"><span class="he">דלג על הקלף</span><span class="en">Skip this card</span></button><button data-act="back" data-i="${i}"><span class="he">החזר</span><span class="en">Return</span></button></div></div>`}).join(''):`<div class="empty"><span class="he">השולחן ריק. בחרו גלוי או סמוי ולחצו "שלוף קלף".</span><span class="en">The table is empty. Choose face up or face down and press "Draw 1".</span></div>`;
+  if(animIdx&&animIdx.length)requestAnimationFrame(()=>requestAnimationFrame(()=>animIdx.forEach(i=>{const b=document.querySelector(`.flip[data-i="${i}"]`);if(b)b.classList.add('up')})));
+  $('#dDraw1').disabled=$('#dDraw3').disabled=!Deck.left();
+  $('#dShuffle').disabled=!Deck.left();
+}
+function doDraw(n){const start=Deck.table.length;const got=Deck.draw(n,drawUp);drawDeck(drawUp?got.map((_,k)=>start+k):[])}
+$('#spread').addEventListener('click',e=>{
+  const f=e.target.closest('.flip');
+  if(f){const i=+f.dataset.i;const wasUp=Deck.table[i].up;Deck.flip(i);drawDeck(wasUp?[]:[i]);if(wasUp){/* animate face-down */const b=document.querySelector(`.flip[data-i="${i}"]`);if(b){b.classList.add('up');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('up')))}}return}
+  const a=e.target.closest('[data-act]');if(!a)return;const i=+a.dataset.i;
+  if(a.dataset.act==='back'){Deck.back(i);drawDeck()}
+  else if(a.dataset.act==='skip'){const up=Deck.table[i].up;Deck.swap(i);drawDeck(up?[i]:[])}
+  else if(a.dataset.act==='open'){const id=Deck.table[i].id;$('#q').value='';render();open(shown.findIndex(c=>c.id===id))}
+});
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{drawUp=b.dataset.mode==='up';document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#dShuffle').onclick=()=>{Deck.shuffle();Deck.save();drawDeck()};
+$('#dDraw1').onclick=()=>doDraw(1);
+$('#dDraw3').onclick=()=>doDraw(3);
+$('#dFlipAll').onclick=()=>{const anyDown=Deck.table.some(o=>!o.up);const idx=[];Deck.table.forEach((o,i)=>{if(anyDown&&!o.up)idx.push(i);o.up=anyDown});Deck.save();drawDeck(idx)};
+$('#dReturn').onclick=()=>{Deck.backAll();drawDeck()};
+showTab(store('hm_tab')==='deck'?'deck':'library');
+fetch('cards.json').then(r=>r.json()).then(d=>{CARDS=d;render();Deck.load();drawDeck()}).catch(()=>{$('#grid').innerHTML='<p>לא הצלחנו לטעון את הקלפים. Could not load the cards.</p>'});
 </script>
+<script src="../apps.js" defer></script>
 </body>
 </html>
