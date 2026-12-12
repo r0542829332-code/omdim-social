@@ -1,0 +1,35 @@
+[
+{"n":1,"day":3,"he":"הבעה","en":"Expression","dh":"שולפים קלף אחד ועונים על ארבע שאלות.","de":"Draw one card and answer four questions.","v":[
+ {"he":"הבעה","en":"Expression","steps":[
+  {"type":"say","he":"קחו נשימה. אין כאן תשובה נכונה או לא נכונה. כל קלף מתאר משהו חיובי.","en":"Take a breath. There is no right or wrong answer here. Every card describes something positive."},
+  {"type":"draw","n":1,"up":true,"he":"זה הקלף שלכם. הסתכלו על התמונה רגע.","en":"This is your card. Look at the picture for a moment."},
+  {"type":"ask","he":"ענו בקול או בלב:","en":"Answer aloud or to yourself:","q":[["מה הוא עושה?","What is he doing?"],["מה הוא חושב?","What is he thinking?"],["מה הוא מרגיש?","What is he feeling?"],["מתמודד או נמנע?","Facing it or avoiding it?"]]}
+ ]}]},
+{"n":2,"day":4,"he":"חיבור","en":"Connection","dh":"שני קלפים והקשר ביניהם לחיים שלכם.","de":"Two cards and how they connect to your life."},
+{"n":3,"day":5,"he":"סיפור","en":"Story","dh":"שלושה קלפים: עבר, הווה ועתיד.","de":"Three cards: past, present and future."},
+{"n":4,"day":8,"he":"מצפן","en":"Compass","dh":"איך לפעול נכון עם אדם מסוים.","de":"How to act well with a certain person."},
+{"n":5,"day":16,"he":"סדר","en":"Order","dh":"מסדרים קלפים בקבוצות לפי נושא.","de":"Sort cards into groups by theme."},
+{"n":6,"day":3,"he":"היכרות","en":"Getting to Know","dh":"בוחרים קלף ומספרים איך הוא קשור לחיים.","de":"Choose a card and tell how it connects to your life.","v":[
+ {"he":"בחירה גלויה","en":"Open choice","steps":[
+  {"type":"say","he":"כל הקלפים פרושים כלפי מעלה. הסתכלו עליהם בנחת.","en":"All the cards are spread face up. Look at them calmly."},
+  {"type":"choose","up":true,"he":"בחרו קלף אחד שמושך אתכם.","en":"Choose one card that draws you."},
+  {"type":"ask","he":"ספרו:","en":"Tell:","q":[["איך הקלף הזה קשור לחיים שלי?","How is this card connected to my life?"],["מה גרם לי לבחור דווקא בו?","What made me choose this one?"]]}
+ ]},
+ {"he":"בחירה סמויה","en":"Hidden choice","steps":[
+  {"type":"say","he":"הקלפים הפוכים. לא רואים את התמונות. כל קלף מתאר משהו חיובי.","en":"The cards are face down. The pictures are hidden. Every card describes something positive."},
+  {"type":"choose","up":false,"he":"בחרו קלף אחד בלי לראות. נגיעה תהפוך אותו.","en":"Choose one card without looking. A tap will flip it."},
+  {"type":"ask","he":"ספרו:","en":"Tell:","q":[["איך הקלף הזה קשור לחיים שלי?","How is this card connected to my life?"],["מה הפתיע אותי כשהקלף התגלה?","What surprised me when the card was revealed?"]]}
+ ]}]},
+{"n":7,"day":16,"he":"טובים ורעים","en":"Pleasant & Less Pleasant","dh":"אין קלף רע, יש קלפים שמעלים חוויה פחות נעימה.","de":"No card is bad; some bring up a less pleasant feeling."},
+{"n":8,"day":16,"he":"זימון","en":"Invitation","dh":"בוחרים קלף ומספרים מה מזמינים לחיים.","de":"Choose a card and tell what you invite into your life."},
+{"n":9,"day":17,"he":"הפגם","en":"The Flaw","dh":"מחפשים פגם בקלף, עם נקודות.","de":"Look for a flaw in the card, with points."},
+{"n":10,"day":16,"he":"השרשרת","en":"The Chain","dh":"סיפור משותף בסבב, קלף אחרי קלף.","de":"A shared story in a circle, card after card."},
+{"n":11,"day":18,"he":"המראה","en":"The Mirror","dh":"איך אני רואה את עצמי, ואיך האחר רואה אותי.","de":"How I see myself, and how the other sees me."},
+{"n":12,"day":8,"he":"ציר החיים","en":"Life Line","dh":"5–7 קלפים על ציר מ\"היה\" עד \"יהיה\".","de":"5–7 cards on a line from \"was\" to \"will be\"."},
+{"n":13,"day":20,"he":"מכירת הערכים","en":"Values Exchange","dh":"קבוצה מציעה תמיכה לכל משתתף.","de":"A group offers support to each participant."},
+{"n":14,"day":18,"he":"ההתאמה הזוגית","en":"Couple Match","dh":"שני בני זוג חושפים צורך בו-זמנית.","de":"Two partners reveal a need at the same time."},
+{"n":15,"day":20,"he":"הקערה המשותפת","en":"The Shared Bowl","dh":"שולפים קלף כשהשיחה נתקעת.","de":"Draw a card when the conversation gets stuck."},
+{"n":16,"day":10,"he":"מכתב לעצמי","en":"Letter to Myself","dh":"שלושה קלפים הופכים למכתב קצר.","de":"Three cards become a short letter."},
+{"n":17,"day":20,"he":"סבב המשפחה","en":"Family Round","dh":"כל אחד בוחר חוזקה שהוא רואה באחר.","de":"Each one chooses a strength they see in another."},
+{"n":18,"day":7,"he":"קלף היום","en":"Card of the Day","dh":"קלף אחד ליום ושאלה אחת.","de":"One card a day and one question."}
+]
