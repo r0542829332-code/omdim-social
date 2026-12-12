@@ -1,10 +1,10 @@
 {
- "from": "2026-11-13",
- "to": "2026-12-11",
- "views": 1342,
- "minutes": 313,
+ "from": "2026-11-14",
+ "to": "2026-12-12",
+ "views": 1399,
+ "minutes": 325,
  "subs_gained": 7,
- "avg_view_seconds": 43,
+ "avg_view_seconds": 42,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | עומדים על הרגליים #Shorts",
@@ -40,19 +40,19 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1050
+   "views": 1088
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 113
+   "views": 127
   },
   {
    "source": "YT_SEARCH",
-   "views": 64
+   "views": 67
   },
   {
    "source": "SUBSCRIBER",
-   "views": 45
+   "views": 46
   },
   {
    "source": "YT_CHANNEL",
@@ -64,7 +64,7 @@
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 11
+   "views": 12
   },
   {
    "source": "PLAYLIST",
