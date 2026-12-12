@@ -197,7 +197,7 @@ def main(mode):
     om_sorted = sorted(om, key=lambda v: v["snippet"].get("publishedAt", ""))
     pl_floor = budget - 15  # עד 15 הוספות לרשימת ההשמעה ביום, כדי שיישאר תקציב לתיאורים ולכותרות (12.12.2026)
     for v in om_sorted:
-        if budget <= max(pl_floor, 0):
+        if budget <= max(pl_floor + 8, 0):  # עד 7 לרשימת עומדים, השאר לרשימות של שאר הספרים
             break
         if v["id"] in added or v["status"]["privacyStatus"] != "public":
             continue
@@ -209,6 +209,42 @@ def main(mode):
             if "quota" in str(e).lower():
                 budget = 0
     st["in_playlist"] = sorted(added)
+    # רשימת השמעה לכל ספר נוסף (ביקש רם 12.12.2026): סרטוני הקטעים המלאים, לפי סדר הפרסום, באותו תקציב יומי
+    import books_info
+    pls = st.setdefault("playlists", {})
+    inpl = st.setdefault("in_playlists", {})
+    for slug in ("refua", "zchut", "nega", "mila", "pensia"):
+        if budget <= max(pl_floor, 0):
+            break
+        bk = books_info.get(slug)
+        mine = [v for v in vs if v["snippet"]["title"].startswith(bk["name"]) or f"| {bk['name']}" in v["snippet"]["title"]]
+        full = [v for v in mine if "#Shorts" not in v["snippet"]["title"]] or mine
+        full = [v for v in sorted(full, key=lambda v: v["snippet"].get("publishedAt", "")) if v["status"]["privacyStatus"] == "public"]
+        if not full:
+            continue
+        if slug not in pls:
+            try:
+                pls[slug] = req(API + "playlists?part=snippet,status", {"snippet": {"title": f"{bk['name']} – ספר שמע מלא לפי הסדר",
+                                "description": f"כל הקטעים של ספר השמע \"{bk['name']}\" מאת רם שמריהו מנשה, לפי הסדר. {bk['about']} הספר המודפס: {bk['store']}"},
+                                "status": {"privacyStatus": "public"}}, tok=tok)["id"]
+                budget -= 1
+            except RuntimeError as e:
+                print("יצירת רשימה נכשלה:", slug, str(e)[:150]); break
+        have = set(inpl.get(slug, []))
+        for v in full:
+            if budget <= max(pl_floor, 0):
+                break
+            if v["id"] in have:
+                continue
+            try:
+                req(API + "playlistItems?part=snippet", {"snippet": {"playlistId": pls[slug], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}, tok=tok)
+                have.add(v["id"]); budget -= 1
+            except RuntimeError as e:
+                print("רשימה נכשל:", slug, v["id"], str(e)[:150])
+                if "quota" in str(e).lower():
+                    budget = 0
+        inpl[slug] = sorted(have)
+    print("רשימות לפי ספר:", {k: len(v) for k, v in inpl.items()})
     done = 0
     title_share = min(10, budget // 2)  # עד 10 עדכוני כותרת ביום עם ביטויי חיפוש (12.12.2026)
     for v in todo:
