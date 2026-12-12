@@ -195,8 +195,9 @@ def main(mode):
         st["playlist"] = pl; budget -= 1
     added = set(st.get("in_playlist", []))
     om_sorted = sorted(om, key=lambda v: v["snippet"].get("publishedAt", ""))
+    pl_floor = budget - 15  # עד 15 הוספות לרשימת ההשמעה ביום, כדי שיישאר תקציב לתיאורים ולכותרות (12.12.2026)
     for v in om_sorted:
-        if budget <= 0:
+        if budget <= max(pl_floor, 0):
             break
         if v["id"] in added or v["status"]["privacyStatus"] != "public":
             continue
@@ -209,7 +210,7 @@ def main(mode):
                 budget = 0
     st["in_playlist"] = sorted(added)
     done = 0
-    title_share = min(15, budget // 3)  # שליש מהתקציב היומי שמור לכותרות עם ביטויי חיפוש (12.12.2026)
+    title_share = min(10, budget // 2)  # עד 10 עדכוני כותרת ביום עם ביטויי חיפוש (12.12.2026)
     for v in todo:
         if budget <= title_share:
             break
