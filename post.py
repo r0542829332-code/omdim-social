@@ -582,10 +582,11 @@ def main():
     # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
     import datetime as _dt
     _today = (_dt.datetime.utcnow() + _dt.timedelta(hours=2)).date().isoformat()
-    if mode == "publish" and state.get("last_post_date") == _today:
+    _extra = bool(os.environ.get("PRIORITY_BOOK", "").strip())  # בקשה מפורשת של רם לפרסום מיידי: לא נחסם ולא חוסם את הפוסט הרגיל
+    if mode == "publish" and state.get("last_post_date") == _today and not _extra:
         log("כבר פורסם פוסט היום - מדלג")
         todo = []
-    elif mode == "publish" and todo:
+    elif mode == "publish" and todo and not _extra:
         state["last_post_date"] = _today
     if not todo:
         log("אין פרקים חדשים לסרטונים קצרים")
