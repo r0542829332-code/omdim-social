@@ -9,7 +9,7 @@
   python content_post.py make     - רק מכין את התמונה והכיתוב לתיקייה out/ (בדיקה)
   python content_post.py publish  - מכין ומפרסם
 """
-import json
+import json, time
 import utm
 import sys
 from pathlib import Path
@@ -36,7 +36,10 @@ def font(size, weight):
 
 def card(p, path):
     W, H = 1080, 1350
-    cover = Image.open(ROOT / "cover.jpg").convert("RGB")
+    covers = {"nega/": ROOT / "books/nega/cover.jpg", "mila/": ROOT / "books/mila/cover.jpg",
+              "pensia/": ROOT / "books/pensia/cover.jpg", "refua/": ROOT / "refua/cover.jpg"}
+    cov = next((c for k, c in covers.items() if p.get("link", "").endswith(k) and c.exists()), ROOT / "cover.jpg")
+    cover = Image.open(cov).convert("RGB")
     if p["type"] == "product":  # רקע ירוק רך לפוסטי איכות חיים, בלי לוגו
         bg = Image.new("RGB", (W, H), (46, 107, 79))
         top = Image.new("RGB", (W, H), (178, 211, 168))
@@ -49,7 +52,7 @@ def card(p, path):
         bg = bg.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.55))
         fg = cover.resize((520, 520))
         bg.paste(fg, ((W - 520) // 2, 700))
-        kicker, foot = "ספר שמע · עומדים על הרגליים", "רם שמריהו מנשה · האזנה חינם"
+        kicker, foot = p.get("kicker", "ספר שמע · עומדים על הרגליים"), "רם שמריהו מנשה · האזנה חינם"
     d = ImageDraw.Draw(bg)
 
     def center(text, f, y, fill):
@@ -76,6 +79,10 @@ def caption(p, network):
         routine = ("🌿 אצלי זה חלק משגרת בוקר: 15 דקות תרגול, ואחר כך רגע של טיפוח. "
                    + (f"7 תרגילי הבוקר בחינם: {utm.tag(HOME + 'subscribe/', network, 'product')}" if network == "facebook" else "7 תרגילי הבוקר בחינם – הקישור בפרופיל"))
         return f"{p['text']}\n\n{routine}\n\n{PRODUCT_TAGS}"
+    if p.get("link"):  # פוסט של ספר אחר או פוסט עונתי עם קישור משלו (12.12.2026)
+        link = (f"🎧 {p.get('cta', 'להאזנה חינם ולפרקים לדוגמה במתנה')}: {utm.tag(p['link'], network, 'content')}" if network == "facebook"
+                else f"🎧 {p.get('cta', 'להאזנה חינם ולפרקים לדוגמה במתנה')} – הקישור בפרופיל")
+        return f"{p['text']}\n\n{link}\n{p.get('disclaimer', DISCLAIMER)}\n\n{p.get('tags', BASE_TAGS)}".strip()
     if network == "facebook":
         link = (f"🌱 אתגר 21 יום – תרגיל קצר כל יום, בחינם: {utm.tag(HOME + 'challenge/', 'facebook', 'content')}" if alt else
                 f"🎁 7 תרגילי בוקר לשיווי משקל (PDF חינם): {utm.tag(HOME + 'subscribe/', 'facebook', 'content')}")
@@ -90,7 +97,16 @@ def main():
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
     state = post.load_state()
     done = {n: set(state.get(f"content_{n}", [])) for n in ("facebook", "instagram")}
-    nxt = next((i for i in range(len(queue)) if i not in done["facebook"] or i not in done["instagram"]), None)
+    today = time.strftime("%Y-%m-%d")
+
+    def pending(i):
+        return i not in done["facebook"] or i not in done["instagram"]
+
+    def in_season(q):  # פוסט עונתי: רק בין "from" ל-"until"
+        return q.get("from", "0000") <= today <= q.get("until", "9999")
+    nxt = next((i for i in range(len(queue)) if pending(i) and "from" in queue[i] and in_season(queue[i])), None)
+    if nxt is None:
+        nxt = next((i for i in range(len(queue)) if pending(i) and "from" not in queue[i]), None)
     if nxt is None:
         print("כל 30 הפוסטים כבר פורסמו")
         return
