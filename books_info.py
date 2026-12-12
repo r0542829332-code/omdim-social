@@ -23,10 +23,11 @@ for p in sorted((ROOT / "books").glob("*/book.json")):
 
 SHORT = {"omdim": "על שיווי משקל והליכה בטוחה.", "refua": "על רפואה טבעית ואורח חיים בריא בבית.",
          "nega": "מסע אישי אל שלום עם העור.", "mila": "על הכוח של מילים לשנות את הגוף והרגש.",
-         "zchut": "המדריך הפשוט לזכויות בסל שיקום.", "pensia": "רומן על היום שבו כולם יצאו לפנסיה."}
+         "zchut": "המדריך הפשוט לזכויות בסל שיקום.", "pensia": "רומן על היום שבו כולם יצאו לפנסיה.",
+         "chotam": "רומן על בינה מלאכותית ועל מה שהופך אותנו לבני אדם."}
 
 # המלצה הדדית: לכל ספר – ספר קרוב בנושא
-NEXT = {"omdim": "refua", "refua": "nega", "nega": "mila", "mila": "omdim", "zchut": "omdim", "pensia": "mila"}
+NEXT = {"omdim": "refua", "refua": "nega", "nega": "mila", "mila": "omdim", "zchut": "omdim", "pensia": "chotam", "chotam": "pensia"}
 
 
 def get(slug):

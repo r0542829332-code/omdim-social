@@ -166,6 +166,11 @@ def daily_pick(todo, n):
     """לפי סדר ההקראה המעגלית (ביקש רם 8.12.2026): הקטעים של הספרים שמוקלטים עכשיו
     ("רפואה בבית האדם", "זכות, לא בושה" ובהמשך ספר שלישי) מתפרסמים בסדר שבו הוקלטו.
     מקום פנוי הולך ל"עומדים על הרגליים"."""
+    pri = tuple(x.strip() for x in os.environ.get("PRIORITY_BOOK", "").split(",") if x.strip())
+    if pri:  # הפעלה ידנית לספר מסוים (למשל פרק חדש של "החותם האנושי", 12.12.2026)
+        first = [e for e in todo if e["title"].startswith(pri)]
+        if first:
+            return first[:n]
     new = [e for e in todo if e["title"].startswith(ROTATION)]
     oo = [e for e in todo if not e["title"].startswith(ROTATION)]
     return (new + oo)[:n]
@@ -180,7 +185,7 @@ def caption_for(ep):
     for bt, c in NEWBOOKS.items():  # הספרים שנוספו 9.12.2026 - כיתוב קבוע, בלי Gemini
         if ep["title"].startswith(bt):
             return (f"🎧 קטע חדש בספר השמע \"{bt}\" – {c['about']}\n"
-                    f"{strip_book(ep['title'])}\n\n🎧 להאזנה בספוטיפיי: {link}\n📖 הספר המודפס: {c['url']}\n\n"
+                    f"{strip_book(ep['title'])}\n\n🎧 להאזנה בספוטיפיי: {link}\n{c.get('store_label', '📖 הספר המודפס')}: {c['url']}\n\n"
                     f"{c['closing']}\n\n{c['hashtags']}")
     if ep["title"].startswith(REFUA):  # "רפואה בבית האדם" - כיתוב קבוע, בלי Gemini
         return (f"🎧 קטע חדש בספר השמע \"רפואה בבית האדם\" – איך הבית משפיע על הבריאות, ומה אפשר לתקן בבית ובגוף\n"

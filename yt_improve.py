@@ -213,7 +213,7 @@ def main(mode):
     import books_info
     pls = st.setdefault("playlists", {})
     inpl = st.setdefault("in_playlists", {})
-    for slug in ("refua", "zchut", "nega", "mila", "pensia"):
+    for slug in ("chotam", "refua", "zchut", "nega", "mila", "pensia"):
         if budget <= max(pl_floor, 0):
             break
         bk = books_info.get(slug)
