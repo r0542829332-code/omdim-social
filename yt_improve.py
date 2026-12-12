@@ -209,8 +209,9 @@ def main(mode):
                 budget = 0
     st["in_playlist"] = sorted(added)
     done = 0
+    title_share = min(15, budget // 3)  # שליש מהתקציב היומי שמור לכותרות עם ביטויי חיפוש (12.12.2026)
     for v in todo:
-        if budget <= 0:
+        if budget <= title_share:
             break
         sn = v["snippet"]
         body = {"id": v["id"], "snippet": {"title": sn["title"], "categoryId": sn.get("categoryId", "22"),

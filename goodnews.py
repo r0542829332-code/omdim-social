@@ -34,7 +34,16 @@ def gemini(prompt, search=True):
                 links = [g["web"]["uri"] for g in c.get("groundingMetadata", {}).get("groundingChunks", []) if "web" in g]
                 return txt, links
             except Exception as e:
-                print(f"Gemini ({model}) נכשל:", str(e)[:200], flush=True)
+                detail = ""
+                if hasattr(e, "read"):
+                    try:
+                        detail = e.read().decode("utf-8", "ignore")[:400]
+                    except Exception:
+                        pass
+                print(f"Gemini ({model}) נכשל:", str(e)[:200], detail, flush=True)
+                if "429" in str(e) and "PerDay" not in detail and attempt == 0:
+                    time.sleep(65)  # מגבלה לדקה – מחכים דקה פעם אחת ומנסים שוב
+                    continue
                 if "429" in str(e):
                     break  # המכסה נגמרה - לא מציפים את השירות בניסיונות חוזרים, עוברים למודל הבא
                 time.sleep(45 * (attempt + 1))  # עומס רגעי - מחכים יותר בכל ניסיון
