@@ -10,7 +10,8 @@
 תמלול אוטומטי עלול לכלול טעויות, וזה כתוב גם בדפי התמלול.
 """
 import polite
-import books_info  # פניות מנומסות – ראו polite.py
+import books_info
+import urllib.parse  # פניות מנומסות – ראו polite.py
 import html
 import json
 import os
@@ -150,7 +151,8 @@ def cmd_index():
                 f"<p class=\"note\">מתוך ספר השמע \"{e(bk['name'])}\" מאת רם שמריהו מנשה – {e(bk['about'])}</p>"
                 f"<audio controls preload=\"none\" src=\"{e(it['audio'])}\"></audio>"
                 f"<p><a href=\"https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\">🎧 להאזנה בספוטיפיי</a> · "
-                f"<a href=\"{e(bk['store'])}\">📚 הספר המלא בבוקפוד</a> · <a href=\"{e(bk['gift'])}\">🎁 פרקים לדוגמה במתנה</a></p>{extra}"
+                f"<a href=\"{e(bk['store'])}\">📚 הספר המלא בבוקפוד</a> · <a href=\"{e(bk['gift'])}\">🎁 פרקים לדוגמה במתנה</a> · "
+                f"<a href=\"https://wa.me/?text={urllib.parse.quote(it['title'] + ' – ' + bk['name'] + ' 🎧 ' + HOME + 'transcripts/' + name + '?utm_source=whatsapp&utm_medium=share')}\" target=\"_blank\" rel=\"noopener\">💬 שלחו לחבר בוואטסאפ</a></p>{extra}"
                 f"<h2>תמלול הפרק</h2><p class=\"note\">התמלול נעשה אוטומטית ועלול לכלול טעויות.</p>{paras}"
                 f"<p><a href=\"index.html\">לכל הפרקים</a></p>")
         (OUT / name).write_text(PAGE.format(title=e(f"{it['title']} | {bk['name']} – ספר שמע"),

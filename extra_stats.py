@@ -146,7 +146,8 @@ def youtube():
 
 # ---------- אתר ובלוגים (Google Analytics) ----------
 CLICK_EVENTS = {"forever_click": "forever_clicks_7d", "bookpod_click": "bookpod_clicks_7d", "buy_click": "bookpod_clicks_7d",
-                "newsletter_signup": "signups_7d", "gift_download": "gift_downloads_7d"}
+                "newsletter_signup": "signups_7d", "gift_download": "gift_downloads_7d",
+                "whatsapp_share": "wa_shares_7d", "feedback_click": "feedback_clicks_7d"}
 # דפי האתר לפי שם (ביקש רם 10.12.2026: אנליטיקה לכל הדפים החדשים)
 PAGES = (("/refua/", "רפואה בבית האדם"), ("/nega/", "נגע בעור"), ("/mila/", "מילה שבונה"), ("/pensia/", "היום שבו כולם יצאו לפנסיה"),
          ("/subscribe/", "הרשמה לניוזלטר"), ("/meser/", "מסר השעה"), ("/zchut/", "זכות, לא בושה"), ("/hamelech/", "המלך"),
