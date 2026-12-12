@@ -238,7 +238,7 @@ def cmd_add():
                 "pubDate": email.utils.formatdate(time.time() + len(added), usegmt=True),
                 "audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size,
                 "duration": duration_of(dst), "image": image,
-                "episodeType": "full"})
+                "episodeType": m.get("episodeType", "full")})
             have.add(guid); added.append(m["title"])
             continue
         guid = m.get("guid") or str(uuid.uuid5(uuid.NAMESPACE_URL, f"omdim/{m['section']}/{m.get('part', 0)}"))

@@ -101,6 +101,13 @@ def cmd_prepare():
     st = load()
     if any(v["status"] == "ready" for v in st["parts"].values()):
         print("יש קטע שמחכה להקראה - לא מכינים חדש"); return
+    intro_f = A / "intro.txt"
+    if "00" not in st["parts"] and intro_f.exists():  # קטע היכרות לפני הקטעים (ביקש רם 12.12.2026)
+        TEXT.mkdir(parents=True, exist_ok=True)
+        (TEXT / "00.txt").write_text(intro_f.read_text(encoding="utf-8").strip() + "\n", encoding="utf-8")
+        st["parts"]["00"] = {"title": "היכרות: על מה הספר ולמי הוא מתאים", "status": "ready", "trailer": True}
+        save(st)
+        print("הוכן קטע היכרות"); return
     for seg in plan():
         if seg["n"] in st["parts"]:
             continue
@@ -179,7 +186,7 @@ def cmd_tts():
             f"<p>{html.escape(CFG['closing'])}</p>")
     inc = ROOT / "incoming"; inc.mkdir(exist_ok=True)
     shutil.copy(out, inc / f"{SLUG}_{n}.mp3")
-    (inc / f"{SLUG}_{n}.json").write_text(json.dumps({"book": SLUG, "n": int(n), "title": ep_title, "description": desc},
+    (inc / f"{SLUG}_{n}.json").write_text(json.dumps({"book": SLUG, "n": int(n), "title": ep_title, "description": desc, "episodeType": "trailer" if n == "00" else "full"},
                                                      ensure_ascii=False), encoding="utf-8")
     st["parts"][n]["status"] = "done"
     st["parts"][n]["done_at"] = time.strftime("%Y-%m-%d")
