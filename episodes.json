@@ -1539,6 +1539,34 @@
    "duration": "00:04:24",
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
    "episodeType": "full"
+  },
+  {
+   "guid": "2a356d55-c4ea-5e7d-b6df-788cedd43c7f",
+   "title": "החותם האנושי – פרק 1: המלאכים החדשים",
+   "description": "<p>פרק 1: המלאכים החדשים – מתוך ספר השמע \"החותם האנושי\", רומן מאת רם שמריהו מנשה. רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם.</p><p>כל הספרים של רם שמריהו מנשה בחנות: <a href=\"https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94\">bookpod.co.il</a></p><p>⭐ אם הפרק מצא חן בעיניכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p><p>כל הדמויות והאירועים בספר בדויים. הקריינות נוצרה בקולות סינתטיים.</p>",
+   "season": 8,
+   "episode": 1,
+   "book": "chotam",
+   "pubDate": "Sat, 12 Dec 2026 21:33:54 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_01.mp3",
+   "length": 11879594,
+   "duration": "00:16:29",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg",
+   "episodeType": "full"
+  },
+  {
+   "guid": "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
+   "title": "החותם האנושי – פרק 2: הפרישה של נועה",
+   "description": "<p>פרק 2: הפרישה של נועה – מתוך ספר השמע \"החותם האנושי\", רומן מאת רם שמריהו מנשה. רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם.</p><p>כל הספרים של רם שמריהו מנשה בחנות: <a href=\"https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94\">bookpod.co.il</a></p><p>⭐ אם הפרק מצא חן בעיניכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p><p>כל הדמויות והאירועים בספר בדויים. הקריינות נוצרה בקולות סינתטיים.</p>",
+   "season": 8,
+   "episode": 2,
+   "book": "chotam",
+   "pubDate": "Sat, 12 Dec 2026 21:33:55 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_02.mp3",
+   "length": 11610637,
+   "duration": "00:16:07",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg",
+   "episodeType": "full"
   }
  ]
 }
