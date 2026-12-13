@@ -1,37 +1,37 @@
 {
- "from": "2026-11-14",
- "to": "2026-12-12",
- "views": 1399,
- "minutes": 325,
+ "from": "2026-11-15",
+ "to": "2026-12-13",
+ "views": 1459,
+ "minutes": 347,
  "subs_gained": 7,
- "avg_view_seconds": 42,
+ "avg_view_seconds": 43,
  "top_videos": [
   {
-   "title": "פרק 2: הבהרה חשובה לפני הכול | עומדים על הרגליים #Shorts",
+   "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/QwmSbLdQNhQ",
    "views": 288,
    "minutes": 20
   },
   {
-   "title": "פרק 12: גמישות מחשבתית: להקשיב לגוף | עומדים על הרגליים #Shorts",
+   "title": "פרק 12: גמישות מחשבתית: להקשיב לגוף | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/q_0PBuGwCT4",
    "views": 70,
    "minutes": 5
   },
   {
-   "title": "פרק 10: שמחה והליכה | עומדים על הרגליים #Shorts",
+   "title": "פרק 10: שמחה והליכה | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/mqL4SpHz5Es",
    "views": 65,
    "minutes": 8
   },
   {
-   "title": "מפגש 1: הצעד הראשון | עומדים על הרגליים #Shorts",
+   "title": "מפגש 1: הצעד הראשון | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/O9WbZORpIio",
    "views": 62,
    "minutes": 8
   },
   {
-   "title": "פרק 3: פתח דבר: אמא | עומדים על הרגליים #Shorts",
+   "title": "פרק 3: פתח דבר: אמא | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/xVBH9aK691Q",
    "views": 54,
    "minutes": 2
@@ -40,15 +40,15 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1088
+   "views": 1133
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 127
+   "views": 138
   },
   {
    "source": "YT_SEARCH",
-   "views": 67
+   "views": 70
   },
   {
    "source": "SUBSCRIBER",
@@ -64,7 +64,7 @@
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 12
+   "views": 13
   },
   {
    "source": "PLAYLIST",
