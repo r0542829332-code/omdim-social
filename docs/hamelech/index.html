@@ -135,6 +135,26 @@ body.lang-both .gitem .soonb .en::before,body.lang-both .gitem .vbtns .btn .en::
 .gbar .btn .en{display:inline;color:inherit;font-size:.8em;opacity:.85}
 .gbar .btn.alt{background:var(--soft);color:var(--ink)}
 .gbar .btn[disabled]{opacity:.4;cursor:default}
+.hmp{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:12px 14px;margin-top:14px}
+.hmh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hmh b{font-family:'Frank Ruhl Libre',serif;font-size:1.15rem}
+.hmx{background:var(--soft);border:none;border-radius:50%;width:32px;height:32px;font-size:1.2rem;cursor:pointer;flex:none;color:var(--ink)}
+.hmi,.hmn{font-size:.85rem;color:var(--muted);margin:4px 0 10px}
+.hmn{margin:8px 0 0}
+.hmp .gq li{border-inline-start-width:5px;border-inline-start-style:solid}
+.hmp details{margin-top:5px;font-size:.9rem}
+.hmp summary{cursor:pointer;color:var(--navy);font-size:.85rem}
+.hmp summary .en{display:inline}
+body.lang-both .hmp summary .en::before{content:" · "}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.topics button{font:inherit;border:1px solid #d9d2c1;background:#fff;border-radius:20px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.topics button .en{display:inline;color:inherit;font-size:.85em}
+body.lang-both .topics button .en::before{content:" · "}
+.topics button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tchip{display:inline-block;background:var(--gold2);border-radius:14px;padding:3px 12px;font-size:.85rem;margin-bottom:10px}
+.tchip .en{display:inline}
+body.lang-both .tchip .en::before{content:" · "}
+.pickn{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}
 @media(prefers-reduced-motion:reduce){.flip{transition:none}}
 @media(max-width:520px){.road{columns:1}header h1{font-size:2rem}.spread{grid-template-columns:repeat(3,1fr);gap:8px}}
 </style>
@@ -194,6 +214,7 @@ body.lang-both .gitem .soonb .en::before,body.lang-both .gitem .vbtns .btn .en::
       <button class="btn alt" id="dReturn"><span class="he">החזר הכול לחפיסה</span><span class="en">Return all</span></button>
     </div>
     <div class="spread" id="spread" aria-live="polite"></div>
+    <div id="deckPrompt" aria-live="polite"></div>
     <p class="note"><span class="he">כל קלף מתאר משהו חיובי. זה כלי לפתיחת שיחה ולתרגול הבעה, לא טיפול. אפשר תמיד לדלג על קלף. אם עולה משהו קשה: ער"ן 1201.</span><span class="en">Every card describes something positive. This is a tool for opening conversation and practicing expression, not therapy. You can always skip a card. If something difficult comes up in Israel: ERAN 1201.</span></p>
   </section>
 
@@ -236,7 +257,7 @@ body.lang-both .gitem .soonb .en::before,body.lang-both .gitem .vbtns .btn .en::
 <script>
 const ROAD=[
 ["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"],["קישורים לכל האפליקציות","Links to all apps"]];
-const DONE=[1,2,3,26];
+const DONE=[1,2,3,4,26];
 const COLORS={s:'var(--he)',m:'var(--mem)',l:'var(--lev)',k:'var(--kaf)',sh:'var(--gold)'};
 const LBL={s:['ה — הרוח','Spirit'],m:['מ — מחשבות','Thoughts'],l:['ל — לב, רגשות','Heart & feelings'],k:['ך — עשייה','Action'],sh:['ש — שיתוף','Sharing']};
 let CARDS=[],shown=[],cur=0;
@@ -291,18 +312,27 @@ let drawUp=true;
 const byId=id=>CARDS.find(c=>c.id===id);
 function drawDeck(animIdx){
   $('#deckCount').innerHTML=`<span class="he">${Deck.left()} קלפים בחפיסה · ${Deck.table.length} על השולחן</span><span class="en">${Deck.left()} in the deck · ${Deck.table.length} on the table</span>`;
-  $('#spread').innerHTML=Deck.table.length?Deck.table.map((o,i)=>{const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!(animIdx&&animIdx.includes(i))?'up':''}" data-i="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t)+' · הפוך · Flip':'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="img/${String(o.id).padStart(2,'0')}.jpg" alt=""></div></button><div class="cap">${o.up?`<span class="he">${esc(c.he.t)}</span><span class="en">${esc(c.en.t)}</span>`:'<span class="he">?</span><span class="en">?</span>'}</div><div class="acts">${o.up?`<button data-act="open" data-i="${i}"><span class="he">פרטים</span><span class="en">Details</span></button>`:''}<button data-act="skip" data-i="${i}"><span class="he">דלג על הקלף</span><span class="en">Skip this card</span></button><button data-act="back" data-i="${i}"><span class="he">החזר</span><span class="en">Return</span></button></div></div>`}).join(''):`<div class="empty"><span class="he">השולחן ריק. בחרו גלוי או סמוי ולחצו "שלוף קלף".</span><span class="en">The table is empty. Choose face up or face down and press "Draw 1".</span></div>`;
+  $('#spread').innerHTML=Deck.table.length?Deck.table.map((o,i)=>{const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!(animIdx&&animIdx.includes(i))?'up':''}" data-i="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t)+' · הפוך · Flip':'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="img/${String(o.id).padStart(2,'0')}.jpg" alt=""></div></button><div class="cap">${o.up?`<span class="he">${esc(c.he.t)}</span><span class="en">${esc(c.en.t)}</span>`:'<span class="he">?</span><span class="en">?</span>'}</div><div class="acts">${o.up?`<button data-act="hmp" data-i="${i}"><span class="he">שאלות ה-מ-ל-ך</span><span class="en">Prompts</span></button><button data-act="open" data-i="${i}"><span class="he">פרטים</span><span class="en">Details</span></button>`:''}<button data-act="skip" data-i="${i}"><span class="he">דלג על הקלף</span><span class="en">Skip this card</span></button><button data-act="back" data-i="${i}"><span class="he">החזר</span><span class="en">Return</span></button></div></div>`}).join(''):`<div class="empty"><span class="he">השולחן ריק. בחרו גלוי או סמוי ולחצו "שלוף קלף".</span><span class="en">The table is empty. Choose face up or face down and press "Draw 1".</span></div>`;
   if(animIdx&&animIdx.length)requestAnimationFrame(()=>requestAnimationFrame(()=>animIdx.forEach(i=>{const b=document.querySelector(`.flip[data-i="${i}"]`);if(b)b.classList.add('up')})));
+  const pc=Deck.table.find(o=>o.id===promptId&&o.up);
+  $('#deckPrompt').innerHTML=pc?hmPrompt(pc.id):'';
   $('#dDraw1').disabled=$('#dDraw3').disabled=!Deck.left();
   $('#dShuffle').disabled=!Deck.left();
 }
-function doDraw(n){const start=Deck.table.length;const got=Deck.draw(n,drawUp);drawDeck(drawUp?got.map((_,k)=>start+k):[])}
+/* ===== HMLKh prompts (function 4): after every face-up draw – doing, thinking, feeling, facing/avoiding + the card text ===== */
+const HMQ=[['k','מה הוא עושה?','What is he doing?'],['m','מה הוא חושב?','What is he thinking?'],['l','מה הוא מרגיש?','What is he feeling?'],['s','מתמודד או נמנע?','Facing it or avoiding it?']];
+let promptId=null;
+function hmPrompt(id){const c=byId(id);if(!c)return '';
+  return `<div class="hmp"><div class="hmh"><b>${B('שאלות ה-מ-ל-ך · '+esc(c.he.t),'HMLKh prompts · '+esc(c.en.t))}</b><button class="hmx" data-hmclose aria-label="סגירה · Close">×</button></div><p class="hmi">${B('ענו קודם במילים שלכם, בקול או בלב. אחר כך אפשר לפתוח מה כתוב בקלף.','Answer in your own words first, aloud or to yourself. Then you can open what the card says.')}</p><ol class="gq">${HMQ.map(q=>`<li style="border-color:${COLORS[q[0]]}">${B(q[1],q[2])}<details><summary>${B('מה כתוב בקלף – '+LBL[q[0]][0],'What the card says – '+LBL[q[0]][1])}</summary>${B(esc(c.he[q[0]]),esc(c.en[q[0]]))}</details></li>`).join('')}</ol><p class="hmn">${B('אין תשובה נכונה. אפשר לדלג על כל שאלה. זה כלי לפתיחת שיחה, לא טיפול. אם עולה משהו קשה: ער"ן 1201.','There is no right answer. You can skip any question. This is a tool for opening conversation, not therapy. If something difficult comes up in Israel: ERAN 1201.')}</p></div>`}
+$('#deckPrompt').addEventListener('click',e=>{if(e.target.closest('[data-hmclose]')){promptId=null;drawDeck()}});
+function doDraw(n){const start=Deck.table.length;const got=Deck.draw(n,drawUp);if(drawUp&&got.length)promptId=got[got.length-1].id;drawDeck(drawUp?got.map((_,k)=>start+k):[])}
 $('#spread').addEventListener('click',e=>{
   const f=e.target.closest('.flip');
-  if(f){const i=+f.dataset.i;const wasUp=Deck.table[i].up;Deck.flip(i);drawDeck(wasUp?[]:[i]);if(wasUp){/* animate face-down */const b=document.querySelector(`.flip[data-i="${i}"]`);if(b){b.classList.add('up');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('up')))}}return}
+  if(f){const i=+f.dataset.i;const wasUp=Deck.table[i].up;Deck.flip(i);if(!wasUp)promptId=Deck.table[i].id;drawDeck(wasUp?[]:[i]);if(wasUp){/* animate face-down */const b=document.querySelector(`.flip[data-i="${i}"]`);if(b){b.classList.add('up');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('up')))}}return}
   const a=e.target.closest('[data-act]');if(!a)return;const i=+a.dataset.i;
   if(a.dataset.act==='back'){Deck.back(i);drawDeck()}
-  else if(a.dataset.act==='skip'){const up=Deck.table[i].up;Deck.swap(i);drawDeck(up?[i]:[])}
+  else if(a.dataset.act==='hmp'){promptId=Deck.table[i].id;drawDeck();$('#deckPrompt').scrollIntoView({block:'nearest',behavior:'smooth'})}
+  else if(a.dataset.act==='skip'){const up=Deck.table[i].up,was=Deck.table[i].id;Deck.swap(i);if(up&&promptId===was)promptId=Deck.table[i].id;drawDeck(up?[i]:[])}
   else if(a.dataset.act==='open'){const id=Deck.table[i].id;$('#q').value='';render();open(shown.findIndex(c=>c.id===id))}
 });
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{drawUp=b.dataset.mode==='up';document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -314,7 +344,8 @@ $('#dReturn').onclick=()=>{Deck.backAll();drawDeck()};
 /* ===== Guided game engine (function 3) =====
    games.json: [{n,day,he,en,dh,de,v:[{he,en,steps:[...]}]}]  (games without v = coming soon)
    step types: say {he,en} · draw {n,up,he,en} · choose {up,he,en} (pick from the whole deck) · ask {he,en,q:[[he,en],...]} */
-let GAMES=[];const G={g:null,v:null,i:0,deck:null,drawnAt:-1};
+let GAMES=[];const G={g:null,v:null,i:0,deck:null,drawnAt:-1,topic:null,pq:null};
+const TOPICS=[['פרנסה','Livelihood'],['בריאות','Health'],['זוגיות','Relationship'],['חברים','Friends'],['משפחה','Family'],['משהו אחר','Something else']];
 const B=(he,en)=>`<span class="he">${he}</span><span class="en">${en}</span>`;
 const img=id=>`img/${String(id).padStart(2,'0')}.jpg`;
 function loadGames(){fetch('games.json').then(r=>r.json()).then(d=>{GAMES=d;gameList()}).catch(()=>{$('#glist').innerHTML=B('לא הצלחנו לטעון את המשחקים.','Could not load the games.')})}
@@ -324,22 +355,24 @@ function gameList(){
 }
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)startGame(+b.dataset.g,+b.dataset.v)});
 function startGame(n,k){
-  G.g=GAMES.find(g=>g.n===n);G.v=G.g.v[k];G.i=0;G.drawnAt=-1;
+  G.g=GAMES.find(g=>g.n===n);G.v=G.g.v[k];G.i=0;G.drawnAt=-1;G.topic=null;G.pq=null;
   G.deck=Object.assign(Object.create(Deck),{pile:[],table:[],save(){}});G.deck.reset();
   $('#gList').hidden=true;$('#gPlay').hidden=false;gStep();
   $('#gPlay').scrollIntoView({block:'start',behavior:'smooth'});
 }
-function gSlot(o,i,anim){const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!anim?'up':''}" data-gi="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t):'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="${img(o.id)}" alt=""></div></button><div class="cap">${o.up?B(esc(c.he.t),esc(c.en.t)):B('נגעו כדי להפוך','Tap to flip')}</div>${o.up?`<div class="acts"><button data-gact="open" data-gi="${i}">${B('פרטים','Details')}</button></div>`:''}</div>`}
+function gSlot(o,i,anim){const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!anim?'up':''}" data-gi="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t):'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="${img(o.id)}" alt=""></div></button><div class="cap">${o.up?B(esc(c.he.t),esc(c.en.t)):B('נגעו כדי להפוך','Tap to flip')}</div>${o.up?`<div class="acts"><button data-gact="hmp" data-gi="${i}">${B('שאלות ה-מ-ל-ך','Prompts')}</button><button data-gact="open" data-gi="${i}">${B('פרטים','Details')}</button></div>`:''}</div>`}
 function gStep(anim){
   const st=G.v.steps[G.i],N=G.v.steps.length,last=G.i===N-1;
   if(st.type==='draw'&&G.drawnAt!==G.i){G.deck.backAll();G.deck.draw(st.n,st.up);G.drawnAt=G.i;anim=st.up?G.deck.table.map((_,k)=>k):[]}
   const t=G.deck.table;
-  let body='';
-  if(st.type==='say')body=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div>`;
-  else if(st.type==='choose'&&!t.length)body=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="gpick">${G.deck.pile.map(id=>st.up?`<button data-pick="${id}" aria-label="${esc(byId(id).he.t)} – ${esc(byId(id).en.t)}"><img loading="lazy" src="${img(id)}" alt=""></button>`:`<button class="bk" data-pick="${id}" aria-label="קלף סמוי · Hidden card"></button>`).join('')}</div>`;
-  else{body=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="gtable">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`;
-    if(st.type==='ask')body+=`<ol class="gq">${st.q.map(q=>`<li>${B(esc(q[0]),esc(q[1]))}</li>`).join('')}</ol>`}
-  const needPick=st.type==='choose'&&!t.length;
+  const need=st.type==='choose'?(st.n||1):0,needPick=t.length<need;
+  let body=G.topic!=null&&st.type!=='topic'?`<div class="tchip">${B('הנושא: '+TOPICS[G.topic][0],'Topic: '+TOPICS[G.topic][1])}</div>`:'';
+  if(st.type==='say')body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div>`;
+  else if(st.type==='topic')body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="topics" role="group">${TOPICS.map((x,k)=>`<button data-topic="${k}" aria-pressed="${G.topic===k}">${B(x[0],x[1])}</button>`).join('')}</div>`;
+  else if(needPick)body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div>${t.length?`<div class="gtable">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`:''}${need>1?`<div class="pickn">${B('נבחרו '+t.length+' מתוך '+need,t.length+' of '+need+' chosen')}</div>`:''}<div class="gpick">${G.deck.pile.map(id=>st.up?`<button data-pick="${id}" aria-label="${esc(byId(id).he.t)} – ${esc(byId(id).en.t)}"><img loading="lazy" src="${img(id)}" alt=""></button>`:`<button class="bk" data-pick="${id}" aria-label="קלף סמוי · Hidden card"></button>`).join('')}</div>`;
+  else{body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="gtable">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`;
+    if(st.type==='ask')body+=`<ol class="gq">${st.q.map(q=>`<li>${B(esc(q[0]),esc(q[1]))}</li>`).join('')}</ol>`;
+    if(G.pq&&t.some(o=>o.id===G.pq&&o.up))body+=`<div id="gPrompt">${hmPrompt(G.pq)}</div>`}
   $('#gPlay').innerHTML=`<h3>${B(esc(G.g.he)+(G.g.v.length>1?' – '+esc(G.v.he):''),esc(G.g.en)+(G.g.v.length>1?' – '+esc(G.v.en):''))}</h3><div class="gstepn">${B('שלב '+(G.i+1)+' מתוך '+N,'Step '+(G.i+1)+' of '+N)}</div><div class="gdots" aria-hidden="true">${G.v.steps.map((_,k)=>`<i class="${k<=G.i?'on':''}"></i>`).join('')}</div>${body}
   <div class="gbar"><button class="btn alt" data-gnav="list">${B('לרשימת המשחקים','All games')}</button><button class="btn alt" data-gnav="skip" ${t.length?'':'disabled'}>${B('דלג על הקלף','Skip this card')}</button>${G.i?`<button class="btn alt" data-gnav="prev">${B('הקודם','Back')}</button>`:''}<button class="btn" data-gnav="${last?'end':'next'}" ${needPick?'disabled':''}>${last?B('סיום','Finish'):B('הבא','Next')}</button></div>`;
   if(anim&&anim.length)requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(i=>{const b=document.querySelector(`[data-gi="${i}"].flip`);if(b)b.classList.add('up')})));
@@ -347,14 +380,18 @@ function gStep(anim){
 function gEnd(){$('#gPlay').innerHTML=`<h3>${B(esc(G.g.he),esc(G.g.en))}</h3><div class="gsay">${B('תודה ששיתפתם. מה לוקחים מכאן? אפשר לרשום מילה אחת שנשארת איתכם.','Thank you for sharing. What do you take from this? You can note one word that stays with you.')}</div><div class="gbar"><button class="btn alt" data-gnav="list">${B('לרשימת המשחקים','All games')}</button><button class="btn" data-gnav="again">${B('שחקו שוב','Play again')}</button></div>`}
 $('#gPlay').addEventListener('click',e=>{
   const p=e.target.closest('[data-pick]');
-  if(p){const id=+p.dataset.pick,st=G.v.steps[G.i];G.deck.pile=G.deck.pile.filter(x=>x!==id);G.deck.table=[{id,up:true}];gStep(st.up?[]:[0]);return}
+  if(p){const id=+p.dataset.pick,st=G.v.steps[G.i];G.deck.pile=G.deck.pile.filter(x=>x!==id);G.deck.table.push({id,up:true});gStep(st.up?[]:[G.deck.table.length-1]);return}
+  const tp=e.target.closest('[data-topic]');
+  if(tp){G.topic=+tp.dataset.topic;gStep();return}
+  if(e.target.closest('[data-hmclose]')){G.pq=null;gStep();return}
   const f=e.target.closest('.flip[data-gi]');
   if(f){const i=+f.dataset.gi,o=G.deck.table[i];o.up=!o.up;gStep(o.up?[i]:[]);return}
   const a=e.target.closest('[data-gact]');
+  if(a&&a.dataset.gact==='hmp'){G.pq=G.deck.table[+a.dataset.gi].id;gStep();const gp=$('#gPrompt');if(gp)gp.scrollIntoView({block:'nearest',behavior:'smooth'});return}
   if(a){const id=G.deck.table[+a.dataset.gi].id;$('#q').value='';render();open(shown.findIndex(c=>c.id===id));return}
   const n=e.target.closest('[data-gnav]');if(!n)return;const k=n.dataset.gnav,st=G.v.steps[G.i];
   if(k==='list')gameList();
-  else if(k==='next'){G.i++;gStep()}
+  else if(k==='next'){G.i++;G.pq=null;gStep()}
   else if(k==='prev'){G.i--;if(G.v.steps[G.i].type==='draw')G.drawnAt=G.i;gStep()}
   else if(k==='end')gEnd();
   else if(k==='again')startGame(G.g.n,G.g.v.indexOf(G.v));
