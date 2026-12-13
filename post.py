@@ -533,7 +533,8 @@ def yt_access_token():
 # הזמנה להירשם וקישורים בסוף כל תיאור ביוטיוב (ביקש רם 6.12.2026)
 YT_FOOTER = ("\n\n━━━━━━━━━━\n🔔 להרשמה לערוץ: https://www.youtube.com/channel/UCp42msKfLL-Tm70Fm-X0PCQ?sub_confirmation=1\n"
              "🌐 כל הספרים, ההרצאות ומוצרי האלוורה: https://r0542829332-code.github.io/omdim-social/?utm_source=youtube&utm_medium=social&utm_campaign=description\n"
-             "🎧 ספרי השמע בספוטיפיי: https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob")
+             "🎧 ספרי השמע בספוטיפיי: https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\n"
+             "📸 תרגיל קצר כל יום באינסטגרם: https://www.instagram.com/r0542829332/")  # הפניה מיוטיוב לאינסטגרם (13.12.2026)
 
 
 def post_youtube(mp4, title, caption, full=False):
