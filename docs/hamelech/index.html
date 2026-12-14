@@ -157,6 +157,26 @@ body.lang-both .tchip .en::before{content:" · "}
 .pickn{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}
 @media(prefers-reduced-motion:reduce){.flip{transition:none}}
 @media(max-width:520px){.road{columns:1}header h1{font-size:2rem}.spread{grid-template-columns:repeat(3,1fr);gap:8px}}
+.gtable.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gtable.three .acts button{font-size:.66rem;padding:2px 5px}
+.pos{text-align:center;font-weight:700;color:var(--gold);font-size:.9rem;margin-bottom:4px}
+.pos .en{display:inline;text-align:center}body.lang-both .pos .en::before{content:" · "}
+#stopBtn{position:fixed;left:12px;bottom:14px;z-index:50;background:var(--he);color:#fff;border:none;border-radius:24px;padding:10px 16px;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;max-width:46vw;line-height:1.2}
+#stopBtn .en{color:#fff;opacity:.9;font-size:.78em;text-align:center}
+#calm{position:fixed;inset:0;z-index:60;background:linear-gradient(#eef3f6,#fbf8f1);overflow:auto;padding:28px 16px 40px;text-align:center}
+#calm[hidden]{display:none}
+#calm .inner{max-width:480px;margin:0 auto}
+#calm h2{font-family:"Frank Ruhl Libre",serif;color:var(--navy);margin:.2em 0}
+#calm .en{text-align:center}
+.breath{width:150px;height:150px;margin:22px auto;border-radius:50%;background:radial-gradient(circle,#cfe0ea,#9bbfd3);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;animation:br 10s ease-in-out infinite;transform:scale(.7)}
+.breath .en{color:var(--navy);font-size:.8em}
+@keyframes br{0%,100%{transform:scale(.7)}40%,50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.breath{animation:none;transform:none}}
+.calmhelp{background:#fff;border-radius:14px;padding:12px;margin:16px 0;border:1px solid #e0d7c2}
+.calmhelp a{color:var(--he);font-weight:700}
+.calmbar{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.calmbar .btn .en{color:inherit;opacity:.85;text-align:center}
+.calmbar .btn.alt{background:var(--soft);color:var(--ink)}
+footer{padding-bottom:90px!important}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{gtag("event",v,{transport_type:"beacon",link_url:h})}catch(_){}});</script>
@@ -246,6 +266,24 @@ body.lang-both .tchip .en::before{content:" · "}
   </div>
 </dialog>
 
+<button id="stopBtn" type="button" aria-haspopup="dialog" aria-controls="calm"><span class="he">✋ עצור כאן</span><span class="en">Stop here</span></button>
+<div id="calm" role="dialog" aria-modal="true" aria-labelledby="calmT" hidden>
+  <div class="inner">
+    <h2 id="calmT"><span class="he">עצרנו. זה בסדר גמור.</span><span class="en">We stopped. That is perfectly fine.</span></h2>
+    <p><span class="he">אין צורך להמשיך. אפשר לחזור לזה מתי שרוצים, או לא לחזור בכלל.</span><span class="en">There is no need to go on. You can come back whenever you want, or not at all.</span></p>
+    <div class="breath" aria-hidden="true"><div><span class="he" id="brHe">שאיפה</span><span class="en" id="brEn">Breathe in</span></div></div>
+    <p><span class="he">נשמו עם העיגול: שאיפה כשהוא גדל, נשיפה כשהוא קטן. כמה פעמים, בקצב שלכם.</span><span class="en">Breathe with the circle: in as it grows, out as it shrinks. A few times, at your own pace.</span></p>
+    <div class="calmhelp">
+      <p style="margin:0 0 6px"><span class="he">אם עולה משהו קשה, מותר לבקש עזרה ולדבר עם מישהו:</span><span class="en">If something difficult comes up, it is okay to ask for help and talk to someone:</span></p>
+      <p style="margin:0"><a href="tel:1201">ער"ן · ERAN 1201</a> · <a href="https://sahar.org.il" target="_blank" rel="noopener">סה"ר · SAHAR</a> · <a href="tel:101">מד"א · Emergency 101</a></p>
+      <p style="margin:6px 0 0;font-size:.85rem;color:var(--muted)"><span class="he">זה כלי לפתיחת שיחה, לא טיפול.</span><span class="en">This is a tool for opening conversation, not therapy.</span></p>
+    </div>
+    <div class="calmbar">
+      <button class="btn" id="calmBack" type="button"><span class="he">חזרה למקום שעצרנו</span><span class="en">Back to where we stopped</span></button>
+      <button class="btn alt" id="calmEnd" type="button"><span class="he">סיום – למסך הבית</span><span class="en">End – go to the home screen</span></button>
+    </div>
+  </div>
+</div>
 <footer>
   <p><span class="he">מתוך הספר <b>"המלך – מדריך למטפל"</b> מאת רם שמריהו מנשה</span><span class="en">From the book "HaMelech – A Therapist's Guide" by Ram Shmaryahu Menashe</span></p>
   <a class="buy" href="https://bookpod.co.il/book/%D7%94%D7%9E%D7%9C%D7%9A-27438" target="_blank" rel="noopener"><span class="he">לרכישת הספר</span><span class="en">Buy the book</span></a>
@@ -257,7 +295,7 @@ body.lang-both .tchip .en::before{content:" · "}
 <script>
 const ROAD=[
 ["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"],["קישורים לכל האפליקציות","Links to all apps"]];
-const DONE=[1,2,3,4,26];
+const DONE=[1,2,3,4,5,26];
 const COLORS={s:'var(--he)',m:'var(--mem)',l:'var(--lev)',k:'var(--kaf)',sh:'var(--gold)'};
 const LBL={s:['ה — הרוח','Spirit'],m:['מ — מחשבות','Thoughts'],l:['ל — לב, רגשות','Heart & feelings'],k:['ך — עשייה','Action'],sh:['ש — שיתוף','Sharing']};
 let CARDS=[],shown=[],cur=0;
@@ -360,7 +398,7 @@ function startGame(n,k){
   $('#gList').hidden=true;$('#gPlay').hidden=false;gStep();
   $('#gPlay').scrollIntoView({block:'start',behavior:'smooth'});
 }
-function gSlot(o,i,anim){const c=byId(o.id);return `<div class="slot"><button class="flip ${o.up&&!anim?'up':''}" data-gi="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t):'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="${img(o.id)}" alt=""></div></button><div class="cap">${o.up?B(esc(c.he.t),esc(c.en.t)):B('נגעו כדי להפוך','Tap to flip')}</div>${o.up?`<div class="acts"><button data-gact="hmp" data-gi="${i}">${B('שאלות ה-מ-ל-ך','Prompts')}</button><button data-gact="open" data-gi="${i}">${B('פרטים','Details')}</button></div>`:''}</div>`}
+function gSlot(o,i,anim){const c=byId(o.id),lb=G.v&&G.v.steps[G.i]&&G.v.steps[G.i].labels;return `<div class="slot">${lb&&lb[i]?`<div class="pos">${B(lb[i][0],lb[i][1])}</div>`:''}<button class="flip ${o.up&&!anim?'up':''}" data-gi="${i}" aria-label="${o.up?esc(c.he.t)+' – '+esc(c.en.t):'קלף סמוי – הפוך · Hidden card – flip'}"><div class="face back" aria-hidden="true">ה·מ·ל·ך</div><div class="face front"><img src="${img(o.id)}" alt=""></div></button><div class="cap">${o.up?B(esc(c.he.t),esc(c.en.t)):B('נגעו כדי להפוך','Tap to flip')}</div>${o.up?`<div class="acts"><button data-gact="hmp" data-gi="${i}">${B('שאלות ה-מ-ל-ך','Prompts')}</button><button data-gact="open" data-gi="${i}">${B('פרטים','Details')}</button></div>`:''}</div>`}
 function gStep(anim){
   const st=G.v.steps[G.i],N=G.v.steps.length,last=G.i===N-1;
   if(st.type==='draw'&&G.drawnAt!==G.i){G.deck.backAll();G.deck.draw(st.n,st.up);G.drawnAt=G.i;anim=st.up?G.deck.table.map((_,k)=>k):[]}
@@ -370,7 +408,7 @@ function gStep(anim){
   if(st.type==='say')body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div>`;
   else if(st.type==='topic')body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="topics" role="group">${TOPICS.map((x,k)=>`<button data-topic="${k}" aria-pressed="${G.topic===k}">${B(x[0],x[1])}</button>`).join('')}</div>`;
   else if(needPick)body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div>${t.length?`<div class="gtable">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`:''}${need>1?`<div class="pickn">${B('נבחרו '+t.length+' מתוך '+need,t.length+' of '+need+' chosen')}</div>`:''}<div class="gpick">${G.deck.pile.map(id=>st.up?`<button data-pick="${id}" aria-label="${esc(byId(id).he.t)} – ${esc(byId(id).en.t)}"><img loading="lazy" src="${img(id)}" alt=""></button>`:`<button class="bk" data-pick="${id}" aria-label="קלף סמוי · Hidden card"></button>`).join('')}</div>`;
-  else{body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="gtable">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`;
+  else{body+=`<div class="gsay">${B(esc(st.he),esc(st.en))}</div><div class="gtable${st.labels?' three':''}">${t.map((o,i)=>gSlot(o,i,anim&&anim.includes(i))).join('')}</div>`;
     if(st.type==='ask')body+=`<ol class="gq">${st.q.map(q=>`<li>${B(esc(q[0]),esc(q[1]))}</li>`).join('')}</ol>`;
     if(G.pq&&t.some(o=>o.id===G.pq&&o.up))body+=`<div id="gPrompt">${hmPrompt(G.pq)}</div>`}
   $('#gPlay').innerHTML=`<h3>${B(esc(G.g.he)+(G.g.v.length>1?' – '+esc(G.v.he):''),esc(G.g.en)+(G.g.v.length>1?' – '+esc(G.v.en):''))}</h3><div class="gstepn">${B('שלב '+(G.i+1)+' מתוך '+N,'Step '+(G.i+1)+' of '+N)}</div><div class="gdots" aria-hidden="true">${G.v.steps.map((_,k)=>`<i class="${k<=G.i?'on':''}"></i>`).join('')}</div>${body}
@@ -400,6 +438,15 @@ $('#gPlay').addEventListener('click',e=>{
     if(chooseIdx>-1){G.deck.backAll();G.i=chooseIdx;gStep()}
     else{const up=G.deck.table.map(o=>o.up);G.deck.table.forEach((_,i)=>G.deck.swap(i));gStep(up.map((u,i)=>u?i:-1).filter(i=>i>=0))}}
 });
+/* ===== Skip & safe exit (function 5): fixed "Stop here" -> calm screen with breathing and ERAN 1201 ===== */
+let brT=null,calmFrom=null;
+function calmOpen(){calmFrom=document.activeElement;const d=$('#dlg');if(d.open)d.close();$('#calm').hidden=false;document.body.style.overflow='hidden';
+  let inh=true;const set=()=>{$('#brHe').textContent=inh?'שאיפה':'נשיפה';$('#brEn').textContent=inh?'Breathe in':'Breathe out';inh=!inh};set();clearInterval(brT);brT=setInterval(set,5000);$('#calmBack').focus()}
+function calmClose(end){$('#calm').hidden=true;document.body.style.overflow='';clearInterval(brT);
+  if(end){if(G.g)gameList();Deck.backAll();drawDeck();showTab('library');window.scrollTo({top:0});$('#tab-library').focus()}
+  else if(calmFrom&&calmFrom.focus&&calmFrom!==$('#stopBtn'))calmFrom.focus();else $('#stopBtn').focus()}
+$('#stopBtn').onclick=calmOpen;$('#calmBack').onclick=()=>calmClose(false);$('#calmEnd').onclick=()=>calmClose(true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#calm').hidden)calmClose(false)});
 showTab(['deck','games'].includes(store('hm_tab'))?store('hm_tab'):'library');
 fetch('cards.json').then(r=>r.json()).then(d=>{CARDS=d;render();Deck.load();drawDeck();loadGames()}).catch(()=>{$('#grid').innerHTML='<p>לא הצלחנו לטעון את הקלפים. Could not load the cards.</p>'});
 </script>
