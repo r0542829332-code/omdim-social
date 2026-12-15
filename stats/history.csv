@@ -25,3 +25,4 @@ date,fb_followers,fb_post_impressions_28d,fb_video_views_28d,ig_followers,ig_pos
 2026-12-12,12,99,6,19,46,36,94,43,13974,753,105,1,0,22,1399,325,7,
 2026-12-13,12,101,6,19,49,45,114,43,14114,768,111,1,0,25,1459,347,7,
 2026-12-14,12,,,19,53,,,43,14291,780,119,1,0,26,1517,355,7,"fb_impressions: 500 {""error"":{""message"":""An unexpected error has occurred. Please retry your request later."",""type"":""OAuthException"",""is | fb_video_views: 500 {""error"":{""message"":""An unexpected error has occurred. Please retry your request later."",""type"":""OAuthException"",""is | ig_reach: 500 {""error"":{""message"":""An unexpected error has occurred. Please retry your request later."",""type"":""OAuthException"",""is | ig_views: 500 {""error"":{""message"":""An unexpected error has occurred. Please retry your request later."",""type"":""OAuthException"",""is"
+2026-12-15,12,101,6,19,57,51,130,43,14350,787,122,1,0,25,1640,349,7,
