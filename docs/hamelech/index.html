@@ -177,6 +177,24 @@ body.lang-both .tchip .en::before{content:" · "}
 .calmbar .btn .en{color:inherit;opacity:.85;text-align:center}
 .calmbar .btn.alt{background:var(--soft);color:var(--ink)}
 footer{padding-bottom:90px!important}
+.sf h3{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:18px 0 6px;font-size:1.3rem}
+.sf ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.sf li{background:#fff;border-radius:12px;padding:9px 12px;border-inline-start:5px solid var(--he)}
+.sf .terms li{border-color:var(--gold)}
+.sf .calmhelp{text-align:center}.sf .calmhelp .en{text-align:center}
+.sfok{font-size:.9rem;color:var(--kaf);font-weight:700}.sfok .en{color:inherit}
+#gate{position:fixed;inset:0;z-index:55;background:var(--paper);overflow:auto;padding:22px 16px 30px}
+#gate[hidden]{display:none}
+#gate .inner{max-width:620px;margin:0 auto}
+#gate h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 6px;text-align:center}
+#gate h2:focus{outline:none}
+#gate h2 .en,#gate .calmbar .en{text-align:center}
+.gatechk{display:flex;gap:10px;align-items:flex-start;background:var(--gold2);border-radius:12px;padding:12px 14px;margin-top:16px;cursor:pointer}
+.gatechk input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--navy)}
+.gatechk .en{color:var(--ink)}
+#gateGo[disabled]{opacity:.45;cursor:default}
+footer button.lnk{background:none;border:none;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer;padding:6px}
+footer button.lnk .en{text-align:center;color:inherit}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.href||"",v=h.indexOf("flpil.co.il")>-1?"forever_click":h.indexOf("bookpod.co.il")>-1?"bookpod_click":"";if(v)try{gtag("event",v,{transport_type:"beacon",link_url:h})}catch(_){}});</script>
@@ -206,7 +224,13 @@ footer{padding-bottom:90px!important}
     <button role="tab" id="tab-library" aria-controls="library" aria-selected="true"><span class="he">ספריית הקלפים</span><span class="en">Card Library</span></button>
     <button role="tab" id="tab-deck" aria-controls="deck" aria-selected="false"><span class="he">החפיסה</span><span class="en">The Deck</span></button>
     <button role="tab" id="tab-games" aria-controls="games" aria-selected="false"><span class="he">משחקים</span><span class="en">Games</span></button>
+    <button role="tab" id="tab-safety" aria-controls="safety" aria-selected="false"><span class="he">בטיחות ותנאים</span><span class="en">Safety &amp; Terms</span></button>
   </div>
+
+  <section id="safety" class="panel sf" role="tabpanel" aria-labelledby="tab-safety" hidden>
+    <div data-safety></div>
+    <p class="sfok" id="sfOk"></p>
+  </section>
 
   <section id="games" class="panel" role="tabpanel" aria-labelledby="tab-games" hidden>
     <div id="gList">
@@ -284,7 +308,19 @@ footer{padding-bottom:90px!important}
     </div>
   </div>
 </div>
+<div id="gate" class="sf" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden>
+  <div class="inner">
+    <h2 id="gateT" tabindex="-1"><span class="he">לפני שמתחילים</span><span class="en">Before you start</span></h2>
+    <div data-safety></div>
+    <label class="gatechk"><input type="checkbox" id="gateChk"><span><span class="he">קראתי מתי לא להשתמש בכלי, ואני מסכים/ה לתנאי השימוש.</span><span class="en">I have read when not to use this tool, and I agree to the terms of use.</span></span></label>
+    <div class="calmbar">
+      <button class="btn" id="gateGo" type="button" disabled><span class="he">אישור וכניסה</span><span class="en">Agree and enter</span></button>
+      <button class="btn alt" id="gateNo" type="button"><span class="he">לא מתאים לי עכשיו</span><span class="en">Not right for me now</span></button>
+    </div>
+  </div>
+</div>
 <footer>
+  <button class="lnk" id="ftSafety" type="button"><span class="he">בטיחות ותנאי שימוש</span><span class="en">Safety &amp; terms of use</span></button>
   <p><span class="he">מתוך הספר <b>"המלך – מדריך למטפל"</b> מאת רם שמריהו מנשה</span><span class="en">From the book "HaMelech – A Therapist's Guide" by Ram Shmaryahu Menashe</span></p>
   <a class="buy" href="https://bookpod.co.il/book/%D7%94%D7%9E%D7%9C%D7%9A-27438" target="_blank" rel="noopener"><span class="he">לרכישת הספר</span><span class="en">Buy the book</span></a>
   <a class="buy" style="background:var(--soft)" href="https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94" target="_blank" rel="noopener"><span class="he">כל הספרים בבוקפוד</span><span class="en">All books on BookPod</span></a>
@@ -295,7 +331,7 @@ footer{padding-bottom:90px!important}
 <script>
 const ROAD=[
 ["ספריית 54 הקלפים","Card Library"],["מנוע החפיסה הדיגיטלית","Digital Deck Engine"],["מנוע 18 המשחקים","Guided Game Engine"],["שאלות מנחות ה-מ-ל-ך","HMLKh Guided Prompts"],["דילוג ויציאה בטוחה","Skip & Safe Exit"],["מסך בטיחות ותנאי שימוש","Safety Screen & Terms"],["קלף היום","Card of the Day"],["מצב מפגש למטפל","Therapist Session Mode"],["מעקב לפני ואחרי","Mood Tracker (1–10)"],["יומן תובנות","Insights Journal"],["אינדקס נושאים","Topic Finder"],["ספריית המחקר","Research Library"],["נגישות ועברית מלאה","Accessibility & RTL"],["קישור לספר","Buy the Book"],["עבודה בלי אינטרנט","Offline Mode (PWA)"],["משחק בתורות על מכשיר אחד","Pass-and-Play"],["ניקוד למשחק הפגם","Scoring (Game 9)"],["מכתב לעצמי – שמירה וחזרה","Letter to Self Vault"],["דוח התקדמות","Progress Report"],["מקרי בוחן והדרכה","Case Studies & Guide"],["הצע משחק חדש","Suggest a Game"],["חשיפה בכמה מכשירים","Multi-Device Reveal"],["חשבון מטפל","Therapist Accounts"],["ריבוי שפות","Multilingual"],["נתוני מחקר בהסכמה","Opt-in Research Data"],["קישורים לכל האפליקציות","Links to all apps"]];
-const DONE=[1,2,3,4,5,26];
+const DONE=[1,2,3,4,5,6,26];
 const COLORS={s:'var(--he)',m:'var(--mem)',l:'var(--lev)',k:'var(--kaf)',sh:'var(--gold)'};
 const LBL={s:['ה — הרוח','Spirit'],m:['מ — מחשבות','Thoughts'],l:['ל — לב, רגשות','Heart & feelings'],k:['ך — עשייה','Action'],sh:['ש — שיתוף','Sharing']};
 let CARDS=[],shown=[],cur=0;
@@ -447,7 +483,35 @@ function calmClose(end){$('#calm').hidden=true;document.body.style.overflow='';c
   else if(calmFrom&&calmFrom.focus&&calmFrom!==$('#stopBtn'))calmFrom.focus();else $('#stopBtn').focus()}
 $('#stopBtn').onclick=calmOpen;$('#calmBack').onclick=()=>calmClose(false);$('#calmEnd').onclick=()=>calmClose(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#calm').hidden)calmClose(false)});
-showTab(['deck','games'].includes(store('hm_tab'))?store('hm_tab'):'library');
+/* ===== Safety & terms (function 6): text from the book, pages 4–5. Shown once on first entry (hm_terms) and always in the menu ===== */
+const WHENNOT=[
+["משבר אקוטי או מצוקה נפשית חריפה שדורשת התערבות מיידית.","An acute crisis or severe emotional distress that requires immediate intervention."],
+["מחשבות אובדניות פעילות, כוונה או תכנון לפגוע בעצמו/ה או באחר.","Active suicidal thoughts, or an intention or plan to harm oneself or someone else."],
+["פסיכוזה פעילה, בלבול משמעותי במגע עם המציאות, או אפיזודה מאנית חריפה.","Active psychosis, significant confusion in contact with reality, or a severe manic episode."],
+["מצבי סיכון מיידי לחיים או לביטחון הפיזי – של המטופל או של מישהו אחר.","Immediate risk to life or physical safety – of the client or of anyone else."],
+["מצב שבו המטופל מסרב באופן ברור להשתתף, או שהשימוש בקלפים מעצים מצוקה במקום להקל עליה.","The client clearly refuses to take part, or using the cards increases distress instead of easing it."]];
+const TERMS=[
+["העושה במשחק עושה על דעתו ואחריותו, עם כל ההשלכות הישירות והעקיפות, הגופניות והנפשיות.","Anyone using the game does so at their own discretion and responsibility, with all direct and indirect consequences, physical and emotional."],
+["השימוש במשחק מהווה הסכמה כי לא אהיה זכאי לתבוע את רם מנשה או הפועלים מטעמו, באופן ישיר ו/או עקיף.","Using the game constitutes agreement that I will not be entitled to sue Ram Menashe or anyone acting on his behalf, directly and/or indirectly."],
+["המשחק אינו מרפא ו/או מטפל בכל בעיה רפואית ו/או נפשית. הכותב אינו רופא ו/או מרפא.","The game does not cure and/or treat any medical and/or mental health problem. The author is not a doctor and/or healer."],
+["הלמידה והשימוש במשחק בתרגול המתורגל יתקיימו באמצעות הנחיה של מתרגל מוסמך בעל הסמכה.","Learning and using the game in guided practice will take place under the guidance of a certified practitioner."],
+["המשתמש במשחק יבטח את עצמו בביטוח מקצועי מתאים.","The user of the game will hold suitable professional insurance."],
+["© כל הזכויות שמורות. אין להעתיק בכל אופן דיגיטלי ו/או מכני, לשימוש אישי ו/או עסקי. נדרשת הסכמה בכתב מאת רם מנשה.","© All rights reserved. No copying in any digital and/or mechanical form, for personal and/or business use. Written consent from Ram Menashe is required."]];
+const li2=a=>a.map(x=>`<li>${B(esc(x[0]),esc(x[1]))}</li>`).join('');
+document.querySelectorAll('[data-safety]').forEach(el=>el.innerHTML=`<p>${B('הקלפים הם כלי לפתיחת שיחה ולהגדלת ההבעה. הם אינם תחליף להערכה מקצועית או להתערבות דחופה.','The cards are a tool for opening conversation and expanding expression. They are not a substitute for professional assessment or urgent intervention.')}</p>
+<h3>${B('מתי לא להשתמש בכלי','When not to use this tool')}</h3><p style="margin:0">${B('במצבים הבאים יש להימנע משימוש בקלפים ולפנות לעזרה מתאימה:','In the following situations, do not use the cards and turn to suitable help instead:')}</p><ul>${li2(WHENNOT)}</ul>
+<div class="calmhelp"><p style="margin:0 0 6px">${B('במצבים אלו פונים לעזרה מקצועית מיידית: חדר מיון, קו חירום נפשי או הגורם המתאים.','In these situations, seek immediate professional help: an emergency room, a mental health crisis line or the relevant service.')}</p><p style="margin:0"><a href="tel:1201">ער"ן · ERAN 1201</a> · <a href="https://sahar.org.il" target="_blank" rel="noopener">סה"ר · SAHAR</a> · <a href="tel:101">מד"א · Emergency 101</a></p><p style="margin:6px 0 0;font-size:.85rem">${B('מספרי הטלפון פועלים בישראל.','These phone numbers work in Israel.')}</p></div>
+<h3>${B('תנאי השימוש','Terms of use')}</h3><ul class="terms">${li2(TERMS)}</ul><p style="font-size:.82rem;color:var(--muted)">${B('מתוך הספר "המלך – מדריך למטפל", עמודים 4–5. התרגום לאנגלית נועד לנוחות; הנוסח העברי הוא הקובע.','From the book "HaMelech – A Therapist’s Guide", pages 4–5. The English translation is for convenience; the Hebrew text prevails.')}</p>`);
+const gateBg=()=>[...document.body.children].filter(x=>!['gate','calm'].includes(x.id)&&!/^(SCRIPT|DIALOG)$/.test(x.tagName));
+let gateOk=store('hm_terms');
+function sfStatus(){$('#sfOk').innerHTML=gateOk?B('✓ התנאים אושרו במכשיר הזה: '+esc(gateOk.split('-').reverse().join('.')),'✓ Terms accepted on this device: '+esc(gateOk)):''}
+function gate(on){$('#gate').hidden=!on;document.documentElement.style.overflow=on?'hidden':'';gateBg().forEach(x=>x.inert=on);if(on)$('#gateT').focus({preventScroll:true})}
+$('#gateChk').onchange=e=>{$('#gateGo').disabled=!e.target.checked};
+$('#gateGo').onclick=()=>{const d=new Date();gateOk=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');store('hm_terms',gateOk);sfStatus();gate(false);window.scrollTo({top:0});$('.tabs [aria-selected=true]').focus({preventScroll:true})};
+$('#gateNo').onclick=calmOpen;
+$('#ftSafety').onclick=()=>{showTab('safety');$('.tabs').scrollIntoView({block:'start'});$('#tab-safety').focus({preventScroll:true})};
+sfStatus();$('#gateChk').checked=false;if(!gateOk){gate(true);addEventListener('load',()=>{if(!$('#gate').hidden)gate(true)})}
+showTab(['deck','games','safety'].includes(store('hm_tab'))?store('hm_tab'):'library');
 fetch('cards.json').then(r=>r.json()).then(d=>{CARDS=d;render();Deck.load();drawDeck();loadGames()}).catch(()=>{$('#grid').innerHTML='<p>לא הצלחנו לטעון את הקלפים. Could not load the cards.</p>'});
 </script>
 <script src="../apps.js" defer></script>
