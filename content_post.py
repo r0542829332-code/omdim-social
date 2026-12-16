@@ -146,7 +146,9 @@ def choose(state):
         fresh = book_cards()
     order = state.get("content_topics", [])  # מהישן לחדש
     soon = [p for p in fresh if p.get("until") and (datetime.date.fromisoformat(p["until"]) - plan.now().date()).days <= 5]
-    p = min(soon or fresh, key=lambda p: order.index(topic(p)) if topic(p) in order else -1)
+    # מה שעובד מקבל יותר מקום (ביקש רם 16.12.2026): תרגילי שיווי המשקל וסל שיקום עולים בערך פי שניים מנושא רגיל
+    top = {"omdim": 3, "zchut": 3}
+    p = min(soon or fresh, key=lambda p: (order.index(topic(p)) - top.get(topic(p), 0)) if topic(p) in order else -99)
     return p, {"date": plan.today(), "id": p["id"], "done": []}
 
 

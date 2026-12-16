@@ -23,12 +23,31 @@ DAILY = int(os.environ.get("YT_DAILY", "40"))
 COMMENTS_DAILY = int(os.environ.get("YT_COMMENTS_DAILY", "6"))  # תגובות עם קישור: מעט ביום, בניסוחים שונים, כדי לא להיראות כספאם  # 40 פעולות × 50 יחידות = 2,000 מתוך 10,000 ביום, כדי להשאיר מקום להעלאות
 
 
+GIFT_TOP = "🎁 מתנה חינם – 7 תרגילי בוקר לשיווי משקל (PDF): "  # שורה ראשונה בתיאור (ביקש רם 16.12.2026)
+
+
+def gift_top():
+    return GIFT_TOP + utm.tag(SITE + "subscribe/", "youtube", "gift_top") + "\n\n"
+
+
 def block(vid):
     return ("\n\n━━━━━━━━━━\n"
             f"{MARK}: https://www.youtube.com/channel/{CH}?sub_confirmation=1\n"
             f"🌐 כל הספרים, ההרצאות ומוצרי האלוורה: {utm.tag(SITE, 'youtube', 'description')}\n"
             f"🎧 ספרי השמע בספוטיפיי: {SPOTIFY}\n"
+            f"🌱 אתגר 21 יום בטלגרם – תרגיל קצר כל יום, בחינם: {utm.tag(SITE + 'challenge/', 'youtube', 'description')}\n"
+            f"📸 תרגיל קצר כל יום באינסטגרם: https://www.instagram.com/r0542829332/\n"
             f"💬 \"מסר השעה\" – אפליקציה חינמית: {utm.tag(SITE + 'meser/', 'youtube', 'description')}")
+
+
+def new_desc(d):
+    """מתנה בשורה הראשונה + בלוק הקישורים בסוף. פעם אחת לכל סרטון, בעדכון אחד."""
+    d = d.strip()
+    if GIFT_TOP not in d:
+        d = gift_top() + d
+    if MARK not in d:
+        d = d.rstrip() + block(None)
+    return d[:4900]
 
 
 def req(url, data=None, method=None, tok=None):
@@ -174,7 +193,7 @@ def main(mode):
         return
     ids = uploads(tok)
     vs = videos(tok, ids)
-    todo = [v for v in vs if MARK not in v["snippet"].get("description", "")]
+    todo = [v for v in vs if MARK not in v["snippet"].get("description", "") or GIFT_TOP not in v["snippet"].get("description", "")]
     om = [v for v in vs if is_omdim(v)]
     print(f"סרטונים: {len(vs)} | בלי הזמנה להירשם: {len(todo)} | פרקי עומדים על הרגליים: {len(om)} | אפשר לערוך: {can_edit}")
     for v in vs[:8]:
@@ -245,14 +264,22 @@ def main(mode):
                     budget = 0
         inpl[slug] = sorted(have)
     print("רשימות לפי ספר:", {k: len(v) for k, v in inpl.items()})
+    try:  # הנצפים קודם – שם המתנה תיראה הכי הרבה (16.12.2026)
+        vstat = {}
+        for k in range(0, len(vs), 50):
+            j = req(API + "videos?part=statistics&id=" + ",".join(x["id"] for x in vs[k:k + 50]), tok=tok)
+            vstat.update({i["id"]: int(i["statistics"].get("viewCount", 0)) for i in j.get("items", [])})
+        todo = sorted(todo, key=lambda x: -vstat.get(x["id"], 0))
+    except RuntimeError as e:
+        print("מיון לפי צפיות נכשל:", str(e)[:120])
     done = 0
-    title_share = min(10, budget // 2)  # עד 10 עדכוני כותרת ביום עם ביטויי חיפוש (12.12.2026)
+    title_share = min(4, budget // 3)  # עד 10 עדכוני כותרת ביום עם ביטויי חיפוש (12.12.2026)
     for v in todo:
         if budget <= title_share:
             break
         sn = v["snippet"]
         body = {"id": v["id"], "snippet": {"title": sn["title"], "categoryId": sn.get("categoryId", "22"),
-                                           "description": (sn.get("description", "").rstrip() + block(v["id"]))[:4900],
+                                           "description": new_desc(sn.get("description", "")),
                                            "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "iw")}}
         if not sn.get("defaultLanguage"):
             body["snippet"].pop("defaultLanguage")

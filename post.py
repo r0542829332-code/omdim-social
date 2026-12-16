@@ -532,9 +532,12 @@ def yt_access_token():
 
 
 # הזמנה להירשם וקישורים בסוף כל תיאור ביוטיוב (ביקש רם 6.12.2026)
+YT_GIFT_TOP = ("🎁 מתנה חינם – 7 תרגילי בוקר לשיווי משקל (PDF): "
+               "https://r0542829332-code.github.io/omdim-social/subscribe/?utm_source=youtube&utm_medium=social&utm_campaign=gift_top\n\n")  # 16.12.2026
 YT_FOOTER = ("\n\n━━━━━━━━━━\n🔔 להרשמה לערוץ: https://www.youtube.com/channel/UCp42msKfLL-Tm70Fm-X0PCQ?sub_confirmation=1\n"
              "🌐 כל הספרים, ההרצאות ומוצרי האלוורה: https://r0542829332-code.github.io/omdim-social/?utm_source=youtube&utm_medium=social&utm_campaign=description\n"
              "🎧 ספרי השמע בספוטיפיי: https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob\n"
+             "🌱 אתגר 21 יום בטלגרם, בחינם: https://r0542829332-code.github.io/omdim-social/challenge/?utm_source=youtube&utm_medium=social&utm_campaign=description\n"
              "📸 תרגיל קצר כל יום באינסטגרם: https://www.instagram.com/r0542829332/")  # הפניה מיוטיוב לאינסטגרם (13.12.2026)
 
 
@@ -544,7 +547,7 @@ def post_youtube(mp4, title, caption, full=False, yt_title=None, tags=None):
     bn = book_name(title)
     yt_title = yt_title or seo.seo_title(t, bn, full=full)  # כולל ביטוי חיפוש (10.12.2026)
     meta = {"snippet": {"title": yt_title[:100],
-                        "description": (caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
+                        "description": (YT_GIFT_TOP + caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
                         "defaultLanguage": "he", "tags": tags or (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else NEWBOOKS[bn]["tags"] if bn in NEWBOOKS else ["רפואה בבית האדם", "בית בריא", "צ'יגונג", "ספר שמע"] if bn == REFUA else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     data = mp4.read_bytes()
