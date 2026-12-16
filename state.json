@@ -264,7 +264,7 @@
  "weekly_qa": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81:0"
  ],
- "weekly_qa_last": "omdim",
+ "weekly_qa_last": "zchut",
  "goodnews_spare": [],
  "goodnews_day": {
   "item": {
@@ -306,5 +306,8 @@
    }
   }
  },
- "tiktok_sent": "2026-12-16"
+ "tiktok_sent": "2026-12-16",
+ "weekly_qa_zchut": [
+  "פרק 1: מה זה סל שיקום, ולמי מגיע"
+ ]
 }
