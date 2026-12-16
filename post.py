@@ -525,6 +525,38 @@ def post_instagram(mp4, caption):
     return graph_post(f"{IG_USER_ID}/media_publish", {"creation_id": cid}).get("id")
 
 
+def tiktok_handoff(mp4, cap, title):
+    """טיקטוק לא מאשר אפליקציה לשימוש אישי, ולכן (ביקש רם 16.12.2026) הסרטון היומי נשלח לרם בבוט הטלגרם,
+    והוא מעלה אותו לטיקטוק מהטלפון. פעם אחת ביום, רק לצ'אט הפרטי שלו."""
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not tok:
+        return "אין טוקן טלגרם"
+    try:
+        import challenge
+        chat = challenge.load().get("report_chat")
+    except Exception as e:
+        return f"קריאת הצ'אט נכשלה: {e}"
+    if not chat:
+        return "רם עוד לא נרשם לבוט"
+    text = cap.replace("https://", "").strip()
+    head = f"📱 הסרטון של היום לטיקטוק – {title}\nשמרו את הסרטון והעלו אותו לטיקטוק. הכיתוב מוכן בהודעה הבאה (לחיצה ארוכה ← העתקה)."
+    b = "----tt" + str(int(time.time()))
+    parts = [f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+             for k, v in {"chat_id": chat, "caption": head[:1000], "supports_streaming": "true"}.items()]
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="video"; filename="tiktok.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode()
+                 + Path(mp4).read_bytes() + f"\r\n--{b}--\r\n".encode())
+    try:
+        http(f"https://api.telegram.org/bot{tok}/sendVideo", data=b"".join(parts),
+             headers={"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=300)
+        time.sleep(2)
+        tiktok_text = (text + "\n\n🔗 הקישור בפרופיל\n#עומדים_על_הרגליים #שיווי_משקל #גיל_הזהב #בריאות #fyp")[:2200]
+        http(f"https://api.telegram.org/bot{tok}/sendMessage",
+             data=urllib.parse.urlencode({"chat_id": chat, "text": tiktok_text[:4000], "disable_web_page_preview": "true"}).encode())
+        return "נשלח"
+    except Exception as e:
+        return f"שליחה נכשלה: {str(e)[:200]}"
+
+
 def yt_access_token():
     body = urllib.parse.urlencode({"client_id": YT_CLIENT_ID, "client_secret": YT_CLIENT_SECRET,
                                    "refresh_token": YT_REFRESH, "grant_type": "refresh_token"}).encode()
@@ -631,6 +663,19 @@ def main():
                 plan.log(state, kind, ep["title"], bad=[t])
                 save_state(state)
                 log("שגיאה:", errors[-1])
+    # טיקטוק: הסרטון הקצר הראשון של היום נשלח לרם בטלגרם (16.12.2026)
+    if mode == "publish" and todo and not _extra and state.get("tiktok_sent") != _today:
+        ep0 = todo[0]
+        try:
+            mp0 = make_video(ep0, eps.index(ep0) + 1)
+            capf = OUT / f"{mp0.stem}.txt"
+            res = tiktok_handoff(mp0, capf.read_text(encoding="utf-8") if capf.exists() else caption_for(ep0), ep0["title"])
+            log("טיקטוק (שליחה לרם):", res)
+            if res == "נשלח":
+                state["tiktok_sent"] = _today
+                save_state(state)
+        except Exception as e:
+            log("טיקטוק נכשל:", e)
     # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
     if mode == "publish" and "youtube" in targets:
         full_todo = [e for e in eps if e["guid"] not in state.get("youtube_full", [])]
