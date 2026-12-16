@@ -174,7 +174,7 @@ def main():
             cap = caption(p, net)
             if net in ("threads", "telegram"):
                 body, _, tail = cap.partition("\n\n" + MARK)
-                pid = networks.threads(body, tail.split("\n")[0]) if net == "threads" else networks.telegram(url, body, tail)
+                pid = networks.threads(body, tail.split("\n")[0]) if net == "threads" else networks.telegram(img, body, tail)
             else:
                 pid = getattr(networks, net)(url, cap)
             day["done"].append(net)

@@ -262,9 +262,11 @@ def send(net, item):
     if net == "instagram":
         return networks.instagram(img, f"{body}\n\n📰 המקור: {item['source']}\n\n{TAGS}")
     if net == "threads":
-        return networks.threads(body, f"📰 {item['source']}: {item['url']}")
+        # Threads דורש קישור בלי אותיות בעברית. קישור ארוך מדי – מפנים לעמוד שלנו, ושם הקישור למקור
+        link = urllib.parse.quote(item["url"], safe=":/?&=#%+,;@")
+        return networks.threads(body, f"📰 {item['source']}: {link if len(link) <= 260 else utm.tag(SITE, net, 'goodnews')}")
     if net == "telegram":
-        return networks.telegram(img, body, f"{src}\n\n{page}\n\n{TAGS}")
+        return networks.telegram(post.OUT / f"goodnews_{item['date']}.jpg", body, f"{src}\n\n{page}\n\n{TAGS}")
     if net == "youtube":
         return post.post_youtube(post.OUT / "goodnews.mp4", title, f"{body}\n\n{src}\n\n{page}\n\n{TAGS}",
                                  yt_title=networks.cut(title, 60) + " | החדשה הטובה של היום #Shorts",

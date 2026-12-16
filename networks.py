@@ -1,6 +1,7 @@
 """פרסום תמונה + טקסט ברשתות, דרך החיבורים הקיימים בלבד (FB_PAGE_TOKEN, IG_USER_ID, THREADS_TOKEN, TELEGRAM_BOT_TOKEN).
 כל פונקציה מחזירה מזהה פוסט, או זורקת שגיאה. כל הפניות עוברות דרך polite.py."""
 import json, os, time, urllib.error, urllib.parse
+from pathlib import Path
 import polite, post
 
 TG = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -59,8 +60,16 @@ def threads(body, tail):
     return _call("https://graph.threads.net/v1.0/me/threads_publish", creation_id=c["id"], access_token=TH)["id"]
 
 
-def telegram(image_url, body, tail):
-    """תמונה עם כיתוב (עד 1,024 תווים)."""
-    r = _call(f"https://api.telegram.org/bot{TG}/sendPhoto", chat_id=TG_CHAT, photo=image_url,
-              caption=cut(body, 1000 - len(tail)) + "\n\n" + tail)
+def telegram(image_file, body, tail):
+    """תמונה עם כיתוב (עד 1,024 תווים). התמונה נשלחת כקובץ – טלגרם לא מצליח להוריד מכתובות של GitHub Releases (16.12.2026)."""
+    b = "----tg" + str(int(time.time()))
+    parts = [f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+             for k, v in {"chat_id": TG_CHAT, "caption": cut(body, 1000 - len(tail)) + "\n\n" + tail}.items()]
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="photo.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()
+                 + Path(image_file).read_bytes() + f"\r\n--{b}--\r\n".encode())
+    try:
+        r = json.loads(post.http(f"https://api.telegram.org/bot{TG}/sendPhoto", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"}))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} {e.read().decode('utf-8', 'ignore')[:300]}")
     return r["result"]["message_id"]
