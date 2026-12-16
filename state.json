@@ -272,6 +272,28 @@
    "url": "https://www.srugim.co.il/101019009-בגיל-17-בלבד-אוריין-גורן-עשה-היסטוריה",
    "date": "2026-12-16"
   },
-  "done": []
+  "done": [
+   "facebook",
+   "instagram",
+   "youtube",
+   "site"
+  ]
+ },
+ "daily_log": {
+  "2026-12-16": {
+   "goodnews": {
+    "title": "היסטוריה בספרד: כדורגלן ישראלי צעיר בברצלונה",
+    "ok": [
+     "facebook",
+     "instagram",
+     "site",
+     "youtube"
+    ],
+    "bad": [
+     "telegram",
+     "threads"
+    ]
+   }
+  }
  }
 }
