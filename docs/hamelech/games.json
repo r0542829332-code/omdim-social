@@ -1,18 +1,1106 @@
-[{"n": 1, "day": 3, "he": "הבעה", "en": "Expression", "dh": "שולפים קלף אחד ועונים על ארבע שאלות.", "de": "Draw one card and answer four questions.", "v": [{"he": "הבעה", "en": "Expression", "steps": [{"type": "say", "he": "קחו נשימה. אין כאן תשובה נכונה או לא נכונה. כל קלף מתאר משהו חיובי.", "en": "Take a breath. There is no right or wrong answer here. Every card describes something positive."}, {"type": "draw", "n": 1, "up": true, "he": "זה הקלף שלכם. הסתכלו על התמונה רגע.", "en": "This is your card. Look at the picture for a moment."}, {"type": "ask", "he": "ענו בקול או בלב:", "en": "Answer aloud or to yourself:", "q": [["מה הוא עושה?", "What is he doing?"], ["מה הוא חושב?", "What is he thinking?"], ["מה הוא מרגיש?", "What is he feeling?"], ["מתמודד או נמנע?", "Facing it or avoiding it?"]]}]}]},
-{"n": 2, "day": 4, "he": "חיבור", "en": "Connection", "dh": "שני קלפים והקשר ביניהם לחיים שלכם.", "de": "Two cards and how they connect to your life.", "v": [{"he": "חיבור סמוי", "en": "Hidden connection", "steps": [{"type": "say", "he": "חשבו על משהו שעל ליבכם. כל קלף מתאר משהו חיובי.", "en": "Think of something that is on your heart. Every card describes something positive."}, {"type": "draw", "n": 2, "up": false, "he": "שני קלפים הפוכים. נגעו בכל קלף כדי להפוך אותו.", "en": "Two cards face down. Tap each card to flip it."}, {"type": "ask", "he": "ענו בקול או בלב:", "en": "Answer aloud or to yourself:", "q": [["מה הוא עושה?", "What is he doing?"], ["מה הוא חושב?", "What is he thinking?"], ["מה הוא מרגיש?", "What is he feeling?"], ["מה הקשר בין שני הקלפים לחיים שלי?", "How do the two cards connect to my life?"]]}]}, {"he": "חיבור גלוי", "en": "Open connection", "steps": [{"type": "topic", "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):", "en": "Choose a topic that interests you (you can also skip):"}, {"type": "choose", "n": 2, "up": true, "he": "כל הקלפים גלויים. בחרו שני קלפים שמתחברים לנושא.", "en": "All the cards are face up. Choose two cards that connect to the topic."}, {"type": "ask", "he": "ספרו:", "en": "Tell:", "q": [["מה הקשר בין שני הקלפים לחיים שלי?", "How do the two cards connect to my life?"], ["מה גרם לי לבחור דווקא בהם?", "What made me choose these two?"]]}]}, {"he": "חיבור הפוך – סמוי", "en": "Opposite connection – hidden", "steps": [{"type": "topic", "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):", "en": "Choose a topic that interests you (you can also skip):"}, {"type": "draw", "n": 2, "up": false, "he": "שני קלפים הפוכים. נגעו בכל קלף כדי להפוך אותו.", "en": "Two cards face down. Tap each card to flip it."}, {"type": "ask", "he": "ספרו:", "en": "Tell:", "q": [["מה הקשר ההפוך (הנגדי) בין שני הקלפים?", "What is the opposite connection between the two cards?"], ["במה הם שונים זה מזה, ומה כל אחד מוסיף?", "How are they different, and what does each one add?"], ["מה זה מלמד אותי על הנושא שבחרתי?", "What does this teach me about the topic I chose?"]]}]}, {"he": "חיבור הפוך – גלוי", "en": "Opposite connection – open", "steps": [{"type": "topic", "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):", "en": "Choose a topic that interests you (you can also skip):"}, {"type": "choose", "n": 2, "up": true, "he": "כל הקלפים גלויים. בחרו שני קלפים.", "en": "All the cards are face up. Choose two cards."}, {"type": "ask", "he": "ספרו:", "en": "Tell:", "q": [["מה הקשר ההפוך (הנגדי) בין שני הקלפים?", "What is the opposite connection between the two cards?"], ["במה הם שונים זה מזה, ומה כל אחד מוסיף?", "How are they different, and what does each one add?"], ["מה זה מלמד אותי על הנושא שבחרתי?", "What does this teach me about the topic I chose?"]]}]}]},
-{"n": 3, "day": 5, "he": "סיפור", "en": "Story", "dh": "שלושה קלפים: עבר, הווה ועתיד.", "de": "Three cards: past, present and future.", "v": [{"he": "סיפור קצר", "en": "Short story", "steps": [{"type": "topic", "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):", "en": "Think of a topic that is on your heart and choose it (you can also skip):"}, {"type": "draw", "n": 3, "up": true, "he": "שלושה קלפים גלויים.", "en": "Three cards, face up."}, {"type": "ask", "he": "ספרו סיפור קצר מתוך שלושת הקלפים:", "en": "Tell a short story from the three cards:", "q": [["מה קורה בסיפור?", "What happens in the story?"], ["איך הסיפור קשור לחיים שלי?", "How is the story connected to my life?"]]}]}, {"he": "סיפור ארוך – מוסתר", "en": "Long story – hidden", "steps": [{"type": "topic", "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):", "en": "Think of a topic that is on your heart and choose it (you can also skip):"}, {"type": "say", "he": "מערבבים את הקלפים. כלל שחשוב לזכור: כל קלף מתאר משהו חיובי. למשל, ילד עם כאב בגב אומר: אתם יודעים להתמודד עם כאבים, בגוף ובלב.", "en": "Shuffle the cards. A rule to remember: Every card describes something positive. For example, a boy with a sore back means: you know how to cope with pain, in body and in heart."}, {"type": "draw", "n": 3, "up": false, "labels": [["עבר", "Past"], ["הווה", "Present"], ["עתיד", "Future"]], "he": "שלושה קלפים הפוכים. ימין = עבר, מרכז = הווה, שמאל = עתיד. נגעו בכל קלף כדי להפוך אותו.", "en": "Three cards face down. Right = past, middle = present, left = future. Tap each card to flip it."}, {"type": "ask", "labels": [["עבר", "Past"], ["הווה", "Present"], ["עתיד", "Future"]], "he": "ספרו את הסיפור שלכם:", "en": "Tell your story:", "q": [["הקלף הימני – מה הוא מספר על העבר שלי?", "The right card – what does it tell about my past?"], ["הקלף האמצעי – מה הוא מספר על ההווה שלי?", "The middle card – what does it tell about my present?"], ["הקלף השמאלי – איך אהיה בעתיד?", "The left card – how will I be in the future?"], ["מה הדבר החיובי שכל קלף מראה עליי?", "What positive thing does each card show about me?"]]}]}, {"he": "סיפור ארוך – גלוי", "en": "Long story – open", "steps": [{"type": "topic", "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):", "en": "Think of a topic that is on your heart and choose it (you can also skip):"}, {"type": "choose", "n": 3, "up": true, "he": "כל הקלפים גלויים. בחרו שלושה קלפים לסיפור שלכם.", "en": "All the cards are face up. Choose three cards for your story."}, {"type": "ask", "he": "ספרו את הסיפור:", "en": "Tell the story:", "q": [["מה הסיפור שהקלפים מספרים?", "What story do the cards tell?"], ["מה גרם לי לבחור דווקא בהם?", "What made me choose these?"], ["מה הדבר החיובי בסיפור?", "What is the positive thing in the story?"]]}]}]},
-{"n": 4, "day": 8, "he": "מצפן", "en": "Compass", "dh": "איך לפעול נכון עם אדם מסוים.", "de": "How to act well with a certain person."},
-{"n": 5, "day": 16, "he": "סדר", "en": "Order", "dh": "מסדרים קלפים בקבוצות לפי נושא.", "de": "Sort cards into groups by theme."},
-{"n": 6, "day": 3, "he": "היכרות", "en": "Getting to Know", "dh": "בוחרים קלף ומספרים איך הוא קשור לחיים.", "de": "Choose a card and tell how it connects to your life.", "v": [{"he": "בחירה גלויה", "en": "Open choice", "steps": [{"type": "say", "he": "כל הקלפים פרושים כלפי מעלה. הסתכלו עליהם בנחת.", "en": "All the cards are spread face up. Look at them calmly."}, {"type": "choose", "up": true, "he": "בחרו קלף אחד שמושך אתכם.", "en": "Choose one card that draws you."}, {"type": "ask", "he": "ספרו:", "en": "Tell:", "q": [["איך הקלף הזה קשור לחיים שלי?", "How is this card connected to my life?"], ["מה גרם לי לבחור דווקא בו?", "What made me choose this one?"]]}]}, {"he": "בחירה סמויה", "en": "Hidden choice", "steps": [{"type": "say", "he": "הקלפים הפוכים. לא רואים את התמונות. כל קלף מתאר משהו חיובי.", "en": "The cards are face down. The pictures are hidden. Every card describes something positive."}, {"type": "choose", "up": false, "he": "בחרו קלף אחד בלי לראות. נגיעה תהפוך אותו.", "en": "Choose one card without looking. A tap will flip it."}, {"type": "ask", "he": "ספרו:", "en": "Tell:", "q": [["איך הקלף הזה קשור לחיים שלי?", "How is this card connected to my life?"], ["מה הפתיע אותי כשהקלף התגלה?", "What surprised me when the card was revealed?"]]}]}]},
-{"n": 7, "day": 16, "he": "טובים ורעים", "en": "Pleasant & Less Pleasant", "dh": "אין קלף רע, יש קלפים שמעלים חוויה פחות נעימה.", "de": "No card is bad; some bring up a less pleasant feeling."},
-{"n": 8, "day": 16, "he": "זימון", "en": "Invitation", "dh": "בוחרים קלף ומספרים מה מזמינים לחיים.", "de": "Choose a card and tell what you invite into your life."},
-{"n": 9, "day": 17, "he": "הפגם", "en": "The Flaw", "dh": "מחפשים פגם בקלף, עם נקודות.", "de": "Look for a flaw in the card, with points."},
-{"n": 10, "day": 16, "he": "השרשרת", "en": "The Chain", "dh": "סיפור משותף בסבב, קלף אחרי קלף.", "de": "A shared story in a circle, card after card."},
-{"n": 11, "day": 18, "he": "המראה", "en": "The Mirror", "dh": "איך אני רואה את עצמי, ואיך האחר רואה אותי.", "de": "How I see myself, and how the other sees me."},
-{"n": 12, "day": 8, "he": "ציר החיים", "en": "Life Line", "dh": "5–7 קלפים על ציר מ\"היה\" עד \"יהיה\".", "de": "5–7 cards on a line from \"was\" to \"will be\"."},
-{"n": 13, "day": 20, "he": "מכירת הערכים", "en": "Values Exchange", "dh": "קבוצה מציעה תמיכה לכל משתתף.", "de": "A group offers support to each participant."},
-{"n": 14, "day": 18, "he": "ההתאמה הזוגית", "en": "Couple Match", "dh": "שני בני זוג חושפים צורך בו-זמנית.", "de": "Two partners reveal a need at the same time."},
-{"n": 15, "day": 20, "he": "הקערה המשותפת", "en": "The Shared Bowl", "dh": "שולפים קלף כשהשיחה נתקעת.", "de": "Draw a card when the conversation gets stuck."},
-{"n": 16, "day": 10, "he": "מכתב לעצמי", "en": "Letter to Myself", "dh": "שלושה קלפים הופכים למכתב קצר.", "de": "Three cards become a short letter."},
-{"n": 17, "day": 20, "he": "סבב המשפחה", "en": "Family Round", "dh": "כל אחד בוחר חוזקה שהוא רואה באחר.", "de": "Each one chooses a strength they see in another."},
-{"n": 18, "day": 7, "he": "קלף היום", "en": "Card of the Day", "dh": "קלף אחד ליום ושאלה אחת.", "de": "One card a day and one question."}]
+[
+ {
+  "n": 1,
+  "day": 3,
+  "he": "הבעה",
+  "en": "Expression",
+  "dh": "שולפים קלף אחד ועונים על ארבע שאלות.",
+  "de": "Draw one card and answer four questions.",
+  "v": [
+   {
+    "he": "הבעה",
+    "en": "Expression",
+    "steps": [
+     {
+      "type": "say",
+      "he": "קחו נשימה. אין כאן תשובה נכונה או לא נכונה. כל קלף מתאר משהו חיובי.",
+      "en": "Take a breath. There is no right or wrong answer here. Every card describes something positive."
+     },
+     {
+      "type": "draw",
+      "n": 1,
+      "up": true,
+      "he": "זה הקלף שלכם. הסתכלו על התמונה רגע.",
+      "en": "This is your card. Look at the picture for a moment."
+     },
+     {
+      "type": "ask",
+      "he": "ענו בקול או בלב:",
+      "en": "Answer aloud or to yourself:",
+      "q": [
+       [
+        "מה הוא עושה?",
+        "What is he doing?"
+       ],
+       [
+        "מה הוא חושב?",
+        "What is he thinking?"
+       ],
+       [
+        "מה הוא מרגיש?",
+        "What is he feeling?"
+       ],
+       [
+        "מתמודד או נמנע?",
+        "Facing it or avoiding it?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "day": 4,
+  "he": "חיבור",
+  "en": "Connection",
+  "dh": "שני קלפים והקשר ביניהם לחיים שלכם.",
+  "de": "Two cards and how they connect to your life.",
+  "v": [
+   {
+    "he": "חיבור סמוי",
+    "en": "Hidden connection",
+    "steps": [
+     {
+      "type": "say",
+      "he": "חשבו על משהו שעל ליבכם. כל קלף מתאר משהו חיובי.",
+      "en": "Think of something that is on your heart. Every card describes something positive."
+     },
+     {
+      "type": "draw",
+      "n": 2,
+      "up": false,
+      "he": "שני קלפים הפוכים. נגעו בכל קלף כדי להפוך אותו.",
+      "en": "Two cards face down. Tap each card to flip it."
+     },
+     {
+      "type": "ask",
+      "he": "ענו בקול או בלב:",
+      "en": "Answer aloud or to yourself:",
+      "q": [
+       [
+        "מה הוא עושה?",
+        "What is he doing?"
+       ],
+       [
+        "מה הוא חושב?",
+        "What is he thinking?"
+       ],
+       [
+        "מה הוא מרגיש?",
+        "What is he feeling?"
+       ],
+       [
+        "מה הקשר בין שני הקלפים לחיים שלי?",
+        "How do the two cards connect to my life?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "חיבור גלוי",
+    "en": "Open connection",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):",
+      "en": "Choose a topic that interests you (you can also skip):"
+     },
+     {
+      "type": "choose",
+      "n": 2,
+      "up": true,
+      "he": "כל הקלפים גלויים. בחרו שני קלפים שמתחברים לנושא.",
+      "en": "All the cards are face up. Choose two cards that connect to the topic."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו:",
+      "en": "Tell:",
+      "q": [
+       [
+        "מה הקשר בין שני הקלפים לחיים שלי?",
+        "How do the two cards connect to my life?"
+       ],
+       [
+        "מה גרם לי לבחור דווקא בהם?",
+        "What made me choose these two?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "חיבור הפוך – סמוי",
+    "en": "Opposite connection – hidden",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):",
+      "en": "Choose a topic that interests you (you can also skip):"
+     },
+     {
+      "type": "draw",
+      "n": 2,
+      "up": false,
+      "he": "שני קלפים הפוכים. נגעו בכל קלף כדי להפוך אותו.",
+      "en": "Two cards face down. Tap each card to flip it."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו:",
+      "en": "Tell:",
+      "q": [
+       [
+        "מה הקשר ההפוך (הנגדי) בין שני הקלפים?",
+        "What is the opposite connection between the two cards?"
+       ],
+       [
+        "במה הם שונים זה מזה, ומה כל אחד מוסיף?",
+        "How are they different, and what does each one add?"
+       ],
+       [
+        "מה זה מלמד אותי על הנושא שבחרתי?",
+        "What does this teach me about the topic I chose?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "חיבור הפוך – גלוי",
+    "en": "Opposite connection – open",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "בחרו נושא שמעניין אתכם (אפשר גם לדלג):",
+      "en": "Choose a topic that interests you (you can also skip):"
+     },
+     {
+      "type": "choose",
+      "n": 2,
+      "up": true,
+      "he": "כל הקלפים גלויים. בחרו שני קלפים.",
+      "en": "All the cards are face up. Choose two cards."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו:",
+      "en": "Tell:",
+      "q": [
+       [
+        "מה הקשר ההפוך (הנגדי) בין שני הקלפים?",
+        "What is the opposite connection between the two cards?"
+       ],
+       [
+        "במה הם שונים זה מזה, ומה כל אחד מוסיף?",
+        "How are they different, and what does each one add?"
+       ],
+       [
+        "מה זה מלמד אותי על הנושא שבחרתי?",
+        "What does this teach me about the topic I chose?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "day": 5,
+  "he": "סיפור",
+  "en": "Story",
+  "dh": "שלושה קלפים: עבר, הווה ועתיד.",
+  "de": "Three cards: past, present and future.",
+  "v": [
+   {
+    "he": "סיפור קצר",
+    "en": "Short story",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):",
+      "en": "Think of a topic that is on your heart and choose it (you can also skip):"
+     },
+     {
+      "type": "draw",
+      "n": 3,
+      "up": true,
+      "he": "שלושה קלפים גלויים.",
+      "en": "Three cards, face up."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו סיפור קצר מתוך שלושת הקלפים:",
+      "en": "Tell a short story from the three cards:",
+      "q": [
+       [
+        "מה קורה בסיפור?",
+        "What happens in the story?"
+       ],
+       [
+        "איך הסיפור קשור לחיים שלי?",
+        "How is the story connected to my life?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "סיפור ארוך – מוסתר",
+    "en": "Long story – hidden",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):",
+      "en": "Think of a topic that is on your heart and choose it (you can also skip):"
+     },
+     {
+      "type": "say",
+      "he": "מערבבים את הקלפים. כלל שחשוב לזכור: כל קלף מתאר משהו חיובי. למשל, ילד עם כאב בגב אומר: אתם יודעים להתמודד עם כאבים, בגוף ובלב.",
+      "en": "Shuffle the cards. A rule to remember: Every card describes something positive. For example, a boy with a sore back means: you know how to cope with pain, in body and in heart."
+     },
+     {
+      "type": "draw",
+      "n": 3,
+      "up": false,
+      "labels": [
+       [
+        "עבר",
+        "Past"
+       ],
+       [
+        "הווה",
+        "Present"
+       ],
+       [
+        "עתיד",
+        "Future"
+       ]
+      ],
+      "he": "שלושה קלפים הפוכים. ימין = עבר, מרכז = הווה, שמאל = עתיד. נגעו בכל קלף כדי להפוך אותו.",
+      "en": "Three cards face down. Right = past, middle = present, left = future. Tap each card to flip it."
+     },
+     {
+      "type": "ask",
+      "labels": [
+       [
+        "עבר",
+        "Past"
+       ],
+       [
+        "הווה",
+        "Present"
+       ],
+       [
+        "עתיד",
+        "Future"
+       ]
+      ],
+      "he": "ספרו את הסיפור שלכם:",
+      "en": "Tell your story:",
+      "q": [
+       [
+        "הקלף הימני – מה הוא מספר על העבר שלי?",
+        "The right card – what does it tell about my past?"
+       ],
+       [
+        "הקלף האמצעי – מה הוא מספר על ההווה שלי?",
+        "The middle card – what does it tell about my present?"
+       ],
+       [
+        "הקלף השמאלי – איך אהיה בעתיד?",
+        "The left card – how will I be in the future?"
+       ],
+       [
+        "מה הדבר החיובי שכל קלף מראה עליי?",
+        "What positive thing does each card show about me?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "סיפור ארוך – גלוי",
+    "en": "Long story – open",
+    "steps": [
+     {
+      "type": "topic",
+      "he": "חשבו על נושא שעל ליבכם ובחרו אותו (אפשר גם לדלג):",
+      "en": "Think of a topic that is on your heart and choose it (you can also skip):"
+     },
+     {
+      "type": "choose",
+      "n": 3,
+      "up": true,
+      "he": "כל הקלפים גלויים. בחרו שלושה קלפים לסיפור שלכם.",
+      "en": "All the cards are face up. Choose three cards for your story."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו את הסיפור:",
+      "en": "Tell the story:",
+      "q": [
+       [
+        "מה הסיפור שהקלפים מספרים?",
+        "What story do the cards tell?"
+       ],
+       [
+        "מה גרם לי לבחור דווקא בהם?",
+        "What made me choose these?"
+       ],
+       [
+        "מה הדבר החיובי בסיפור?",
+        "What is the positive thing in the story?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "day": 8,
+  "he": "מצפן",
+  "en": "Compass",
+  "dh": "איך לפעול נכון עם אדם מסוים.",
+  "de": "How to act well with a certain person.",
+  "v": [
+   {
+    "he": "מצפן",
+    "en": "Compass",
+    "steps": [
+     {
+      "type": "say",
+      "he": "שאלו את עצמכם: כיצד עליי לפעול נכון עם אדם זה או אחר? למשל חבר, בן משפחה, או עובד שעובד איתכם.",
+      "en": "Ask yourself: how should I act well with this or that person? For example a friend, a family member, or someone who works with you."
+     },
+     {
+      "type": "write",
+      "he": "עם מי? אפשר לכתוב שם או תפקיד, או לדלג.",
+      "en": "With whom? You can write a name or a role, or skip.",
+      "key": "person",
+      "small": true
+     },
+     {
+      "type": "draw",
+      "n": 3,
+      "up": true,
+      "he": "שלושה קלפים. הם מספרים סיפור על הדרך לפעול נכון עם האדם הזה.",
+      "en": "Three cards. They tell a story about the way to act well with this person."
+     },
+     {
+      "type": "ask",
+      "he": "מה הקלפים מספרים?",
+      "en": "What do the cards tell?",
+      "q": [
+       [
+        "מה הקלף הראשון אומר על הגישה שלי אליו?",
+        "What does the first card say about my approach to them?"
+       ],
+       [
+        "מה הקלף השני מבקש ממני להביע?",
+        "What does the second card ask me to express?"
+       ],
+       [
+        "איזו פעולה קטנה מציע הקלף השלישי?",
+        "What small action does the third card suggest?"
+       ],
+       [
+        "אם קלף לא ברור – זה בסדר גמור.",
+        "If a card is not clear – that is perfectly fine."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "day": 16,
+  "he": "סדר",
+  "en": "Order",
+  "dh": "מסדרים קלפים בקבוצות לפי נושא.",
+  "de": "Sort cards into groups by theme.",
+  "v": [
+   {
+    "he": "סדר",
+    "en": "Order",
+    "steps": [
+     {
+      "type": "say",
+      "he": "בוחרים קלף, אומרים מה הנושא שלו ומניחים אותו. כל קלף נוסף – באותו נושא? מצטרף לקבוצה. לא? פותח קבוצה חדשה. עד 5 קבוצות.",
+      "en": "Pick a card, say what its theme is and place it. Each next card – same theme? It joins that group. If not, it starts a new group. Up to 5 groups."
+     },
+     {
+      "type": "sort",
+      "max": 5,
+      "he": "שלפו קלף ושימו אותו בקבוצה:",
+      "en": "Draw a card and put it in a group:"
+     },
+     {
+      "type": "ask",
+      "he": "מבט על הקבוצות",
+      "en": "Looking at the groups",
+      "q": [
+       [
+        "אילו נושאים יצרתי?",
+        "Which themes did I create?"
+       ],
+       [
+        "באיזו קבוצה יש הכי הרבה קלפים, ומה זה אומר לי?",
+        "Which group has the most cards, and what does that tell me?"
+       ],
+       [
+        "איזו קבוצה הכי קרובה לחיים שלי עכשיו?",
+        "Which group is closest to my life right now?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "day": 3,
+  "he": "היכרות",
+  "en": "Getting to Know",
+  "dh": "בוחרים קלף ומספרים איך הוא קשור לחיים.",
+  "de": "Choose a card and tell how it connects to your life.",
+  "v": [
+   {
+    "he": "בחירה גלויה",
+    "en": "Open choice",
+    "steps": [
+     {
+      "type": "say",
+      "he": "כל הקלפים פרושים כלפי מעלה. הסתכלו עליהם בנחת.",
+      "en": "All the cards are spread face up. Look at them calmly."
+     },
+     {
+      "type": "choose",
+      "up": true,
+      "he": "בחרו קלף אחד שמושך אתכם.",
+      "en": "Choose one card that draws you."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו:",
+      "en": "Tell:",
+      "q": [
+       [
+        "איך הקלף הזה קשור לחיים שלי?",
+        "How is this card connected to my life?"
+       ],
+       [
+        "מה גרם לי לבחור דווקא בו?",
+        "What made me choose this one?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "he": "בחירה סמויה",
+    "en": "Hidden choice",
+    "steps": [
+     {
+      "type": "say",
+      "he": "הקלפים הפוכים. לא רואים את התמונות. כל קלף מתאר משהו חיובי.",
+      "en": "The cards are face down. The pictures are hidden. Every card describes something positive."
+     },
+     {
+      "type": "choose",
+      "up": false,
+      "he": "בחרו קלף אחד בלי לראות. נגיעה תהפוך אותו.",
+      "en": "Choose one card without looking. A tap will flip it."
+     },
+     {
+      "type": "ask",
+      "he": "ספרו:",
+      "en": "Tell:",
+      "q": [
+       [
+        "איך הקלף הזה קשור לחיים שלי?",
+        "How is this card connected to my life?"
+       ],
+       [
+        "מה הפתיע אותי כשהקלף התגלה?",
+        "What surprised me when the card was revealed?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "day": 16,
+  "he": "טובים ורעים",
+  "en": "Pleasant & Less Pleasant",
+  "dh": "אין קלף רע, יש קלפים שמעלים חוויה פחות נעימה.",
+  "de": "No card is bad; some bring up a less pleasant feeling.",
+  "v": [
+   {
+    "he": "טובים ורעים",
+    "en": "Pleasant & less pleasant",
+    "steps": [
+     {
+      "type": "say",
+      "he": "אין קלף רע, אבל יש קלפים שמעלים בנו חוויה פחות נעימה. כל שחקן מקבל 10 קלפים סמויים.",
+      "en": "There is no bad card, but some cards bring up a less pleasant feeling. Each player gets 10 hidden cards."
+     },
+     {
+      "type": "players",
+      "min": 1,
+      "max": 6,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 1). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 1). Names stay only on this device."
+     },
+     {
+      "type": "piles",
+      "n": 10,
+      "he": "בתורו, כל שחקן הופך קלף, מספר מה הוא רואה, ומניח אותו בערימה: נעים או פחות נעים.",
+      "en": "In turn, each player flips a card, says what they see, and places it in a pile: pleasant or less pleasant."
+     },
+     {
+      "type": "ask",
+      "he": "מה גילינו?",
+      "en": "What did we find?",
+      "q": [
+       [
+        "מה משותף לקלפים בערימה הנעימה?",
+        "What do the cards in the pleasant pile have in common?"
+       ],
+       [
+        "איזה קלף \"פחות נעים\" מלמד אותי משהו טוב?",
+        "Which \"less pleasant\" card teaches me something good?"
+       ],
+       [
+        "מה הפתיע אותי בערימות של האחרים?",
+        "What surprised me in the others' piles?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "day": 16,
+  "he": "זימון",
+  "en": "Invitation",
+  "dh": "בוחרים קלף ומספרים מה מזמינים לחיים.",
+  "de": "Choose a card and tell what you invite into your life.",
+  "v": [
+   {
+    "he": "זימון",
+    "en": "Invitation",
+    "steps": [
+     {
+      "type": "players",
+      "min": 1,
+      "max": 12,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 1). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 1). Names stay only on this device."
+     },
+     {
+      "type": "choose",
+      "he": "כל הקלפים פרוסים. בחרו קלף וספרו: מה אני מזמן לחיים שלי, שקשור לקלף הזה?",
+      "en": "All the cards are spread out. Choose a card and tell: what am I inviting into my life that connects to this card?",
+      "n": 1,
+      "up": true,
+      "each": true
+     },
+     {
+      "type": "ask",
+      "he": "לסיום",
+      "en": "To finish",
+      "q": [
+       [
+        "מה אני עושה השבוע כדי לפתוח את הדלת למה שזימנתי?",
+        "What will I do this week to open the door to what I invited?"
+       ],
+       [
+        "מה שמעתי מהאחרים שנגע בי?",
+        "What did I hear from the others that touched me?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "day": 17,
+  "he": "הפגם",
+  "en": "The Flaw",
+  "dh": "מחפשים פגם בקלף, עם נקודות.",
+  "de": "Look for a flaw in the card, with points.",
+  "v": [
+   {
+    "he": "הפגם",
+    "en": "The Flaw",
+    "steps": [
+     {
+      "type": "players",
+      "min": 2,
+      "max": 6,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 2). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 2). Names stay only on this device."
+     },
+     {
+      "type": "say",
+      "he": "מערבבים. שולפים קלף ומחפשים בו פגם. מצאתם – נקודה. לא מצאתם – השחקן הבא מנסה. אף אחד לא מצא – הקלף יוצא הצידה. זה המשחק היחיד עם ניקוד, והוא בשביל הכיף.",
+      "en": "Shuffle. Draw a card and look for a flaw in it. Found one – a point. Did not – the next player tries. Nobody found one – the card is set aside. This is the only game with points, and it is just for fun."
+     },
+     {
+      "type": "flaw",
+      "he": "מצאו פגם בקלף:",
+      "en": "Find a flaw in the card:"
+     },
+     {
+      "type": "ask",
+      "he": "לסיום",
+      "en": "To finish",
+      "q": [
+       [
+        "איך הרגיש לחפש פגמים?",
+        "How did it feel to look for flaws?"
+       ],
+       [
+        "האם פגם יכול להיות גם יופי?",
+        "Can a flaw also be a beauty?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "day": 16,
+  "he": "השרשרת",
+  "en": "The Chain",
+  "dh": "סיפור משותף בסבב, קלף אחרי קלף.",
+  "de": "A shared story in a circle, card after card.",
+  "v": [
+   {
+    "he": "השרשרת",
+    "en": "The Chain",
+    "steps": [
+     {
+      "type": "players",
+      "min": 3,
+      "max": 12,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 3). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 3). Names stay only on this device."
+     },
+     {
+      "type": "say",
+      "he": "יושבים במעגל. כל אחד בתורו שולף קלף וממשיך את הסיפור המשותף, ומחבר אותו לקלף החדש.",
+      "en": "Sit in a circle. In turn, each one draws a card and continues the shared story, connecting it to the new card."
+     },
+     {
+      "type": "chain",
+      "each": true,
+      "he": "שלפו קלף והמשיכו את הסיפור:",
+      "en": "Draw a card and continue the story:"
+     },
+     {
+      "type": "ask",
+      "he": "בסיום הסבב",
+      "en": "At the end of the round",
+      "q": [
+       [
+        "איזה חלק בסיפור הרגיש לי הכי קרוב אישית?",
+        "Which part of the story felt closest to me personally?"
+       ],
+       [
+        "איך נגמר הסיפור, ואיך הייתי רוצה שייגמר?",
+        "How did the story end, and how would I like it to end?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "day": 18,
+  "he": "המראה",
+  "en": "The Mirror",
+  "dh": "איך אני רואה את עצמי, ואיך האחר רואה אותי.",
+  "de": "How I see myself, and how the other sees me.",
+  "v": [
+   {
+    "he": "המראה",
+    "en": "The Mirror",
+    "steps": [
+     {
+      "type": "players",
+      "min": 2,
+      "max": 2,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 2). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 2). Names stay only on this device."
+     },
+     {
+      "type": "choose",
+      "he": "בחרו בסתר קלף שמייצג איך אתם רואים את עצמכם כרגע. השני לא מסתכל.",
+      "en": "Secretly choose a card that shows how you see yourself right now. The other one does not look.",
+      "n": 1,
+      "up": true,
+      "each": true,
+      "hide": true
+     },
+     {
+      "type": "choose",
+      "he": "עכשיו בחרו בסתר קלף שמייצג איך אתם חושבים שהאחר רואה אתכם.",
+      "en": "Now secretly choose a card that shows how you think the other sees you.",
+      "n": 1,
+      "up": true,
+      "each": true,
+      "hide": true
+     },
+     {
+      "type": "show",
+      "he": "חושפים יחד את כל הקלפים.",
+      "en": "Reveal all the cards together.",
+      "reveal": true
+     },
+     {
+      "type": "ask",
+      "he": "משווים ומשוחחים",
+      "en": "Compare and talk",
+      "q": [
+       [
+        "איפה היה דמיון מפתיע?",
+        "Where was there a surprising similarity?"
+       ],
+       [
+        "איפה היה פער?",
+        "Where was there a gap?"
+       ],
+       [
+        "מה אני לוקח מהשיחה הזו?",
+        "What do I take from this conversation?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "day": 8,
+  "he": "ציר החיים",
+  "en": "Life Line",
+  "dh": "5–7 קלפים על ציר מ\"היה\" עד \"יהיה\".",
+  "de": "5–7 cards on a line from \"was\" to \"will be\".",
+  "v": [
+   {
+    "he": "ציר החיים",
+    "en": "Life Line",
+    "steps": [
+     {
+      "type": "say",
+      "he": "דמיינו ציר על השולחן: בצד אחד \"היה\", בצד השני \"יהיה\".",
+      "en": "Imagine a line on the table: on one side \"was\", on the other \"will be\"."
+     },
+     {
+      "type": "choose",
+      "he": "בחרו 5 קלפים גלויים, לפי הסדר: מהעבר הרחוק ועד העתיד.",
+      "en": "Choose 5 face-up cards, in order: from the far past to the future.",
+      "n": 5,
+      "up": true
+     },
+     {
+      "type": "ask",
+      "he": "עוברים קלף אחר קלף",
+      "en": "Card by card",
+      "q": [
+       [
+        "מה כל קלף מייצג בנקודה הזו בחיים?",
+        "What does each card represent at this point in life?"
+       ],
+       [
+        "אילו תבניות חוזרות?",
+        "Which patterns repeat?"
+       ],
+       [
+        "לאן הציר נראה ממשיך מכאן?",
+        "Where does the line seem to go from here?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "day": 20,
+  "he": "מכירת הערכים",
+  "en": "Values Exchange",
+  "dh": "קבוצה מציעה תמיכה לכל משתתף.",
+  "de": "A group offers support to each participant.",
+  "v": [
+   {
+    "he": "מכירת הערכים",
+    "en": "Values Exchange",
+    "steps": [
+     {
+      "type": "players",
+      "min": 4,
+      "max": 12,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 4). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 4). Names stay only on this device."
+     },
+     {
+      "type": "deal",
+      "n": 3,
+      "each": true,
+      "he": "הקלפים שלכם. הציגו קלף אחד והסבירו למה אתם צריכים חיזוק בתחום הזה עכשיו. שאר הקבוצה מציעה איך לתמוך בכם בפועל.",
+      "en": "Your cards. Present one card and explain why you need strengthening in this area now. The rest of the group suggests how to support you in practice."
+     },
+     {
+      "type": "ask",
+      "he": "לסיום",
+      "en": "To finish",
+      "q": [
+       [
+        "איזו הצעת עזרה אני לוקח איתי?",
+        "Which offer of help am I taking with me?"
+       ],
+       [
+        "למי אני יכול לעזור השבוע?",
+        "Whom can I help this week?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "day": 18,
+  "he": "ההתאמה הזוגית",
+  "en": "Couple Match",
+  "dh": "שני בני זוג חושפים צורך בו-זמנית.",
+  "de": "Two partners reveal a need at the same time.",
+  "v": [
+   {
+    "he": "ההתאמה הזוגית",
+    "en": "Couple Match",
+    "steps": [
+     {
+      "type": "players",
+      "min": 2,
+      "max": 2,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 2). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 2). Names stay only on this device."
+     },
+     {
+      "type": "topic",
+      "he": "על מה הסבב? בחרו נושא (או דלגו):",
+      "en": "What is this round about? Choose a topic (or skip):"
+     },
+     {
+      "type": "choose",
+      "he": "בחרו בסתר קלף שמייצג צורך שאתם מרגישים כלפי הקשר כרגע.",
+      "en": "Secretly choose a card that shows a need you feel toward the relationship right now.",
+      "n": 1,
+      "up": true,
+      "each": true,
+      "hide": true
+     },
+     {
+      "type": "show",
+      "he": "חושפים בו-זמנית.",
+      "en": "Reveal at the same time.",
+      "reveal": true
+     },
+     {
+      "type": "ask",
+      "he": "משוחחים",
+      "en": "Talk",
+      "q": [
+       [
+        "אם הקלפים דומים: איך מחזקים יחד את אותו הצורך?",
+        "If the cards are similar: how do we strengthen this need together?"
+       ],
+       [
+        "אם הם שונים: איך שני הצרכים מתקיימים זה לצד זה, בלי שאחד \"מנצח\"?",
+        "If they are different: how can both needs live side by side, without one \"winning\"?"
+       ],
+       [
+        "אפשר לשחק שוב על היום, השבוע או השנה הקרובה.",
+        "You can play again about today, this week, or the coming year."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "day": 20,
+  "he": "הקערה המשותפת",
+  "en": "The Shared Bowl",
+  "dh": "שולפים קלף כשהשיחה נתקעת.",
+  "de": "Draw a card when the conversation gets stuck.",
+  "v": [
+   {
+    "he": "הקערה המשותפת",
+    "en": "The Shared Bowl",
+    "steps": [
+     {
+      "type": "say",
+      "he": "כל הקלפים הפוכים בקערה. בכל פעם שהשיחה הקבוצתית או המשפחתית נתקעת, מישהו שולף קלף.",
+      "en": "All the cards are face down in a bowl. Whenever the group or family conversation gets stuck, someone draws a card."
+     },
+     {
+      "type": "bowl",
+      "he": "הקלף הוא נקודת מוצא לשיתוף קצר. אין חובה להגיב – מי שלא מתחבר מעביר הלאה.",
+      "en": "The card is a starting point for a short share. No one has to respond – whoever does not connect passes it on."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "day": 10,
+  "he": "מכתב לעצמי",
+  "en": "Letter to Myself",
+  "dh": "שלושה קלפים הופכים למכתב קצר.",
+  "de": "Three cards become a short letter.",
+  "v": [
+   {
+    "he": "מכתב לעצמי",
+    "en": "Letter to Myself",
+    "steps": [
+     {
+      "type": "choose",
+      "he": "בחרו שלושה קלפים: קושי מהעבר, המצב הנוכחי, ותקווה לעתיד.",
+      "en": "Choose three cards: a difficulty from the past, the present situation, and a hope for the future.",
+      "n": 3,
+      "up": true,
+      "labels": [
+       [
+        "קושי מהעבר",
+        "Past difficulty"
+       ],
+       [
+        "עכשיו",
+        "Now"
+       ],
+       [
+        "תקווה",
+        "Hope"
+       ]
+      ]
+     },
+     {
+      "type": "write",
+      "he": "כתבו מכתב קצר לעצמכם, ושלבו בו את שלושת הקלפים כפרקים במכתב.",
+      "en": "Write a short letter to yourself, weaving the three cards in as chapters of the letter.",
+      "key": "letter",
+      "letter": true
+     },
+     {
+      "type": "say",
+      "he": "רצוי לקרוא את המכתב בקול – לבד או עם המטפל. המכתב נשמר ב\"יומן\" כדי לחזור אליו במפגש הבא ולראות מה השתנה.",
+      "en": "It is good to read the letter aloud – alone or with the therapist. The letter is saved in the \"Journal\" so you can return to it next time and see what changed."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "day": 20,
+  "he": "סבב המשפחה",
+  "en": "Family Round",
+  "dh": "כל אחד בוחר חוזקה שהוא רואה באחר.",
+  "de": "Each one chooses a strength they see in another.",
+  "v": [
+   {
+    "he": "סבב המשפחה",
+    "en": "Family Round",
+    "steps": [
+     {
+      "type": "say",
+      "he": "מומלץ לסיום מפגש משפחתי, כמחווה חיובית – ולא בשלבים מוקדמים של קונפליקט משפחתי גבוה.",
+      "en": "Recommended as a positive gesture at the end of a family session – not in early stages of high family conflict."
+     },
+     {
+      "type": "players",
+      "min": 3,
+      "max": 12,
+      "he": "מי משחק? כתבו את שמות המשתתפים (לפחות 3). השמות נשארים רק במכשיר הזה.",
+      "en": "Who is playing? Write the players' names (at least 3). Names stay only on this device."
+     },
+     {
+      "type": "choose",
+      "he": "בחרו קלף שמייצג חוזקה שאתם רואים אצל בן משפחה אחר – לא אצלכם. הציגו אותו והסבירו למה בחרתם בו עבורו.",
+      "en": "Choose a card that shows a strength you see in another family member – not in yourself. Show it and explain why you chose it for them.",
+      "n": 1,
+      "up": true,
+      "each": true
+     },
+     {
+      "type": "ask",
+      "he": "מי שקיבל קלף",
+      "en": "Whoever received a card",
+      "q": [
+       [
+        "איך הרגיש לשמוע את זה?",
+        "How did it feel to hear this?"
+       ],
+       [
+        "מה אני רוצה להגיד בחזרה?",
+        "What do I want to say back?"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "day": 7,
+  "he": "קלף היום",
+  "en": "Card of the Day",
+  "dh": "קלף אחד ליום ושאלה אחת.",
+  "de": "One card a day and one question.",
+  "v": [
+   {
+    "he": "קלף היום",
+    "en": "Card of the Day",
+    "steps": [
+     {
+      "type": "daily",
+      "he": "הקלף שלכם להיום:",
+      "en": "Your card for today:"
+     }
+    ]
+   }
+  ]
+ }
+]
