@@ -52,9 +52,8 @@ def gemini(prompt, search=True):
     return None, []
 
 
-# geektime הוסר 16.12.2026: האתר חוסם פניות אוטומטיות (403), ומכבדים את זה
-RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.maariv.co.il/Rss/RssChadashot", "https://www.srugim.co.il/feed",
-       "https://www.israel21c.org/feed/", "https://nocamels.com/feed/")
+# geektime ו-israel21c חוסמים פניות אוטומטיות (403) – מכבדים את זה ולא פונים אליהם
+RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.maariv.co.il/Rss/RssChadashot", "https://www.srugim.co.il/feed")
 
 
 def rss_items(used):
