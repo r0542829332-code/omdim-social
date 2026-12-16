@@ -1,10 +1,10 @@
 {
- "from": "2026-11-17",
- "to": "2026-12-15",
- "views": 1640,
- "minutes": 349,
+ "from": "2026-11-18",
+ "to": "2026-12-16",
+ "views": 1827,
+ "minutes": 381,
  "subs_gained": 7,
- "avg_view_seconds": 38,
+ "avg_view_seconds": 37,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -19,6 +19,12 @@
    "minutes": 5
   },
   {
+   "title": "הקדמת המחבר: טכנאי של מילים, והקדמה: מילה שבונה, מילה שמרפאה | NLP ותנ\"ך – כוחן של מילים #Shorts",
+   "url": "https://youtu.be/DW11OpvpOIs",
+   "views": 68,
+   "minutes": 2
+  },
+  {
    "title": "פרק 10: שמחה והליכה | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/mqL4SpHz5Es",
    "views": 65,
@@ -29,42 +35,36 @@
    "url": "https://youtu.be/O9WbZORpIio",
    "views": 62,
    "minutes": 8
-  },
-  {
-   "title": "פרק 3: פתח דבר: אמא | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
-   "url": "https://youtu.be/xVBH9aK691Q",
-   "views": 54,
-   "minutes": 2
   }
  ],
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1267
+   "views": 1400
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 172
+   "views": 187
   },
   {
    "source": "YT_SEARCH",
-   "views": 79
+   "views": 82
+  },
+  {
+   "source": "YT_CHANNEL",
+   "views": 63
   },
   {
    "source": "SUBSCRIBER",
    "views": 47
   },
   {
-   "source": "YT_CHANNEL",
-   "views": 33
-  },
-  {
    "source": "NO_LINK_OTHER",
-   "views": 15
+   "views": 17
   },
   {
    "source": "EXT_URL",
-   "views": 15
+   "views": 16
   },
   {
    "source": "PLAYLIST",
@@ -72,7 +72,7 @@
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 4
+   "views": 5
   },
   {
    "source": "NOTIFICATION",
