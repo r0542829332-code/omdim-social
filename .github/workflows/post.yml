@@ -11,7 +11,7 @@ on:
         default: ""
       max:
         description: "כמה קטעים לפרסם בריצה הזו"
-        default: "2"
+        default: "1"
 
 permissions:
   contents: write
@@ -28,8 +28,8 @@ jobs:
       FEED_URL: ${{ vars.FEED_URL || 'https://r0542829332-code.github.io/omdim-social/feed.xml' }}
       SHOW_URL: ${{ vars.SHOW_URL }}
       PRIORITY_BOOK: ${{ inputs.book }}
-      MAX_PER_RUN: ${{ inputs.max || '2' }}   # כל יום: קטע של "רפואה בבית האדם" וקטע של "זכות, לא בושה" (ביקש רם 8.12.2026)
-      MAX_FULL_PER_RUN: "2"   # 2 פרקים מלאים ביום (אושר ע"י רם 1.12.2026). מכסת יוטיוב: 1,600 יחידות להעלאה מתוך 10,000 ביום
+      MAX_PER_RUN: ${{ inputs.max || '1' }}   # יצירה אחת ביום בכל נכס (ביקש רם 16.12.2026, ראו plan.py)
+      MAX_FULL_PER_RUN: "1"   # הפרק המלא של היצירה היומית (16.12.2026; קודם 2). מכסת יוטיוב: 1,600 יחידות להעלאה מתוך 10,000 ביום
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

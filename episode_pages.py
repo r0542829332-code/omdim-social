@@ -7,7 +7,7 @@ python episode_pages.py pins           - תמונת פין לכל פרק (docs/p
 """
 import polite  # פניות מנומסות – ראו polite.py
 import books_info
-import html, json, os, sys, time, urllib.request, urllib.error, email.utils
+import datetime, html, json, os, sys, time, urllib.request, urllib.error, email.utils
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -106,6 +106,14 @@ def cmd_pins():
                    f"<description>{e(desc[:480])}</description>"
                    f"<enclosure url=\"{imgurl}\" type=\"image/jpeg\" length=\"0\"/>"
                    f"<media:content url=\"{imgurl}\" medium=\"image\" type=\"image/jpeg\"/></item>")
+    # החדשה הטובה של היום (16.12.2026) – פין אחד ביום, מוביל לעמוד החדשות הטובות באתר
+    gn = ROOT / "docs" / "goodnews" / "news.json"
+    for n in (json.loads(gn.read_text(encoding="utf-8"))[:30] if gn.exists() else []):
+        url, imgurl = f"{HOME}goodnews/#{n['date']}", f"{HOME}goodnews/img/{n['date']}.jpg"
+        when = email.utils.format_datetime(datetime.datetime.fromisoformat(n["date"] + "T09:00:00+00:00"))
+        rss.append(f"<item><title>{e(n['title'])} | החדשה הטובה של היום</title><link>{e(url)}</link><guid>{e(url)}</guid><pubDate>{when}</pubDate>"
+                   f"<description>{e((n['summary'] + ' | המקור: ' + n['source'])[:480])}</description>"
+                   f"<enclosure url=\"{imgurl}\" type=\"image/jpeg\" length=\"0\"/><media:content url=\"{imgurl}\" medium=\"image\" type=\"image/jpeg\"/></item>")
     # פין לכל ספר: עטיפה שמובילה לדף המתנה (10.12.2026)
     import shutil
     covers = {"refua": ROOT / "refua" / "cover.jpg", **{p.parent.name: p for p in (ROOT / "books").glob("*/cover.jpg")}}

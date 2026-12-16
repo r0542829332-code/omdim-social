@@ -6,12 +6,13 @@
 import polite  # פניות מנומסות – ראו polite.py
 import html, json, os, sys, urllib.error, urllib.request, urllib.parse
 import post
+import plan
 import utm
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHAT", "@omdim_al_haraglayim").strip()
 LINKS = "https://r0542829332-code.github.io/omdim-social/links/"
-MAX = int(os.environ.get("TG_MAX_PER_RUN", "2"))  # קטע מכל ספר חדש ביום (8.12.2026)
+MAX = int(os.environ.get("TG_MAX_PER_RUN", "1"))  # יצירה אחת ביום (16.12.2026)
 
 
 def tg(method, **params):
@@ -47,6 +48,8 @@ def threads_post(ep, link):
 def main():
     if not TOKEN:
         print("אין TELEGRAM_BOT_TOKEN - מדלג על טלגרם"); return
+    if plan.card_day() and not os.environ.get("PRIORITY_BOOK", "").strip():
+        print("היום היצירה בטלגרם וב-Threads היא כרטיס או השאלה השבועית (plan.py) - בלי קטע שמע"); return
     me = tg("getMe")
     print("בוט:", me.get("result", {}).get("username") if me.get("ok") else me)
     state = post.load_state()
@@ -73,6 +76,7 @@ def main():
         state["tg_last_book"] = "zchut" if ep["title"].startswith(post.ZCHUT) else "omdim"
         threads_post(ep, link)
         state.setdefault("telegram", []).append(ep["guid"])
+        plan.log(state, "creation", ep["title"], ok=["telegram"])
         post.save_state(state)
 
 

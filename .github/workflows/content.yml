@@ -1,7 +1,7 @@
-name: פוסט תוכן יומי
+name: כרטיס היצירה של היום
 
-# פוסט אחד ביום מתוך content_queue.json (30 פוסטים, יחס 4:1 תוכן/מוצרים). אושר ע"י רם ב-1.12.2026.
-# כל יום ב-08:37 UTC (10:37 שעון ישראל בחורף). לא מפרסם לקבוצות פייסבוק.
+# ספר / אפליקציה / הרצאה / מוצר – נושא אחר בכל פעם, לפייסבוק, אינסטגרם, Threads וטלגרם. הימים והשעה: sched.py ו-plan.py.
+# לא מפרסם לקבוצות פייסבוק.
 on:
   workflow_dispatch:
     inputs:
@@ -24,6 +24,8 @@ jobs:
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
       GH_TOKEN: ${{ github.token }}
     steps:

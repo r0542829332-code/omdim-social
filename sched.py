@@ -1,6 +1,7 @@
 """מתזמן אמין: GitHub מאחר בשעות (ולפעמים מדלג) על תזמונים קבועים, ולכן תזמון אחד שרץ כל ~20 דקות
 בודק מה הגיע זמנו לפי שעון ישראל ומפעיל כל פעולה פעם אחת ביום. המצב נשמר ב-stats/sched_state.json."""
 import datetime, json, subprocess
+import plan
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -10,16 +11,17 @@ ST = ROOT / "stats" / "sched_state.json"
 JOBS = [
     ("stats.yml", "07:41", None, 12),
     ("report.yml", "08:13", None, 6),
-    ("goodnews.yml", "11:47", None, 6),       # אחרי שהכתיבה וההקראה של הבוקר מסתיימות (ב-10:01 התנגש בהן ב-Gemini)
-    ("zchut.yml", "10:03", None, 12),           # מיד אחרי איפוס המכסה היומית של Gemini (10:00 שעון ישראל)
-    ("audio-rotation.yml", "10:07", None, 8),  # הקראה מעגלית: ספר 1, ספר 2, ספר 3... (ביקש רם 8.12.2026)
+    # התוכנית היומית לכל הנכסים: plan.py (16.12.2026). בוקר – חדשה טובה; ערב – יצירה אחת.
+    ("goodnews.yml", "10:02", None, 6),         # ראשונה אחרי איפוס המכסה היומית של Gemini (10:00), לפני הכתיבה וההקראה שמסיימות אותה
+    ("goodnews.yml#2", "13:47", None, 4),       # ניסיון שני: משלים רק מה שלא עלה בבוקר; אם הכול עלה – לא עושה כלום
+    ("zchut.yml", "10:12", None, 12),           # כתיבה, אחרי החדשה הטובה
+    ("audio-rotation.yml", "10:20", None, 8),  # הקראה מעגלית: ספר 1, ספר 2, ספר 3... (ביקש רם 8.12.2026)
     ("transcribe.yml", "12:07", None, 8),     # תמלול יומי אחרי ההקראה (workflow_run לא נדלק כשהפיד מופעל אוטומטית)
-    ("content.yml", "10:37", (0, 2, 4, 6), 8),  # יום כן יום לא - פחות כמות, יותר איכות (ביקש רם 9.12.2026)
     ("episode-pages.yml", "14:23", None, 9),
-    ("bluesky.yml", "18:13", (6, 1, 3), 5),      # ראשון, שלישי, חמישי
-    ("post.yml", "18:17", None, 5),
-    ("weekly-qa.yml", "18:27", (2,), 5),        # רביעי
-    ("ig-hanukkah.yml", "19:41", None, 4),
+    ("bluesky.yml", "18:03", None, 5),           # ציטוט אחד ביום
+    ("content.yml", "18:17", plan.CARD_DAYS, 5),  # כרטיס יצירה
+    ("post.yml", "18:37", None, 5),             # קטע מספר שמע (בימי כרטיס – רק ליוטיוב)
+    ("weekly-qa.yml", "19:07", (plan.QA_DAY,), 4),  # רביעי: היצירה של טלגרם ו-Threads
     ("yt-improve.yml", "20:47", None, 3),       # אחרי ההעלאות של היום, כדי לא לגזול מכסה
     ("health.yml", "07:37", (6,), 12),          # ראשון
     ("weekly.yml", "08:23", (6,), 12),          # ראשון
@@ -31,7 +33,7 @@ def tick():
     st = json.loads(ST.read_text(encoding="utf-8")) if ST.exists() else {}
     today = now.date().isoformat()
     for wf, hm, days, late in JOBS:
-        if not (ROOT / ".github" / "workflows" / wf).exists():
+        if not (ROOT / ".github" / "workflows" / wf.split("#")[0]).exists():
             continue
         if days is not None and now.weekday() not in days:
             continue
@@ -41,7 +43,7 @@ def tick():
             continue
         if (now - due).total_seconds() > late * 3600:
             print("דילוג (מאוחר מדי היום):", wf); st[wf] = today; continue
-        r = subprocess.run(["gh", "workflow", "run", wf, "--ref", "main"], capture_output=True, text=True)
+        r = subprocess.run(["gh", "workflow", "run", wf.split("#")[0], "--ref", "main"], capture_output=True, text=True)
         print("הופעל:" if r.returncode == 0 else "נכשל:", wf, r.stderr.strip()[:200])
         if r.returncode == 0:
             st[wf] = today

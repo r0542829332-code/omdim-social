@@ -1,36 +1,66 @@
-name: החדשה הטובה של היום – פייסבוק
+name: החדשה הטובה של היום – כל הנכסים
 
-# כל בוקר 09:17 שעון ישראל: Gemini מוצא ידיעה חיובית אחת מישראל, כותב סיכום במילים שלו + קישור למקור,
-# והפוסט עולה לעמוד הפייסבוק של רם (בלי פוליטיקה ובלי מלחמה, רק ממקורות אמינים).
+# כל בוקר (sched.py): חדשה חיובית אחת מישראל ממקור אמין, סיכום במילים שלנו + קישור למקור.
+# עולה לפייסבוק, אינסטגרם, Threads, טלגרם, יוטיוב (סרטון קצר) ולאתר – בחיבורים הקיימים בלבד (ביקש רם 16.12.2026).
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "make = בדיקה בלבד, publish = פרסום"
+        default: "publish"
 
 permissions:
   contents: write
 
 concurrency:
-  group: goodnews
+  group: social-post
   cancel-in-progress: false
 
 jobs:
   gn:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
-      - run: python goodnews.py
+      - name: התקנות
+        run: |
+          for i in 1 2 3; do which ffmpeg && break; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done; which ffmpeg
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - name: בחירת הידיעה והכנת התמונות
+        run: python goodnews.py make
+      - name: העלאת התמונה לכתובת ציבורית (בשביל אינסטגרם)
+        run: |
+          gh release view media >/dev/null 2>&1 || gh release create media --title "media" --notes "סרטונים אוטומטיים"
+          ls out/goodnews_*.jpg >/dev/null 2>&1 && gh release upload media out/goodnews_*.jpg --clobber && sleep 5 || echo "אין תמונה חדשה"
+      - name: פרסום
+        if: ${{ github.event.inputs.mode != 'make' }}
+        run: python goodnews.py publish
       - name: שמירת מצב
         if: always()
         run: |
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
-          git add state.json 2>/dev/null || true
+          git add state.json docs/goodnews 2>/dev/null || git add state.json
           git diff --cached --quiet || (git commit -m "חדשה טובה – מצב")
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goodnews
+          path: out/
+          retention-days: 7

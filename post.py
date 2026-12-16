@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import utm
+import plan
 from pathlib import Path
 
 from bidi.algorithm import get_display
@@ -537,14 +538,14 @@ YT_FOOTER = ("\n\n━━━━━━━━━━\n🔔 להרשמה לערוץ: 
              "📸 תרגיל קצר כל יום באינסטגרם: https://www.instagram.com/r0542829332/")  # הפניה מיוטיוב לאינסטגרם (13.12.2026)
 
 
-def post_youtube(mp4, title, caption, full=False):
+def post_youtube(mp4, title, caption, full=False, yt_title=None, tags=None):
     tok = yt_access_token()
     t = strip_book(title)
     bn = book_name(title)
-    yt_title = seo.seo_title(t, bn, full=full)  # כולל ביטוי חיפוש (10.12.2026)
+    yt_title = yt_title or seo.seo_title(t, bn, full=full)  # כולל ביטוי חיפוש (10.12.2026)
     meta = {"snippet": {"title": yt_title[:100],
                         "description": (caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
-                        "defaultLanguage": "he", "tags": (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else NEWBOOKS[bn]["tags"] if bn in NEWBOOKS else ["רפואה בבית האדם", "בית בריא", "צ'יגונג", "ספר שמע"] if bn == REFUA else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
+                        "defaultLanguage": "he", "tags": tags or (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else NEWBOOKS[bn]["tags"] if bn in NEWBOOKS else ["רפואה בבית האדם", "בית בריא", "צ'יגונג", "ספר שמע"] if bn == REFUA else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     data = mp4.read_bytes()
     req = urllib.request.Request(
@@ -568,22 +569,29 @@ def main():
     state = load_state()
     eps = read_feed()
     log(f"בפיד {len(eps)} פרקים")
-    targets = []
-    if mode == "publish":
-        if FB_PAGE_ID and FB_TOKEN:
-            targets.append("facebook")
-        if IG_USER_ID and FB_TOKEN:
-            targets.append("instagram")
-        if YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH:
-            targets.append("youtube")
-        if not targets:
-            sys.exit("אין פרטי Meta (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID) - אין לאן לפרסם")
-    todo = [e for e in eps if any(e["guid"] not in state.get(t, []) for t in (targets or ["facebook"]))]
-    todo = daily_pick(todo, MAX_PER_RUN)
-    # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
-    import datetime as _dt
-    _today = (_dt.datetime.utcnow() + _dt.timedelta(hours=2)).date().isoformat()
     _extra = bool(os.environ.get("PRIORITY_BOOK", "").strip())  # בקשה מפורשת של רם לפרסום מיידי: לא נחסם ולא חוסם את הפוסט הרגיל
+    targets = []
+    if FB_PAGE_ID and FB_TOKEN:
+        targets.append("facebook")
+    if IG_USER_ID and FB_TOKEN:
+        targets.append("instagram")
+    if YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH:
+        targets.append("youtube")
+    if plan.card_day() and not _extra:  # היום היצירה בשאר הרשתות היא כרטיס (content_post.py); סרטון – רק ליוטיוב. ראו plan.py
+        targets = [t for t in targets if t == "youtube"]
+    if not targets:
+        if mode == "publish":
+            sys.exit("אין פרטי חיבור (FB_PAGE_ID / FB_PAGE_TOKEN / IG_USER_ID / YT) - אין לאן לפרסם")
+        targets = ["facebook"]
+    # לכל רשת הקטע הבא שעוד לא עלה בה (בדרך כלל אותו קטע בכולן), כדי שאף רשת לא תישאר ריקה
+    todo, where = [], {}
+    for t in targets:
+        for e in daily_pick([e for e in eps if e["guid"] not in state.get(t, [])], MAX_PER_RUN):
+            if e["guid"] not in where:
+                todo.append(e)
+            where.setdefault(e["guid"], []).append(t)
+    # פוסט אחד ביום בלבד (ביקש רם 3.12.2026): אם כבר פורסם היום (שעון ישראל), לא מפרסמים שוב.
+    _today = plan.today()
     if mode == "publish" and state.get("last_post_date") == _today and not _extra:
         log("כבר פורסם פוסט היום - מדלג")
         todo = []
@@ -602,9 +610,8 @@ def main():
         if mode != "publish":
             log(f"נוצר {mp4.name} (מצב בדיקה, בלי פרסום)")
             continue
-        for t in targets:
-            if ep["guid"] in state.get(t, []):
-                continue
+        for t in where[ep["guid"]]:
+            kind = "creation_youtube" if t == "youtube" else "creation"
             try:
                 if t == "facebook":
                     pid = post_facebook(mp4, cap)
@@ -613,10 +620,13 @@ def main():
                 else:
                     pid = post_youtube(mp4, ep["title"], cap)
                 state.setdefault(t, []).append(ep["guid"])
+                plan.log(state, kind, ep["title"], ok=[t])
                 save_state(state)
                 log(f"פורסם ב-{t}: {pid}")
             except Exception as e:
                 errors.append(f"{t}: {ep['title']}: {e}")
+                plan.log(state, kind, ep["title"], bad=[t])
+                save_state(state)
                 log("שגיאה:", errors[-1])
     # פרקים מלאים ליוטיוב (סרטון ארוך: כריכה + כל הפרק), בנפרד מהסרטונים הקצרים
     if mode == "publish" and "youtube" in targets:

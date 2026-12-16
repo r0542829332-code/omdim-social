@@ -1,12 +1,14 @@
-"""החדשה הטובה של היום - פוסט אחד בבוקר בעמוד הפייסבוק של רם (ביקש רם 5.12.2026).
-Gemini מחפש בגוגל ידיעה חיובית אחת מישראל מ-24-48 השעות האחרונות, כותב סיכום קצר במילים שלו + קישור למקור.
+"""החדשה הטובה של היום - תוכן אחד ביום בכל הנכסים של רם (ביקש רם 5.12.2026, הורחב לכל הנכסים 16.12.2026 – ראו plan.py).
+  python goodnews.py make     - בוחר ידיעה, כותב ומכין תמונות לתיקייה out/ (בלי פרסום)
+  python goodnews.py publish  - מפרסם. רשת שכבר קיבלה את הידיעה היום לא תקבל אותה שוב, ולכן בטוח להריץ פעמיים.
+Gemini בוחר מפידי חדשות (RSS) עד 3 ידיעות חיוביות בפנייה אחת: אחת להיום, והשאר רזרבה ליום שבו המכסה של Gemini נגמרה.
 כללים: רק מקורות אמינים, בלי פוליטיקה ובלי מלחמה, בלי להעתיק טקסט או תמונות מהכתבה, בלי כפילויות.
 """
 import polite  # פניות מנומסות – ראו polite.py
-import datetime, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
+import datetime, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-import post
+import networks, plan, post, utm
 
 ROOT = Path(__file__).parent
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -50,8 +52,9 @@ def gemini(prompt, search=True):
     return None, []
 
 
-RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.geektime.co.il/feed/", "https://www.maariv.co.il/Rss/RssChadashot",
-       "https://www.srugim.co.il/feed")
+# geektime הוסר 16.12.2026: האתר חוסם פניות אוטומטיות (403), ומכבדים את זה
+RSS = ("https://www.ynet.co.il/Integration/StoryRss2.xml", "https://www.maariv.co.il/Rss/RssChadashot", "https://www.srugim.co.il/feed",
+       "https://www.israel21c.org/feed/", "https://nocamels.com/feed/")
 
 
 def rss_items(used):
@@ -61,6 +64,7 @@ def rss_items(used):
     now = datetime.datetime.now(datetime.timezone.utc)
     items = []
     for u in RSS:
+        n = 0
         try:
             with polite.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
                 root = ET.fromstring(r.read())
@@ -74,10 +78,11 @@ def rss_items(used):
                 age = now - parsedate_to_datetime(it.findtext("pubDate") or "")
             except Exception:
                 continue
-            if link and title and age < datetime.timedelta(hours=48) and trusted(link) and link not in used:
+            if link and title and age < datetime.timedelta(hours=48) and trusted(link) and link not in used and n < 40:
+                n += 1
                 items.append({"title": title, "desc": desc, "url": link})
     print("ידיעות מ-RSS:", len(items))
-    return items[:120]
+    return items
 
 
 def resolve(url):
@@ -99,97 +104,222 @@ def trusted(url):
     return any(host == d or host.endswith("." + d) for d in TRUSTED)
 
 
-def card(title, out):
+NETS = ("facebook", "instagram", "threads", "telegram", "youtube", "site")
+SITE = "https://r0542829332-code.github.io/omdim-social/goodnews/"
+FOOT = "רם מנשה – ספרים, הרצאות ומוצרי אלוורה"
+TAGS = "#חדשות_טובות #ישראל #אופטימיות"
+NEWS = ROOT / "docs" / "goodnews" / "news.json"
+DARK, BROWN = (40, 20, 5), (90, 40, 10)
+
+
+def _canvas(W, H):
+    im = Image.composite(Image.new("RGB", (W, H), (255, 160, 90)), Image.new("RGB", (W, H), (255, 214, 120)),
+                         Image.linear_gradient("L").resize((W, H)))
+    return im, ImageDraw.Draw(im)
+
+
+def _font(size):
+    return ImageFont.truetype(str(post.FONT), size, layout_engine=ImageFont.Layout.BASIC)
+
+
+def _lines(d, lines, f, W, y, fill, step):
     from bidi.algorithm import get_display
-    W, H = 1080, 1080
-    im = Image.new("RGB", (W, H), (255, 214, 120))
-    top = Image.new("RGB", (W, H), (255, 160, 90))
-    im = Image.composite(top, im, Image.linear_gradient("L").resize((W, H)))
-    d = ImageDraw.Draw(im)
-    f1 = ImageFont.truetype(str(post.FONT), 64, layout_engine=ImageFont.Layout.BASIC)
-    f2 = ImageFont.truetype(str(post.FONT), 70, layout_engine=ImageFont.Layout.BASIC)
-    f3 = ImageFont.truetype(str(post.FONT), 36, layout_engine=ImageFont.Layout.BASIC)
-    def center(t, f, y, fill):
-        t = get_display(t); w = d.textlength(t, font=f); d.text(((W - w) / 2, y), t, font=f, fill=fill)
-    center("החדשה הטובה של היום", f1, 150, (90, 40, 10))
-    lines = post.wrap_rtl(d, title, f2, W - 160)[:5]
-    y = 420 - len(lines) * 45
     for l in lines:
-        l = get_display(l); w = d.textlength(l, font=f2); d.text(((W - w) / 2, y), l, font=f2, fill=(40, 20, 5)); y += 100
-    center("רם מנשה – ספרים, הרצאות ומוצרי אלוורה", f3, 960, (90, 40, 10))
+        l = get_display(l)
+        d.text(((W - d.textlength(l, font=f)) / 2, y), l, font=f, fill=fill)
+        y += step
+    return y
+
+
+def card(title, out):
+    W = H = 1080
+    im, d = _canvas(W, H)
+    _lines(d, ["החדשה הטובה של היום"], _font(64), W, 150, BROWN, 0)
+    lines = post.wrap_rtl(d, title, _font(70), W - 160)[:5]
+    _lines(d, lines, _font(70), W, 480 - len(lines) * 45, DARK, 100)
+    _lines(d, [FOOT], _font(36), W, 960, BROWN, 0)
     im.save(out, quality=90)
 
 
-def post_photo(img, caption):
-    data = img.read_bytes()
-    b = "----gn" + str(int(time.time()))
-    parts = [f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
-             for k, v in {"caption": caption, "access_token": post.FB_TOKEN}.items()]
-    parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"goodnews.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".encode() + data + b"\r\n")
-    parts.append(f"--{b}--\r\n".encode())
+def video(item, out):
+    """סרטון קצר ליוטיוב (24 שניות): כותרת, ואחריה הסיכום במילים שלנו. צליל רקע רך שנוצר כאן – בלי מוזיקה מוגנת."""
+    W, H = 1080, 1920
+    a, b = post.OUT / "gn_a.png", post.OUT / "gn_b.png"
+    im, d = _canvas(W, H)
+    _lines(d, ["החדשה הטובה", "של היום"], _font(96), W, 420, BROWN, 120)
+    lines = post.wrap_rtl(d, item["title"], _font(92), W - 160)[:6]
+    _lines(d, lines, _font(92), W, 1000 - len(lines) * 30, DARK, 125)
+    _lines(d, [FOOT], _font(38), W, 1640, BROWN, 0)
+    im.save(a)
+    im, d = _canvas(W, H)
+    size = 64
+    while len(post.wrap_rtl(d, item["summary"], _font(size), W - 160)) * size * 1.5 > 1080 and size > 40:
+        size -= 4
+    y = _lines(d, post.wrap_rtl(d, item["title"], _font(60), W - 160)[:3], _font(60), W, 260, BROWN, 84)
+    _lines(d, post.wrap_rtl(d, item["summary"], _font(size), W - 160), _font(size), W, y + 70, DARK, int(size * 1.5))
+    _lines(d, ["המקור: " + item["source"] + " – הקישור בתיאור"], _font(42), W, 1640, BROWN, 0)
+    im.save(b)
+    pad = "0.05*(sin(2*PI*261.6*t)+sin(2*PI*329.6*t)+sin(2*PI*392*t)+0.6*sin(2*PI*130.8*t))*(0.7+0.3*sin(2*PI*0.125*t))"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", "8", "-i", str(a), "-loop", "1", "-t", "17", "-i", str(b),
+                    "-f", "lavfi", "-t", "24", "-i", f"aevalsrc='{pad}':s=44100",
+                    "-filter_complex", "[0:v]fps=30,format=yuv420p[x];[1:v]fps=30,format=yuv420p[y];[x][y]xfade=duration=1:offset=7[v];"
+                    "[2:a]afade=t=in:d=2,afade=t=out:st=21:d=3[s]", "-map", "[v]", "-map", "[s]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-t", "24",
+                    "-movflags", "+faststart", str(out)], check=True)
+
+
+def site(item):
+    """עמוד "חדשות טובות מישראל" באתר + רשימה (news.json) שממנה נבנה גם הפין לפינטרסט (episode_pages.py)."""
+    NEWS.parent.mkdir(parents=True, exist_ok=True)
+    news = json.loads(NEWS.read_text(encoding="utf-8")) if NEWS.exists() else []
+    if not any(n["url"] == item["url"] for n in news):
+        (NEWS.parent / "img").mkdir(exist_ok=True)
+        card(item["title"], NEWS.parent / "img" / f"{item['date']}.jpg")
+        news.insert(0, item)
+    news = news[:365]
+    NEWS.write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    e = html.escape
+    arts = "".join(f'<article id="{n["date"]}"><time datetime="{n["date"]}">{".".join(str(int(x)) for x in reversed(n["date"].split("-")))}</time>'
+                   f'<h2>{e(n["title"])}</h2><p>{e(n["summary"])}</p><p class="src">המקור: <a href="{e(n["url"])}" rel="noopener">{e(n["source"])}</a></p></article>'
+                   for n in news[:90])
+    (NEWS.parent / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");</script>
+<title>חדשות טובות מישראל – חדשה טובה אחת בכל יום</title><meta name="description" content="חדשה טובה אחת מישראל בכל יום: מדע, קהילה, תרבות, טבע וספורט, עם קישור למקור. מאת רם שמריהו מנשה.">
+<link rel="canonical" href="{SITE}"><meta property="og:title" content="חדשות טובות מישראל"><meta property="og:description" content="חדשה טובה אחת בכל יום"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}img/{news[0]["date"]}.jpg">
+<style>body{{font-family:Heebo,Arial,sans-serif;background:#fff6e2;color:#2b1a08;margin:0;line-height:1.7;font-size:18px}}
+header{{background:linear-gradient(#ffd678,#ffa05a);padding:36px 18px;text-align:center}}h1{{margin:0;font-size:34px;line-height:1.25}}header p{{margin:6px 0 0}}
+main{{max-width:720px;margin:0 auto;padding:10px 18px 50px}}article{{padding:20px 0;border-bottom:1px solid #ecd9b4}}h2{{margin:2px 0 6px;font-size:24px;line-height:1.3}}article p{{margin:0 0 6px}}
+time,.src,.note{{font-size:15px;color:#6b4e1e}}a{{color:#8a3d05;font-weight:700}}</style></head><body>
+<header><h1>☀️ חדשות טובות מישראל</h1><p>חדשה טובה אחת בכל יום</p></header><main>{arts}
+<p class="note">הסיכומים נכתבים בעזרת בינה מלאכותית, ותמיד עם קישור לידיעה המקורית. <a href="../links/">ספרים, ספרי שמע ועוד מרם שמריהו מנשה</a></p></main></body></html>
+""", encoding="utf-8")
+    return "goodnews/"
+
+
+RULES = ("אסור: פוליטיקה, בחירות, ממשלה, מלחמה, צבא, ביטחון, פיגועים, חטופים, תאונות, מוות, מחלות קשות, פשע, מחלוקות דתיות, רכילות, פרסומת למוצר.\n"
+         "אל תמציא שום פרט.\n")
+
+
+def parse(txt, links, used, allowed=None):
+    """תשובת Gemini → רשימת ידיעות תקינות עם מקור אמין בלבד."""
+    m = re.search(r"\[.*\]|\{.*\}", txt or "", re.S)
     try:
-        r = post.http(f"{post.GRAPH}/{post.FB_PAGE_ID}/photos", data=b"".join(parts),
-                      headers={"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=180)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"Facebook: {e.code} {e.read().decode()[:400]}")
-    return json.loads(r).get("post_id") or json.loads(r).get("id")
+        got = json.loads(m.group(0))
+    except Exception:
+        return []
+    out = []
+    for it in got if isinstance(got, list) else [got]:
+        if not (isinstance(it, dict) and it.get("title") and it.get("summary") and it.get("source_url")):
+            continue
+        url = it["source_url"].strip()
+        if allowed is not None:  # מרשימת ה-RSS: הכתובת חייבת להופיע בה בדיוק
+            real = url if url in allowed else None
+        else:
+            real = next((u for u in (resolve(c) for c in [url] + links if c) if trusted(u)), None)
+        if real and real not in used and all(real != o["url"] for o in out):
+            out.append({"title": it["title"].strip(), "summary": it["summary"].strip(),
+                        "source": (it.get("source_name") or urllib.parse.urlparse(real).netloc).strip(), "url": real})
+    return out
+
+
+def choose(state):
+    """הידיעה של היום: פנייה אחת ל-Gemini. אם המכסה נגמרה – ידיעת רזרבה מאתמול/שלשום."""
+    used = state.get("goodnews", [])[-200:]
+    shape = ("{\"title\": \"כותרת קצרה ומעוררת חיוך בעברית, עד 9 מילים\", \"summary\": \"2-3 משפטים בעברית פשוטה, במילים שלך, מה קרה ולמה זה משמח\", "
+             "\"source_name\": \"שם האתר\", \"source_url\": \"כתובת הידיעה\"}")
+    topics = ("הישג רפואי או מדעי, המצאה, התנדבות ועזרה לזולת, הצלחה של אדם פרטי, קהילה, טבע, חקלאות, ספורט (ניצחון אישי) או תרבות.\n")
+    items, found = rss_items(used), []
+    if items:
+        txt, _ = gemini("לפניך רשימת ידיעות מישראל מ-48 השעות האחרונות. בחר עד 3 ידיעות חיוביות ומחממות לב, מהטובה ביותר והלאה: " + topics + RULES
+                        + "כתוב רק לפי מה שמופיע בכותרת ובתקציר. אם אין ידיעה מתאימה החזר []. את source_url העתק בדיוק כפי שהוא ברשימה.\n"
+                        f"החזר רק מערך JSON, כל איבר במבנה: {shape}\n\n" + json.dumps(items, ensure_ascii=False), search=False)
+        found = parse(txt, [], used, {i["url"] for i in items})
+    limit = (plan.now().date() - datetime.timedelta(days=2)).isoformat()
+    spare = [r for r in state.get("goodnews_spare", []) if r["date"] >= limit and r["url"] not in used]
+    if not found and spare:
+        print("משתמש בידיעת רזרבה")
+        found, spare = spare[:1], spare[1:]
+    if not found:
+        txt, links = gemini("חפש בגוגל חדשות מישראל מ-48 השעות האחרונות ובחר ידיעה חיובית ומחממת לב אחת: " + topics + RULES
+                            + "רק ממקור חדשות ישראלי מוכר או אתר רשמי (אוניברסיטה, בית חולים, gov.il).\n"
+                            f"אל תבחר ידיעה שכבר פורסמה: {', '.join(used[-30:]) or 'אין'}.\nהחזר רק JSON במבנה: {shape}")
+        found = parse(txt, links, used)[:1]
+    if not found:
+        return None
+    item = dict(found[0], date=plan.today())
+    state["goodnews_spare"] = [dict(r, date=plan.today()) for r in found[1:]] + [r for r in spare if r["url"] != item["url"]]
+    return item
+
+
+def send(net, item):
+    title, summary = item["title"], item["summary"]
+    head, src = "☀️ החדשה הטובה של היום", f"📰 המקור: {item['source']} – {item['url']}"
+    img = f"{post.PUBLIC_BASE}/goodnews_{item['date']}.jpg"
+    page = "☀️ כל החדשות הטובות: " + utm.tag(SITE, net, "goodnews")
+    body = f"{head}\n\n{title}\n\n{summary}"
+    if net == "facebook":
+        return networks.facebook(img, f"{body}\n\n{src}\n\n{page}\n\n{TAGS}")
+    if net == "instagram":
+        return networks.instagram(img, f"{body}\n\n📰 המקור: {item['source']}\n\n{TAGS}")
+    if net == "threads":
+        return networks.threads(body, f"📰 {item['source']}: {item['url']}")
+    if net == "telegram":
+        return networks.telegram(img, body, f"{src}\n\n{page}\n\n{TAGS}")
+    if net == "youtube":
+        return post.post_youtube(post.OUT / "goodnews.mp4", title, f"{body}\n\n{src}\n\n{page}\n\n{TAGS}",
+                                 yt_title=networks.cut(title, 60) + " | החדשה הטובה של היום #Shorts",
+                                 tags=["חדשות טובות", "ישראל", "אופטימיות", "החדשה הטובה של היום"])
+    return site(item)
+
+
+def targets():
+    r = networks.available()
+    if post.YT_CLIENT_ID and post.YT_CLIENT_SECRET and post.YT_REFRESH:
+        r.append("youtube")
+    return r + ["site"]
 
 
 def main():
-    if not (KEY and post.FB_PAGE_ID and post.FB_TOKEN):
-        sys.exit("חסר מפתח Gemini או פייסבוק")
+    mode = sys.argv[1] if len(sys.argv) > 1 else "make"
     state = post.load_state()
-    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date().isoformat()
-    if state.get("goodnews_last") == today:
-        print("כבר פורסמה חדשה טובה היום"); return
-    used = state.get("goodnews", [])[-200:]
-    prompt = ("חפש בגוגל חדשות מישראל מ-48 השעות האחרונות ובחר ידיעה חיובית ומחממת לב אחת: הישג רפואי או מדעי, המצאה, "
-              "התנדבות ועזרה לזולת, הצלחה של אדם פרטי, קהילה, טבע, חקלאות, ספורט (ניצחון אישי) או תרבות.\n"
-              "אסור: פוליטיקה, בחירות, ממשלה, מלחמה, צבא, ביטחון, פיגועים, תאונות, מחלות קשות, פשע, מחלוקות דתיות.\n"
-              "רק ממקור חדשות ישראלי מוכר או אתר רשמי (אוניברסיטה, בית חולים, gov.il). אל תמציא שום פרט.\n"
-              f"אל תבחר ידיעה שכבר פורסמה (כתובות שכבר פורסמו): {', '.join(used[-30:]) or 'אין'}.\n"
-              "החזר רק JSON במבנה: {\"title\": \"כותרת קצרה ומעוררת חיוך בעברית, עד 9 מילים\", "
-              "\"summary\": \"3-4 משפטים בעברית פשוטה, במילים שלך (לא העתקה מהכתבה), מה קרה ולמה זה משמח\", "
-              "\"source_name\": \"שם האתר\", \"source_url\": \"כתובת הכתבה\"}")
-    items = rss_items(used)
-    txt, links = None, []
-    if items:
-        rss_prompt = ("לפניך רשימת ידיעות מישראל מ-48 השעות האחרונות. בחר ידיעה חיובית ומחממת לב אחת: הישג רפואי או מדעי, המצאה, "
-                      "התנדבות ועזרה לזולת, הצלחה של אדם פרטי, קהילה, טבע, חקלאות, ספורט (ניצחון אישי) או תרבות.\n"
-                      "אסור: פוליטיקה, בחירות, ממשלה, מלחמה, צבא, ביטחון, פיגועים, תאונות, מחלות קשות, פשע, מחלוקות דתיות.\n"
-                      "כתוב רק לפי מה שמופיע בכותרת ובתקציר. אל תמציא שום פרט. אם אין ידיעה מתאימה החזר {}.\n"
-                      "החזר רק JSON במבנה: {\"title\": \"כותרת קצרה ומעוררת חיוך בעברית, עד 9 מילים\", "
-                      "\"summary\": \"2-3 משפטים בעברית פשוטה, במילים שלך, מה קרה ולמה זה משמח\", "
-                      "\"source_name\": \"שם האתר\", \"source_url\": \"הכתובת בדיוק כפי שהיא ברשימה\"}\n\n"
-                      + json.dumps(items, ensure_ascii=False))
-        txt, _ = gemini(rss_prompt, search=False)
-        if txt and not re.search(r'"source_url"\s*:\s*"http', txt):
-            txt = None  # לא נמצאה ידיעה מתאימה ברשימה
-    if not txt:
-        txt, links = gemini(prompt)
-    if not txt:
-        sys.exit("Gemini לא החזיר תשובה")
-    m = re.search(r"\{.*\}", txt, re.S)
-    try:
-        item = json.loads(m.group(0))
-    except Exception:
-        sys.exit("תשובה לא תקינה: " + txt[:200])
-    url = item.get("source_url", "")
-    cands = [url] + links
-    real = next((u for u in (resolve(c) for c in cands if c) if trusted(u)), None)
-    if not real:
-        sys.exit(f"אין מקור אמין - לא מפרסם היום ({url})")
-    if real in used:
-        sys.exit("הידיעה כבר פורסמה - לא מפרסם היום")
-    title, summary = item["title"].strip(), item["summary"].strip()
-    caption = (f"☀️ החדשה הטובה של היום\n\n{title}\n\n{summary}\n\n"
-               f"📰 המקור: {item.get('source_name', '').strip()} – {real}\n\n#חדשות_טובות #ישראל #אופטימיות")
-    img = ROOT / "goodnews.jpg"
-    card(title, img)
-    pid = post_photo(img, caption)
-    print("פורסם:", title, "|", real, "|", pid)
-    state.setdefault("goodnews", []).append(real)
-    state["goodnews_last"] = today
+    day = state.get("goodnews_day", {})
+    if day.get("item", {}).get("date") != plan.today():
+        day = {}
+    if state.get("goodnews_last") == plan.today():
+        print("החדשה של היום כבר פורסמה"); return
+    if not day:
+        if mode == "publish":
+            sys.exit("אין ידיעה מוכנה להיום")
+        item = choose(state)
+        if not item:
+            sys.exit("לא נמצאה היום ידיעה מתאימה ממקור אמין (או שהמכסה של Gemini נגמרה) – יהיה ניסיון נוסף בהמשך היום")
+        day = state["goodnews_day"] = {"item": item, "done": []}
+        state.setdefault("goodnews", []).append(item["url"])
+        post.save_state(state)
+    item = day["item"]
+    print("הידיעה:", item["title"], "|", item["summary"], "|", item["url"])
+    if mode != "publish":
+        post.OUT.mkdir(exist_ok=True)
+        card(item["title"], post.OUT / f"goodnews_{item['date']}.jpg")
+        video(item, post.OUT / "goodnews.mp4")
+        return
+    errors = []
+    for net in targets():
+        if net in day["done"]:
+            continue
+        try:
+            pid = send(net, item)
+            day["done"].append(net)
+            print(f"פורסם ב-{net}:", pid, flush=True)
+        except Exception as e:
+            errors.append(f"{net}: {e}")
+            print("שגיאה:", errors[-1], flush=True)
+        plan.log(state, "goodnews", item["title"], day["done"], [x.split(":")[0] for x in errors])
+        post.save_state(state)
+    if errors:
+        sys.exit("\n".join(errors))
+    state["goodnews_last"] = plan.today()
     post.save_state(state)
 
 

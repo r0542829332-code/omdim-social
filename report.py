@@ -5,6 +5,7 @@
 import polite  # פניות מנומסות – ראו polite.py
 import csv, datetime, json, os, urllib.parse, urllib.request
 from pathlib import Path
+import plan
 import post
 
 ROOT = Path(__file__).parent
@@ -142,6 +143,8 @@ def main():
         if j:
             blogs[key] = int(j['feed']['openSearch$totalResults']['$t'])
             out.append(f"• {name}: {blogs[key]} פוסטים")
+
+    out += plan.report_lines(state)
 
     # פרסומים אוטומטיים שנכשלו ב-24 השעות האחרונות
     bad = None
