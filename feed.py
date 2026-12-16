@@ -331,6 +331,58 @@ def build():
     (FEED.parent / ".nojekyll").write_text("")
     ET.fromstring(FEED.read_bytes())  # בדיקה שה-XML תקין
     log(f"נבנה {FEED} עם {len(db['items'])} פרקים")
+    build_sub(db)
+
+
+SUB_FEEDS = {  # פודקאסט נפרד לרומן (16.12.2026): קהל של ספרות ומדע בדיוני, לא של בריאות
+    "chotam": {"title": "החותם האנושי – רומן בעברית | ספר שמע מאת רם שמריהו מנשה",
+               "description": "רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם. "
+                              "פרק חדש בכל יום, בהקראה בכמה קולות. כל הדמויות והאירועים בדויים; הקריינות נוצרה בקולות סינתטיים.",
+               "category": "Fiction", "sub": "Science Fiction", "keywords": "החותם האנושי,רומן,מדע בדיוני,בינה מלאכותית,ספר שמע,ספרות עברית",
+               "cover": "books/chotam/cover.jpg"},
+}
+
+
+def build_sub(db):
+    import shutil
+    e = html.escape
+    c = db["channel"]
+    for slug, m in SUB_FEEDS.items():
+        items = [it for it in db["items"] if it.get("book") == slug]
+        if not items:
+            continue
+        d = FEED.parent / slug
+        d.mkdir(exist_ok=True)
+        if (ROOT / m["cover"]).exists():
+            shutil.copy(ROOT / m["cover"], d / "cover.jpg")
+        img = f"https://{OWNER}.github.io/{NAME}/{slug}/cover.jpg"
+        url = f"https://{OWNER}.github.io/{NAME}/{slug}.xml"
+        out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" '
+               'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">', "<channel>",
+               f"<title>{cdata(m['title'])}</title>", f"<description>{cdata(m['description'])}</description>",
+               f"<link>{e(HOME_URL)}</link>", f'<atom:link href="{e(url)}" rel="self" type="application/rss+xml"/>',
+               f"<language>he</language>", f"<copyright>{cdata(c['author'])}</copyright>",
+               f"<lastBuildDate>{email.utils.formatdate(usegmt=True)}</lastBuildDate>",
+               f"<itunes:author>{cdata(c['author'])}</itunes:author>", f"<itunes:summary>{cdata(m['description'])}</itunes:summary>",
+               "<itunes:type>serial</itunes:type>", f"<itunes:keywords>{e(m['keywords'])}</itunes:keywords>",
+               "<itunes:explicit>false</itunes:explicit>",
+               f'<itunes:category text="{e(m["category"])}"><itunes:category text="{e(m["sub"])}"/></itunes:category>',
+               f"<itunes:owner><itunes:name>{cdata(c['author'])}</itunes:name><itunes:email>{e(c.get('email', ''))}</itunes:email></itunes:owner>",
+               f'<itunes:image href="{e(img)}"/>', f"<image><url>{e(img)}</url><title>{cdata(m['title'])}</title><link>{e(HOME_URL)}</link></image>"]
+        for it in sorted(items, key=lambda x: int(x.get("episode") or 0)):
+            out += ["<item>", f"<title>{cdata(it['title'])}</title>",
+                    f"<description>{cdata(with_store(it['description']))}</description>",
+                    f'<guid isPermaLink="false">{e(it["guid"])}-{slug}</guid>', f"<pubDate>{e(it['pubDate'])}</pubDate>",
+                    f'<enclosure url="{e(op3(it["audio"]))}" length="{it["length"]}" type="audio/mpeg"/>',
+                    f"<itunes:duration>{e(it['duration'])}</itunes:duration>", "<itunes:explicit>false</itunes:explicit>",
+                    f"<itunes:episodeType>{e(it.get('episodeType', 'full'))}</itunes:episodeType>",
+                    f"<itunes:episode>{int(it.get('episode') or 0)}</itunes:episode>", f'<itunes:image href="{e(img)}"/>', "</item>"]
+        out += ["</channel>", "</rss>", ""]
+        f = FEED.parent / f"{slug}.xml"
+        f.write_text("\n".join(out), encoding="utf-8")
+        ET.fromstring(f.read_bytes())
+        log(f"נבנה {f} עם {len(items)} פרקים")
 
 
 if __name__ == "__main__":
