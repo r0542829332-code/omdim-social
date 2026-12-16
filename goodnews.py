@@ -175,25 +175,75 @@ def site(item):
         (NEWS.parent / "img").mkdir(exist_ok=True)
         card(item["title"], NEWS.parent / "img" / f"{item['date']}.jpg")
         news.insert(0, item)
-    news = news[:365]
-    NEWS.write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    NEWS.write_text(json.dumps(news[:365], ensure_ascii=False, indent=1), encoding="utf-8")
+    render()
+    return "goodnews/"
+
+
+CSS = """body{font-family:Heebo,Arial,sans-serif;background:#fff6e2;color:#2b1a08;margin:0;line-height:1.7;font-size:18px}
+header{background:linear-gradient(#ffd678,#ffa05a);padding:36px 18px;text-align:center}h1{margin:0;font-size:34px;line-height:1.25}header p{margin:6px 0 0}
+main{max-width:720px;margin:0 auto;padding:10px 18px 50px}article{padding:20px 0;border-bottom:1px solid #ecd9b4}h2{margin:2px 0 6px;font-size:24px;line-height:1.3}article p{margin:0 0 6px}
+h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}time,.src,.note{font-size:15px;color:#6b4e1e}a{color:#8a3d05;font-weight:700}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.share b{font-size:15px;color:#6b4e1e}
+.share a,.share button{font:700 15px/1 Heebo,Arial,sans-serif;min-height:44px;padding:0 15px;border-radius:22px;border:0;display:inline-flex;align-items:center;color:#fff;background:#6b4e1e;text-decoration:none;cursor:pointer}
+.share .w{background:#0b7a3b}.share .f{background:#1461c9}.share .t{background:#15719f}.share .x{background:#222}.share .n{background:#b3470a}.share [hidden]{display:none}
+.share a:focus-visible,.share button:focus-visible{outline:3px solid #2b1a08;outline-offset:2px}"""
+# שיתוף: קישורים רגילים לדפי השיתוף הרשמיים, בלי קוד מעקב של הרשתות. המבקר הוא זה שמשתף, מהחשבון שלו.
+JS = """document.querySelectorAll(".share").forEach(function(s){var n=s.querySelector(".n"),c=s.querySelector(".c"),u=s.dataset.u,t=s.dataset.t;
+function ev(m){try{gtag("event","share",{method:m,content_type:"goodnews",item_id:s.dataset.d,transport_type:"beacon"})}catch(e){}}
+if(navigator.share){n.hidden=false;n.onclick=function(){ev("native");navigator.share({title:t,text:t,url:u+"native"}).catch(function(){})}}
+c.onclick=function(){var l=u+"copy",ok=function(){ev("copy");c.textContent="הקישור הועתק ✓";setTimeout(function(){c.textContent="העתקת קישור"},2500)};
+var old=function(){var i=document.createElement("textarea");i.value=l;document.body.appendChild(i);i.select();var r=document.execCommand("copy");i.remove();if(r)ok()};
+if(navigator.clipboard)navigator.clipboard.writeText(l).then(ok,old);else old()};
+s.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){ev(a.dataset.m)})})});"""
+
+
+def share(n):
+    """שורת כפתורי שיתוף לידיעה אחת. הקישור מוביל לעמוד של הידיעה, ולכן מופיעות הכותרת והתמונה שלה."""
+    e, q = html.escape, lambda t: urllib.parse.quote(t, safe="")
+    base = f"{SITE}{n['date']}/?utm_medium=share&utm_campaign=goodnews&utm_source="
+    t = "☀️ חדשה טובה: " + n["title"]
+    links = (("w", "whatsapp", "וואטסאפ", f"https://wa.me/?text={q(t + chr(10) + base + 'whatsapp')}"),
+             ("f", "facebook", "פייסבוק", f"https://www.facebook.com/sharer/sharer.php?u={q(base + 'facebook')}"),
+             ("t", "telegram", "טלגרם", f"https://t.me/share/url?url={q(base + 'telegram')}&text={q(t)}"),
+             ("x", "x", "X", f"https://twitter.com/intent/tweet?text={q(t)}&url={q(base + 'x')}"))
+    return (f'<div class="share" role="group" aria-label="שיתוף הידיעה" data-u="{e(base)}" data-t="{e(t)}" data-d="{n["date"]}"><b>שתפו:</b>'
+            '<button type="button" class="n" hidden>שיתוף…</button>'
+            + "".join(f'<a class="{c}" data-m="{m}" href="{e(u)}" target="_blank" rel="noopener" aria-label="שיתוף ב{name}">{name}</a>' for c, m, name, u in links)
+            + '<button type="button" class="c" aria-live="polite">העתקת קישור</button></div>')
+
+
+def _page(title, desc, url, img, head, body):
     e = html.escape
-    arts = "".join(f'<article id="{n["date"]}"><time datetime="{n["date"]}">{".".join(str(int(x)) for x in reversed(n["date"].split("-")))}</time>'
-                   f'<h2>{e(n["title"])}</h2><p>{e(n["summary"])}</p><p class="src">המקור: <a href="{e(n["url"])}" rel="noopener">{e(n["source"])}</a></p></article>'
-                   for n in news[:90])
-    (NEWS.parent / "index.html").write_text(f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");</script>
-<title>חדשות טובות מישראל – חדשה טובה אחת בכל יום</title><meta name="description" content="חדשה טובה אחת מישראל בכל יום: מדע, קהילה, תרבות, טבע וספורט, עם קישור למקור. מאת רם שמריהו מנשה.">
-<link rel="canonical" href="{SITE}"><meta property="og:title" content="חדשות טובות מישראל"><meta property="og:description" content="חדשה טובה אחת בכל יום"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}img/{news[0]["date"]}.jpg">
-<style>body{{font-family:Heebo,Arial,sans-serif;background:#fff6e2;color:#2b1a08;margin:0;line-height:1.7;font-size:18px}}
-header{{background:linear-gradient(#ffd678,#ffa05a);padding:36px 18px;text-align:center}}h1{{margin:0;font-size:34px;line-height:1.25}}header p{{margin:6px 0 0}}
-main{{max-width:720px;margin:0 auto;padding:10px 18px 50px}}article{{padding:20px 0;border-bottom:1px solid #ecd9b4}}h2{{margin:2px 0 6px;font-size:24px;line-height:1.3}}article p{{margin:0 0 6px}}
-time,.src,.note{{font-size:15px;color:#6b4e1e}}a{{color:#8a3d05;font-weight:700}}</style></head><body>
-<header><h1>☀️ חדשות טובות מישראל</h1><p>חדשה טובה אחת בכל יום</p></header><main>{arts}
-<p class="note">הסיכומים נכתבים בעזרת בינה מלאכותית, ותמיד עם קישור לידיעה המקורית. <a href="../links/">ספרים, ספרי שמע ועוד מרם שמריהו מנשה</a></p></main></body></html>
-""", encoding="utf-8")
-    return "goodnews/"
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary_large_image">
+<style>{CSS}</style></head><body>
+<header>{head}</header><main>{body}
+<p class="note">הסיכומים נכתבים בעזרת בינה מלאכותית, ותמיד עם קישור לידיעה המקורית. <a href="{SITE.replace('goodnews/', 'links/')}">ספרים, ספרי שמע ועוד מרם שמריהו מנשה</a></p></main><script>{JS}</script></body></html>
+"""
+
+
+def render():
+    """בונה את העמוד הראשי ועמוד לכל ידיעה (goodnews/<תאריך>/) מתוך news.json."""
+    e = html.escape
+    news = json.loads(NEWS.read_text(encoding="utf-8"))
+
+    def art(n, tag="h2", link=True):
+        t = f'<a href="{n["date"]}/">{e(n["title"])}</a>' if link else e(n["title"])
+        return (f'<article id="{n["date"]}"><time datetime="{n["date"]}">{".".join(str(int(x)) for x in reversed(n["date"].split("-")))}</time>'
+                f'<{tag}>{t}</{tag}><p>{e(n["summary"])}</p><p class="src">המקור: <a href="{e(n["url"])}" rel="noopener">{e(n["source"])}</a></p>{share(n)}</article>')
+    (NEWS.parent / "index.html").write_text(_page(
+        "חדשות טובות מישראל – חדשה טובה אחת בכל יום", "חדשה טובה אחת מישראל בכל יום: מדע, קהילה, תרבות, טבע וספורט, עם קישור למקור. מאת רם שמריהו מנשה.",
+        SITE, f"{SITE}img/{news[0]['date']}.jpg", "<h1>☀️ חדשות טובות מישראל</h1><p>חדשה טובה אחת בכל יום</p>", "".join(art(n) for n in news[:90])), encoding="utf-8")
+    for n in news:
+        d = NEWS.parent / n["date"]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(_page(
+            n["title"] + " | חדשות טובות מישראל", n["summary"], f"{SITE}{n['date']}/", f"{SITE}img/{n['date']}.jpg",
+            "<p>☀️ החדשה הטובה</p>", art(n, "h1", False) + '<p><a href="../">לכל החדשות הטובות</a></p>'), encoding="utf-8")
 
 
 RULES = ("אסור: פוליטיקה, בחירות, ממשלה, מלחמה, צבא, ביטחון, פיגועים, חטופים, תאונות, מוות, מחלות קשות, פשע, מחלוקות דתיות, רכילות, פרסומת למוצר.\n"
@@ -283,6 +333,8 @@ def targets():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "make"
+    if mode == "site":  # בנייה מחדש של עמודי האתר בלבד
+        return render()
     state = post.load_state()
     day = state.get("goodnews_day", {})
     if day.get("item", {}).get("date") != plan.today():
