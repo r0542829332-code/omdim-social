@@ -1,0 +1,43 @@
+name: שחרור פרקים מוכנים לפי לוח זמנים
+
+# ביקש רם 16.12.2026: פרקי "החותם האנושי" שכבר הוקלטו עולים לפודקאסט באופן מתוזמן – פרק אחד בכל יום (10:37 שעון ישראל, דרך sched.py).
+# הפרק עובר מ-queue/<ספר>/ אל incoming/, ומשם עדכון הפיד מעלה אותו לספוטיפיי ולאפל. הפרסום ברשתות נעשה בפוסט היומי הרגיל.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release-queue
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: שחרור פרק אחד מכל ספר בתור
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          moved=0
+          for d in queue/*/; do
+            [ -d "$d" ] || continue
+            f=$(ls "$d"*.json 2>/dev/null | sort | head -1)
+            [ -n "$f" ] || continue
+            base="${f%.json}"
+            git mv "$base.json" incoming/ && git mv "$base.mp3" incoming/ && moved=$((moved+1))
+            echo "שוחרר: $base"
+          done
+          if [ "$moved" -gt 0 ]; then
+            git commit -m "שחרור פרק מתוזמן לפודקאסט"
+            for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
+            gh workflow run feed.yml -f mode=add || true
+          else
+            echo "אין פרקים בתור"
+          fi

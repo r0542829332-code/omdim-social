@@ -44,7 +44,7 @@ FEED_URL = os.environ.get("FEED_URL", "").strip()
 SHOW_URL = os.environ.get("SHOW_URL", "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob").strip()
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "3"))
 MAX_FULL_PER_RUN = int(os.environ.get("MAX_FULL_PER_RUN", "2"))  # פרקים מלאים ליוטיוב בכל ריצה
-CLIP_SECONDS = int(os.environ.get("CLIP_SECONDS", "45"))
+CLIP_SECONDS = int(os.environ.get("CLIP_SECONDS", "35"))  # 35 שניות (16.12.2026: צפייה ממוצעת 37 שניות – קצר יותר = יותר צופים עד הסוף)
 CLIP_START = int(os.environ.get("CLIP_START", "20"))
 TITLE_FILTER = os.environ.get("TITLE_FILTER", "עומדים על הרגליים")
 
@@ -172,6 +172,14 @@ def daily_pick(todo, n):
         first = [e for e in todo if e["title"].startswith(pri)]
         if first:
             return first[:n]
+    # ספר שפרקיו משוחררים פרק ביום (ביקש רם 16.12.2026): הפרק הבא שלו תמיד נכנס לפוסט של היום
+    daily_books = ("החותם האנושי",)
+    lead = []
+    for b in daily_books:
+        e1 = next((e for e in todo if e["title"].startswith(b)), None)
+        if e1:
+            lead.append(e1)
+    todo = lead + [e for e in todo if e not in lead]
     new = [e for e in todo if e["title"].startswith(ROTATION)]
     oo = [e for e in todo if not e["title"].startswith(ROTATION)]
     return (new + oo)[:n]
@@ -375,7 +383,11 @@ def make_video(ep, idx):
     bg_f = ("[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.18[bg];" if bgs else
             "[3:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.25[bg];")
     # כתוביות בעברית מהתמלול (ביקש רם 7.12.2026): רוב הצופים גוללים בלי קול
-    cues = _vtt_cues(ep["guid"], CLIP_START, CLIP_SECONDS)[:40]
+    allc = _vtt_cues(ep["guid"], CLIP_START, CLIP_SECONDS + 8)
+    # לסיים בסוף משפט, בין 30 ל-40 שניות – רגע שמשאיר סקרנות להמשך
+    ends = [b for a, b, t in allc if 30 <= b <= 40 and t.rstrip().endswith((".", "?", "!", "…", ":"))]
+    clip_len = min(ends, key=lambda b: abs(b - CLIP_SECONDS)) if ends else CLIP_SECONDS
+    cues = [(a, min(b, clip_len), t) for a, b, t in allc if a < clip_len][:40]
     cues = [(max(a, 2.2), b, t) for a, b, t in cues if b > 2.2]  # שתי השניות הראשונות שמורות לפתיחה
     hk = OUT / f"{stem}_cap_hook.png"
     hook_png(ep["title"], idx, hk)
@@ -398,13 +410,13 @@ def make_video(ep, idx):
         "[b][2:v]overlay=0:0[c0]" + cap_flt + f";[{last}]format=yuv420p[v]"
     )
     cmd = ["ffmpeg", "-y", "-v", "error",
-           "-ss", str(CLIP_START), "-t", str(CLIP_SECONDS), "-i", str(audio),
+           "-ss", str(CLIP_START), "-t", f"{clip_len:.2f}", "-i", str(audio),
            "-loop", "1", "-i", str(cover), "-loop", "1", "-i", str(ov), "-loop", "1", "-i", bg_in,
            *cap_inputs,
-           "-filter_complex", flt, "-map", "[v]", "-map", "0:a",
+           "-filter_complex", flt + f";[0:a]afade=t=out:st={max(clip_len - 0.8, 0):.2f}:d=0.8[aout]", "-map", "[v]", "-map", "[aout]",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-           "-shortest", "-movflags", "+faststart", str(mp4)]
+           "-t", f"{clip_len:.2f}", "-shortest", "-movflags", "+faststart", str(mp4)]
     subprocess.run(cmd, check=True)
     audio.unlink(missing_ok=True)
     for f in OUT.glob(f"{stem}_cap*.png"):
