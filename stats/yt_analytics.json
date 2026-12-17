@@ -1,10 +1,10 @@
 {
- "from": "2026-11-18",
- "to": "2026-12-16",
- "views": 1827,
- "minutes": 381,
+ "from": "2026-11-19",
+ "to": "2026-12-17",
+ "views": 1920,
+ "minutes": 398,
  "subs_gained": 7,
- "avg_view_seconds": 37,
+ "avg_view_seconds": 36,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -13,42 +13,42 @@
    "minutes": 20
   },
   {
+   "title": "פתיחה: פתח דבר, אזהרות ובטיחות ואיך להשתמש בספר | טיפול טבעי בעור ובפסוריאזיס | נגע בעור #Shorts",
+   "url": "https://youtu.be/YXuxdD0UG_s",
+   "views": 88,
+   "minutes": 7
+  },
+  {
+   "title": "הקדמת המחבר: טכנאי של מילים, והקדמה: מילה שבונה, מילה שמרפאה | NLP ותנ\"ך – כוחן של מילים #Shorts",
+   "url": "https://youtu.be/DW11OpvpOIs",
+   "views": 70,
+   "minutes": 3
+  },
+  {
    "title": "פרק 12: גמישות מחשבתית: להקשיב לגוף | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/q_0PBuGwCT4",
    "views": 70,
    "minutes": 5
   },
   {
-   "title": "הקדמת המחבר: טכנאי של מילים, והקדמה: מילה שבונה, מילה שמרפאה | NLP ותנ\"ך – כוחן של מילים #Shorts",
-   "url": "https://youtu.be/DW11OpvpOIs",
-   "views": 68,
-   "minutes": 2
-  },
-  {
    "title": "פרק 10: שמחה והליכה | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/mqL4SpHz5Es",
    "views": 65,
-   "minutes": 8
-  },
-  {
-   "title": "מפגש 1: הצעד הראשון | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
-   "url": "https://youtu.be/O9WbZORpIio",
-   "views": 62,
    "minutes": 8
   }
  ],
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1400
+   "views": 1477
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 187
+   "views": 198
   },
   {
    "source": "YT_SEARCH",
-   "views": 82
+   "views": 88
   },
   {
    "source": "YT_CHANNEL",
@@ -67,12 +67,12 @@
    "views": 16
   },
   {
-   "source": "PLAYLIST",
+   "source": "YT_OTHER_PAGE",
    "views": 6
   },
   {
-   "source": "YT_OTHER_PAGE",
-   "views": 5
+   "source": "PLAYLIST",
+   "views": 6
   },
   {
    "source": "NOTIFICATION",
