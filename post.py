@@ -594,6 +594,9 @@ def post_youtube(mp4, title, caption, full=False, yt_title=None, tags=None):
                         "description": (YT_GIFT_TOP + caption.rstrip() + YT_FOOTER)[:4900], "categoryId": "26",
                         "defaultLanguage": "he", "tags": tags or (["זכות לא בושה", "סל שיקום", "בריאות הנפש", "ספר שמע"] if bn == ZCHUT else NEWBOOKS[bn]["tags"] if bn in NEWBOOKS else ["רפואה בבית האדם", "בית בריא", "צ'יגונג", "ספר שמע"] if bn == REFUA else ["עומדים על הרגליים", "שיווי משקל", "צ'יקונג", "ספר שמע"])},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    if bn in NEWBOOKS and NEWBOOKS[bn].get("synthetic"):
+        # הצהרה ביוטיוב שהקריינות נוצרה בבינה מלאכותית, לפי כללי יוטיוב (17.12.2026)
+        meta["status"]["containsSyntheticMedia"] = True
     data = mp4.read_bytes()
     req = urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
