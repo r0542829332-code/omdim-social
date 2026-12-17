@@ -265,7 +265,7 @@
   "https://www.srugim.co.il/101019009-בגיל-17-בלבד-אוריין-גורן-עשה-היסטוריה",
   "https://www.srugim.co.il/101019139-שלג-יורד-בחרמון-כך-תוכלו-להיכנס-לאתר"
  ],
- "goodnews_last": "2026-12-16",
+ "goodnews_last": "2026-12-17",
  "weekly_qa": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81:0"
  ],
@@ -279,7 +279,14 @@
    "url": "https://www.srugim.co.il/101019139-שלג-יורד-בחרמון-כך-תוכלו-להיכנס-לאתר",
    "date": "2026-12-17"
   },
-  "done": []
+  "done": [
+   "facebook",
+   "instagram",
+   "threads",
+   "telegram",
+   "youtube",
+   "site"
+  ]
  },
  "daily_log": {
   "2026-12-16": {
@@ -298,6 +305,20 @@
    "creation_youtube": {
     "title": "החותם האנושי – פרק 2: הפרישה של נועה",
     "ok": [
+     "youtube"
+    ],
+    "bad": []
+   }
+  },
+  "2026-12-17": {
+   "goodnews": {
+    "title": "שלג יורד בחרמון, והאתר פתוח למבקרים",
+    "ok": [
+     "facebook",
+     "instagram",
+     "site",
+     "telegram",
+     "threads",
      "youtube"
     ],
     "bad": []
