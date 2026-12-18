@@ -7,7 +7,7 @@
 <atom:link href="https://r0542829332-code.github.io/omdim-social/chotam.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Fri, 18 Dec 2026 08:36:19 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 08:39:35 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם. פרק חדש בכל יום, בהקראה בכמה קולות. כל הדמויות והאירועים בדויים; הקריינות נוצרה בקולות סינתטיים.]]></itunes:summary>
 <itunes:type>serial</itunes:type>
@@ -63,6 +63,18 @@
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:episode>4</itunes:episode>
+<itunes:image href="https://r0542829332-code.github.io/omdim-social/chotam/cover.jpg"/>
+</item>
+<item>
+<title><![CDATA[החותם האנושי – פרק 5: חרבות, מראות ואלגוריתמים]]></title>
+<description><![CDATA[<p>פרק 5: חרבות, מראות ואלגוריתמים – מתוך ספר השמע "החותם האנושי", רומן מאת רם שמריהו מנשה. רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם.</p><p>כל הספרים של רם שמריהו מנשה בחנות: <a href="https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94">bookpod.co.il</a></p><p>⭐ אם הפרק מצא חן בעיניכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p><p>כל הדמויות והאירועים בספר בדויים. הקריינות נוצרה בקולות סינתטיים.</p>]]></description>
+<guid isPermaLink="false">10521107-16b6-5f92-8fa0-8e7195829177-chotam</guid>
+<pubDate>Fri, 18 Dec 2026 08:39:33 GMT</pubDate>
+<enclosure url="https://op3.dev/e/github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_05.mp3" length="13917458" type="audio/mpeg"/>
+<itunes:duration>00:19:19</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<itunes:episodeType>full</itunes:episodeType>
+<itunes:episode>5</itunes:episode>
 <itunes:image href="https://r0542829332-code.github.io/omdim-social/chotam/cover.jpg"/>
 </item>
 </channel>

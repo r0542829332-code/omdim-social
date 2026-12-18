@@ -1973,6 +1973,20 @@
    "duration": "00:05:12",
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_cover.jpg",
    "episodeType": "full"
+  },
+  {
+   "guid": "10521107-16b6-5f92-8fa0-8e7195829177",
+   "title": "החותם האנושי – פרק 5: חרבות, מראות ואלגוריתמים",
+   "description": "<p>פרק 5: חרבות, מראות ואלגוריתמים – מתוך ספר השמע \"החותם האנושי\", רומן מאת רם שמריהו מנשה. רומן שמתרחש בין 2032 ל-2038: מבקר בטיחות ישראלי, מודל בינה מלאכותית שיצא משליטה, והמאבק לשמור על מה שהופך אותנו לבני אדם.</p><p>כל הספרים של רם שמריהו מנשה בחנות: <a href=\"https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94\">bookpod.co.il</a></p><p>⭐ אם הפרק מצא חן בעיניכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p><p>כל הדמויות והאירועים בספר בדויים. הקריינות נוצרה בקולות סינתטיים.</p>",
+   "season": 8,
+   "episode": 5,
+   "book": "chotam",
+   "pubDate": "Fri, 18 Dec 2026 08:39:33 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_05.mp3",
+   "length": 13917458,
+   "duration": "00:19:19",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg",
+   "episodeType": "full"
   }
  ]
 }
