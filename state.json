@@ -172,7 +172,8 @@
   7,
   42,
   43,
-  44
+  44,
+  8
  ],
  "content_instagram": [
   0,
@@ -185,7 +186,8 @@
   7,
   42,
   43,
-  44
+  44,
+  8
  ],
  "last_post_date": "2026-12-17",
  "telegram": [
@@ -362,11 +364,37 @@
      "youtube"
     ],
     "bad": []
+   },
+   "creation": {
+    "title": "העיניים",
+    "ok": [
+     "facebook",
+     "instagram",
+     "telegram"
+    ],
+    "bad": [
+     "threads"
+    ]
    }
   }
  },
  "tiktok_sent": "2026-12-17",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
+ ],
+ "content_day": {
+  "date": "2026-12-18",
+  "id": 8,
+  "done": [
+   "facebook",
+   "instagram",
+   "telegram"
+  ]
+ },
+ "content_topics": [
+  "omdim"
+ ],
+ "content_telegram": [
+  8
  ]
 }
