@@ -1,10 +1,10 @@
 {
- "from": "2026-11-19",
- "to": "2026-12-17",
- "views": 1920,
- "minutes": 398,
- "subs_gained": 7,
- "avg_view_seconds": 36,
+ "from": "2026-11-20",
+ "to": "2026-12-18",
+ "views": 2019,
+ "minutes": 403,
+ "subs_gained": 9,
+ "avg_view_seconds": 35,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -15,7 +15,7 @@
   {
    "title": "פתיחה: פתח דבר, אזהרות ובטיחות ואיך להשתמש בספר | טיפול טבעי בעור ובפסוריאזיס | נגע בעור #Shorts",
    "url": "https://youtu.be/YXuxdD0UG_s",
-   "views": 88,
+   "views": 93,
    "minutes": 7
   },
   {
@@ -40,15 +40,15 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1477
+   "views": 1559
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 198
+   "views": 214
   },
   {
    "source": "YT_SEARCH",
-   "views": 88
+   "views": 91
   },
   {
    "source": "YT_CHANNEL",
@@ -56,15 +56,15 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 47
+   "views": 46
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 17
+   "views": 18
   },
   {
    "source": "EXT_URL",
-   "views": 16
+   "views": 13
   },
   {
    "source": "YT_OTHER_PAGE",
