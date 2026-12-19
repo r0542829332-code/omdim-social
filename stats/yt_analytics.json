@@ -1,10 +1,10 @@
 {
- "from": "2026-11-20",
- "to": "2026-12-18",
- "views": 2019,
- "minutes": 403,
- "subs_gained": 9,
- "avg_view_seconds": 35,
+ "from": "2026-11-21",
+ "to": "2026-12-19",
+ "views": 2210,
+ "minutes": 472,
+ "subs_gained": 10,
+ "avg_view_seconds": 39,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -40,39 +40,39 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1559
+   "views": 1710
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 214
+   "views": 229
   },
   {
    "source": "YT_SEARCH",
-   "views": 91
+   "views": 111
   },
   {
    "source": "YT_CHANNEL",
-   "views": 63
+   "views": 66
   },
   {
    "source": "SUBSCRIBER",
-   "views": 46
+   "views": 44
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 18
+   "views": 19
   },
   {
    "source": "EXT_URL",
-   "views": 13
-  },
-  {
-   "source": "YT_OTHER_PAGE",
-   "views": 6
+   "views": 12
   },
   {
    "source": "PLAYLIST",
-   "views": 6
+   "views": 10
+  },
+  {
+   "source": "YT_OTHER_PAGE",
+   "views": 7
   },
   {
    "source": "NOTIFICATION",
