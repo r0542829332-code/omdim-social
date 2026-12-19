@@ -38,7 +38,8 @@
   "dfc9cf85-cc4f-56fc-957f-c1bd74f71b13",
   "03a8ebb2-a93d-578b-a105-8e7a610606df",
   "e96f352e-4868-539d-b8fd-9d28e29d3eba",
-  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9"
+  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
+  "a6393dde-cfb4-50e0-af88-6454ef0a010d"
  ],
  "instagram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -79,7 +80,8 @@
   "dfc9cf85-cc4f-56fc-957f-c1bd74f71b13",
   "03a8ebb2-a93d-578b-a105-8e7a610606df",
   "e96f352e-4868-539d-b8fd-9d28e29d3eba",
-  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9"
+  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
+  "a6393dde-cfb4-50e0-af88-6454ef0a010d"
  ],
  "youtube": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -122,7 +124,8 @@
   "e96f352e-4868-539d-b8fd-9d28e29d3eba",
   "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
   "a6393dde-cfb4-50e0-af88-6454ef0a010d",
-  "893184d6-5a28-55c7-b8e6-df15e1ed8e80"
+  "893184d6-5a28-55c7-b8e6-df15e1ed8e80",
+  "10521107-16b6-5f92-8fa0-8e7195829177"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -161,7 +164,8 @@
   "59b865af-43a7-5859-836b-3d931d2127a5",
   "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8",
   "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
-  "81451cc0-5012-5cee-aaa8-074fb4deb18b"
+  "81451cc0-5012-5cee-aaa8-074fb4deb18b",
+  "2a356d55-c4ea-5e7d-b6df-788cedd43c7f"
  ],
  "content_facebook": [
   0,
@@ -191,7 +195,7 @@
   44,
   8
  ],
- "last_post_date": "2026-12-18",
+ "last_post_date": "2026-12-19",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -215,7 +219,8 @@
   "e96f352e-4868-539d-b8fd-9d28e29d3eba",
   "d70f4bd7-c86e-5235-a9a7-5f2d788807f3",
   "080f529e-7b0e-5c56-bba5-c44e4ac8c466",
-  "a6393dde-cfb4-50e0-af88-6454ef0a010d"
+  "a6393dde-cfb4-50e0-af88-6454ef0a010d",
+  "893184d6-5a28-55c7-b8e6-df15e1ed8e80"
  ],
  "last_book": "zchut",
  "tg_last_book": "omdim",
@@ -399,10 +404,26 @@
      "youtube"
     ],
     "bad": []
+   },
+   "creation": {
+    "title": "החותם האנושי – פרק 4: תיק פרנקפורט",
+    "ok": [
+     "facebook",
+     "instagram",
+     "telegram"
+    ],
+    "bad": []
+   },
+   "creation_youtube": {
+    "title": "החותם האנושי – פרק 5: חרבות, מראות ואלגוריתמים",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-18",
+ "tiktok_sent": "2026-12-19",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
