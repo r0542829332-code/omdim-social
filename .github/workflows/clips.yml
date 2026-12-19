@@ -1,0 +1,57 @@
+name: קטע מוכן מראש (אחד ביום)
+
+# אישר רם 19.12.2026: 20 קטעים קצרים מ"החותם האנושי", קטע אחד ביום לפייסבוק, אינסטגרם ויוטיוב. השעה: sched.py.
+# הקטעים ב-clips/<ספר>/ (mp4 + json עם הכיתוב). קטע שעלה בכל הרשתות נמחק מהתיקייה.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "next = בדיקה בלבד (מה הקטע הבא), publish = פרסום"
+        default: "publish"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - name: העלאת הקטע לכתובת ציבורית (בשביל אינסטגרם)
+        run: |
+          f=$(python clips_post.py next)
+          echo "הקטע הבא: $f"
+          if [ -n "$f" ]; then
+            gh release view media >/dev/null 2>&1 || gh release create media --title "media" --notes "סרטונים אוטומטיים"
+            gh release upload media "$f" --clobber
+            sleep 5
+          fi
+      - name: פרסום
+        if: ${{ github.event.inputs.mode != 'next' }}
+        run: python clips_post.py publish
+      - name: שמירת מצב
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "עדכון מצב קטעים")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done

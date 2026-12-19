@@ -6,6 +6,7 @@
         ימי כרטיס (CARD_DAYS): content_post.py – ספר / אפליקציה / הרצאה / מוצר, לפי סבב נושאים. יוטיוב מקבל קטע מספר שמע.
         שאר הימים: post.py – קטע אחד מספר שמע, לכל הרשתות.
         רביעי: בטלגרם וב-Threads היצירה של היום היא השאלה השבועית (weekly_qa.py), ולכן הכרטיס לא עולה שם.
+קטע מוכן מראש – clips_post.py: קטע אחד ביום מ-clips/ לפייסבוק, אינסטגרם ויוטיוב, נוסף על היצירה (אישר רם 19.12.2026: 20 קטעים מ"החותם האנושי").
 בלוסקיי (באנגלית, The Daughters of Dinah) – ציטוט אחד ביום, בלי חדשות.
 """
 import datetime
@@ -46,7 +47,7 @@ def report_lines(state):
     y = (now().date() - datetime.timedelta(days=1)).isoformat()
     d = state.get("daily_log", {}).get(y, {})
     out = []
-    for kind, label in (("goodnews", "☀️ חדשה טובה"), ("creation", "🎨 יצירה"), ("creation_youtube", "🎨 יצירה ביוטיוב")):
+    for kind, label in (("goodnews", "☀️ חדשה טובה"), ("creation", "🎨 יצירה"), ("creation_youtube", "🎨 יצירה ביוטיוב"), ("clip", "🎬 קטע מוכן מראש")):
         if kind in d:
             x = d[kind]
             out.append(f"• {label}: {x['title']} – " + ", ".join(NAMES.get(n, n) for n in x["ok"])
