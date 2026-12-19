@@ -389,6 +389,17 @@
     ],
     "bad": []
    }
+  },
+  "2026-12-19": {
+   "clip": {
+    "title": "החותם האנושי – פרק 1: המלאכים החדשים",
+    "ok": [
+     "facebook",
+     "instagram",
+     "youtube"
+    ],
+    "bad": []
+   }
   }
  },
  "tiktok_sent": "2026-12-18",
@@ -409,5 +420,17 @@
  ],
  "content_telegram": [
   8
- ]
+ ],
+ "clips_last_date": "2026-12-19",
+ "clips": {
+  "facebook": [
+   "chotam_clip_01.mp4"
+  ],
+  "instagram": [
+   "chotam_clip_01.mp4"
+  ],
+  "youtube": [
+   "chotam_clip_01.mp4"
+  ]
+ }
 }
