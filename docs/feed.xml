@@ -16,7 +16,7 @@
 <atom:link href="https://r0542829332-code.github.io/omdim-social/feed.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Sat, 19 Dec 2026 04:47:02 GMT</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 04:59:34 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. הספר המלא זמין עכשיו: "עומדים על הרגליים" – כל 48 המפגשים הקצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי.
 
@@ -47,6 +47,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>11</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/bf4a4474-94dc-5af6-ad52-3c25f339ed24.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/bf4a4474-94dc-5af6-ad52-3c25f339ed24.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
@@ -61,6 +63,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>10</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3b9f253b-fbb8-5887-b715-025f5eb59f0e.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3b9f253b-fbb8-5887-b715-025f5eb59f0e.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
@@ -75,6 +79,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>9</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a4529751-fb9d-5ea7-84d3-66162a71e5ef.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a4529751-fb9d-5ea7-84d3-66162a71e5ef.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
@@ -89,6 +95,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>8</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/68d65585-4fde-58e9-8d3c-e168be903b56.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/68d65585-4fde-58e9-8d3c-e168be903b56.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
@@ -103,6 +111,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>7</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/71f1ef70-754d-5177-a8a2-d44e0dbfc5ac.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/71f1ef70-754d-5177-a8a2-d44e0dbfc5ac.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
@@ -117,6 +127,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>8</itunes:season>
 <itunes:episode>6</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/f19c21ee-18d8-5bab-8f8b-e02206d948bc.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/f19c21ee-18d8-5bab-8f8b-e02206d948bc.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg"/>
 </item>
 <item>
