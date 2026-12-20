@@ -179,7 +179,8 @@
   42,
   43,
   44,
-  8
+  8,
+  11
  ],
  "content_instagram": [
   0,
@@ -193,7 +194,8 @@
   42,
   43,
   44,
-  8
+  8,
+  11
  ],
  "last_post_date": "2026-12-19",
  "telegram": [
@@ -439,6 +441,16 @@
      "youtube"
     ],
     "bad": []
+   },
+   "creation": {
+    "title": "הרבה דברים קטנים ביחד",
+    "ok": [
+     "facebook",
+     "instagram",
+     "telegram",
+     "threads"
+    ],
+    "bad": []
    }
   }
  },
@@ -447,19 +459,22 @@
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
  "content_day": {
-  "date": "2026-12-18",
-  "id": 8,
+  "date": "2026-12-20",
+  "id": 11,
   "done": [
    "facebook",
    "instagram",
+   "threads",
    "telegram"
   ]
  },
  "content_topics": [
-  "omdim"
+  "omdim",
+  "forever"
  ],
  "content_telegram": [
-  8
+  8,
+  11
  ],
  "clips_last_date": "2026-12-19",
  "clips": {
@@ -472,5 +487,8 @@
   "youtube": [
    "chotam_clip_01.mp4"
   ]
- }
+ },
+ "content_threads": [
+  11
+ ]
 }
