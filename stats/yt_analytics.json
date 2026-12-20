@@ -1,10 +1,10 @@
 {
- "from": "2026-11-21",
- "to": "2026-12-19",
- "views": 2210,
- "minutes": 472,
- "subs_gained": 10,
- "avg_view_seconds": 39,
+ "from": "2026-11-22",
+ "to": "2026-12-20",
+ "views": 2292,
+ "minutes": 460,
+ "subs_gained": 9,
+ "avg_view_seconds": 37,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -19,6 +19,12 @@
    "minutes": 7
   },
   {
+   "title": "פרק 2: הפרישה של נועה | החותם האנושי #Shorts",
+   "url": "https://youtu.be/AW1ASEeFw2I",
+   "views": 72,
+   "minutes": 3
+  },
+  {
    "title": "הקדמת המחבר: טכנאי של מילים, והקדמה: מילה שבונה, מילה שמרפאה | NLP ותנ\"ך – כוחן של מילים #Shorts",
    "url": "https://youtu.be/DW11OpvpOIs",
    "views": 70,
@@ -29,26 +35,20 @@
    "url": "https://youtu.be/q_0PBuGwCT4",
    "views": 70,
    "minutes": 5
-  },
-  {
-   "title": "פרק 10: שמחה והליכה | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
-   "url": "https://youtu.be/mqL4SpHz5Es",
-   "views": 65,
-   "minutes": 8
   }
  ],
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1710
+   "views": 1775
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 229
+   "views": 242
   },
   {
    "source": "YT_SEARCH",
-   "views": 111
+   "views": 119
   },
   {
    "source": "YT_CHANNEL",
@@ -56,19 +56,19 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 44
+   "views": 45
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 19
-  },
-  {
-   "source": "EXT_URL",
-   "views": 12
+   "views": 18
   },
   {
    "source": "PLAYLIST",
    "views": 10
+  },
+  {
+   "source": "EXT_URL",
+   "views": 9
   },
   {
    "source": "YT_OTHER_PAGE",
@@ -76,7 +76,7 @@
   },
   {
    "source": "NOTIFICATION",
-   "views": 2
+   "views": 1
   }
  ]
 }
