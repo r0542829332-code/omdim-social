@@ -245,6 +245,21 @@ def cmd_add():
         if m.get("book") in ("zchut", "refua") or (ROOT / "books" / str(m.get("book")) / "book.json").exists():  # כל ספרי השמע באותו ערוץ (4.12, 8.12, 9.12.2026)
             bk = m["book"]
             guid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{bk}/{m['n']}"))
+            if guid in have and m.get("replace"):
+                # החלפת השמע של פרק קיים באותו GUID (ביקש רם 20.12.2026: גרסה מתוקנת של "החותם האנושי").
+                # המאזינים לא מקבלים פרק כפול; שם קובץ חדש כדי שספוטיפיי ואפל יורידו את השמע מחדש.
+                name = f"{bk}_{int(m['n']):02d}_{m['replace']}.mp3"
+                dst = WORK / name
+                WORK.mkdir(exist_ok=True)
+                dst.write_bytes(mp3.read_bytes())
+                files.append(dst)
+                it = next(i for i in db["items"] if i["guid"] == guid)
+                it.update({"audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size, "duration": duration_of(dst)})
+                for k in ("title", "description"):
+                    if m.get(k):
+                        it[k] = m[k]
+                added.append(m["title"] + " (הוחלף)")
+                continue
             if guid in have:
                 log("כבר בפיד:", m["title"]); continue
             name = f"{bk}_{int(m['n']):02d}.mp3"
