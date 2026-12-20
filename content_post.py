@@ -25,6 +25,9 @@ FONT = ROOT / "Heebo.ttf"
 BASE_TAGS = "#עומדים_על_הרגליים #שיווי_משקל #מניעת_נפילות #גיל_הזהב #צ׳יקונג #טאי_צ׳י #ספר_שמע #הליכה_בטוחה"
 PRODUCT_TAGS = "#איכות_חיים #פוראוור #אלוורה #טיפוח #שגרה_טובה"
 DISCLAIMER = "התרגול אינו מחליף ייעוץ רפואי."
+# גילוי נאות בכל פוסט של FOREVER (ביקש רם 20.12.2026): מי שמקבל עמלה על מכירה אומר את זה בפשטות.
+# מתאים לכללי התוכן המסחרי של Meta ולחוק הגנת הצרכן. בלי הבטחות לריפוי או לתוצאה בריאותית.
+FOREVER_NOTE = "גילוי נאות: אני מפיץ עצמאי של FOREVER ומקבל עמלה על רכישה דרך הקישור."
 
 
 def font(size, weight):
@@ -96,8 +99,8 @@ def _caption(p, network):
                    + (f"7 תרגילי הבוקר בחינם: {utm.tag(HOME + 'subscribe/', net, 'product')}" if net else "7 תרגילי הבוקר בחינם – הקישור בפרופיל"))
         if network == "threads":  # מקוצר: הקישור לחנות הוא הסיומת
             txt, _, shop = p["text"].rpartition(" ")
-            return f"{txt}\n\n{MARK}🌿 {shop}"
-        return f"{p['text']}\n\n{MARK}{routine}\n\n{PRODUCT_TAGS}"
+            return f"{txt}\n{FOREVER_NOTE}\n\n{MARK}🌿 {shop}"
+        return f"{p['text']}\n{FOREVER_NOTE}\n\n{MARK}{routine}\n\n{PRODUCT_TAGS}"
     if p.get("link"):  # פוסט של ספר אחר או פוסט עונתי עם קישור משלו (12.12.2026)
         cta = p.get("cta", "להאזנה חינם ולפרקים לדוגמה במתנה")
         icon = p.get("icon", "📖" if p["type"] == "book" else "🎧")

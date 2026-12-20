@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBTMXW0SRL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SBTMXW0SRL");</script>
+<title>האפליקציות של רם שמריהו מנשה – חינם, בטלפון ובמחשב</title>
+<meta name="description" content="כל האפליקציות החינמיות של רם שמריהו מנשה במקום אחד: מסר השעה, מילה שבונה, המלך ואתגר 21 יום על הרגליים. פותחים בלחיצה ומשתפים בוואטסאפ.">
+<link rel="canonical" href="https://r0542829332-code.github.io/omdim-social/apps/">
+<meta property="og:title" content="האפליקציות של רם שמריהו מנשה – חינם">
+<meta property="og:description" content="מסר השעה, מילה שבונה, המלך ואתגר 21 יום על הרגליים – הכול חינם, במקום אחד.">
+<meta property="og:url" content="https://r0542829332-code.github.io/omdim-social/apps/">
+<meta property="og:image" content="https://r0542829332-code.github.io/omdim-social/og.jpg"><meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary_large_image">
+<style>
+body{font-family:Heebo,Arial,sans-serif;background:#f7f3ea;color:#1d1a14;margin:0;line-height:1.65;font-size:18px}
+header{background:#141a33;color:#f3e2b3;text-align:center;padding:34px 18px}
+header h1{margin:0;font-size:32px;line-height:1.25}header p{margin:8px 0 0;color:#e9e4d4}
+main{max-width:860px;margin:0 auto;padding:18px 16px 50px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.app{background:#fff;border:1px solid #e3d6b8;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.app h2{margin:0;font-size:23px;line-height:1.3}.app p{margin:0;flex:1}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row a,.row button{font:700 16px/1 Heebo,Arial,sans-serif;min-height:46px;padding:0 16px;border-radius:23px;border:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.open{background:#141a33;color:#fff}.wa{background:#0b7a3b;color:#fff}.sh{background:#6b4e1e;color:#fff}.sh[hidden]{display:none}
+.row a:focus-visible,.row button:focus-visible{outline:3px solid #c99a2e;outline-offset:2px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;text-align:center;font-size:16px}footer a{color:#8a3d05;font-weight:700}
+</style></head><body>
+<header><h1>האפליקציות שלי</h1><p>כולן חינמיות, בטלפון ובמחשב, בלי הורדה ובלי הרשמה</p></header>
+<main id="apps"></main>
+<footer><p>אהבתם אפליקציה? שתפו אותה עם מי שזה יכול לשמח.</p>
+<p><a href="../links/">כל הספרים, ספרי השמע והקישורים של רם שמריהו מנשה</a></p></footer>
+<script src="../apps.js"></script>
+<script>
+var BASE="https://r0542829332-code.github.io/omdim-social/";
+var APPS=[
+ ["meser","מסר השעה","מסר קבלי קצר לכל דקה ביממה, ומסר אישי לפי השם ותאריך הלידה."],
+ ["mila","מילה שבונה","תנ\"ך, NLP ומדע המוח: מילים שבונות, עם תרגול מעשי ופרקים לדוגמה."],
+ ["hamelech","המלך","54 קלפי הבעה ומשחקים לתרגול לבד, בזוג או בקבוצה. בעברית ובאנגלית."],
+ ["challenge","אתגר 21 יום על הרגליים","כל יום תרגיל קצר לשיווי משקל, בהשראת צ'יקונג וטאי צ'י."]
+];
+function ev(n,p){try{gtag("event",n,p)}catch(e){}}
+var h="";
+APPS.forEach(function(a){
+  var url=BASE+a[0]+"/?utm_source=apps&utm_medium=hub";
+  var share=BASE+a[0]+"/?utm_source=whatsapp&utm_medium=share&utm_campaign=apps";
+  var txt="מצאתי אפליקציה חינמית: "+a[1]+" – "+a[2]+"\n"+share;
+  h+='<section class="app"><h2>'+a[1]+'</h2><p>'+a[2]+'</p><div class="row">'+
+     '<a class="open" data-app="'+a[0]+'" href="'+url+'">לפתוח</a>'+
+     '<a class="wa" data-app="'+a[0]+'" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener" aria-label="שיתוף '+a[1]+' בוואטסאפ">שיתוף בוואטסאפ</a>'+
+     '<button type="button" class="sh" data-app="'+a[0]+'" data-t="'+a[1]+'" data-u="'+BASE+a[0]+'/?utm_source=native&utm_medium=share&utm_campaign=apps" hidden>שיתוף…</button>'+
+     '</div></section>';
+});
+document.getElementById("apps").innerHTML=h;
+document.querySelectorAll(".open").forEach(function(a){a.addEventListener("click",function(){ev("app_open",{app:a.dataset.app,transport_type:"beacon"})})});
+document.querySelectorAll(".wa").forEach(function(a){a.addEventListener("click",function(){ev("share",{method:"whatsapp",content_type:"app",item_id:a.dataset.app,transport_type:"beacon"})})});
+if(navigator.share)document.querySelectorAll(".sh").forEach(function(b){b.hidden=false;b.onclick=function(){ev("share",{method:"native",content_type:"app",item_id:b.dataset.app});navigator.share({title:b.dataset.t,url:b.dataset.u}).catch(function(){})}});
+</script>
+</body></html>

@@ -273,6 +273,25 @@ def parse(txt, links, used, allowed=None):
     return out
 
 
+def alive(url):
+    """בדיקה לפני פרסום (ביקש רם 20.12.2026): הכתבה המקורית באמת קיימת ונפתחת. פנייה אחת, מנומסת, בלי ניסיונות חוזרים."""
+    try:
+        with polite.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as r:
+            ok = r.status < 400 and trusted(r.geturl())
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 429):  # האתר חוסם פניות אוטומטיות: מכבדים, והכתובת כבר באה מה-RSS של האתר עצמו
+            print("האתר לא מאפשר בדיקה אוטומטית, הכתובת מה-RSS שלו:", url, e.code)
+            return True
+        print("המקור לא נפתח, מדלגים על הידיעה:", url, e.code)
+        return False
+    except Exception as e:
+        print("המקור לא נפתח, מדלגים על הידיעה:", url, str(e)[:80])
+        return False
+    if not ok:
+        print("המקור לא עבר בדיקה, מדלגים:", url)
+    return ok
+
+
 def choose(state):
     """הידיעה של היום: פנייה אחת ל-Gemini. אם המכסה נגמרה – ידיעת רזרבה מאתמול/שלשום."""
     used = state.get("goodnews", [])[-200:]
@@ -295,6 +314,7 @@ def choose(state):
                             + "רק ממקור חדשות ישראלי מוכר או אתר רשמי (אוניברסיטה, בית חולים, gov.il).\n"
                             f"אל תבחר ידיעה שכבר פורסמה: {', '.join(used[-30:]) or 'אין'}.\nהחזר רק JSON במבנה: {shape}")
         found = parse(txt, links, used)[:1]
+    found = [f for f in found if alive(f["url"])]
     if not found:
         return None
     item = dict(found[0], date=plan.today())
@@ -311,7 +331,8 @@ def send(net, item):
     if net == "facebook":
         return networks.facebook(img, f"{body}\n\n{src}\n\n{page}\n\n{TAGS}")
     if net == "instagram":
-        return networks.instagram(img, f"{body}\n\n📰 המקור: {item['source']}\n\n{TAGS}")
+        # באינסטגרם קישור בכיתוב לא לחיץ: מפנים לעמוד החדשות הטובות, ושם הקישור למקור
+        return networks.instagram(img, f"{body}\n\n📰 המקור: {item['source']} – הקישור לכתבה בעמוד החדשות הטובות (קישור בפרופיל)\n\n{TAGS}")
     if net == "threads":
         # Threads דורש קישור בלי אותיות בעברית. קישור ארוך מדי – מפנים לעמוד שלנו, ושם הקישור למקור
         link = urllib.parse.quote(item["url"], safe=":/?&=#%+,;@")

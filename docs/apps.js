@@ -2,6 +2,7 @@
    אפליקציה חדשה = שורה חדשה במערך APPS בלבד. */
 (function(){
   var APPS=[
+    ["apps","כל האפליקציות","All apps"],
     ["hamelech","המלך","HaMelech"],
     ["meser","מסר השעה","Meser HaSha'a"],
     ["mila","מילה שבונה","Mila Shebona"],

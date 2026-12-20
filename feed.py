@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
@@ -43,12 +44,39 @@ HOME_URL = f"https://{OWNER}.github.io/{NAME}/"
 STORE_URL = "https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94"
 
 
+def _book_links():
+    """שם ספר → הקישור שלו בבוקפוד, מתוך books.json (הארוכים קודם, כדי ש"מילה שבונה" לא ייתפס כשם קצר יותר)."""
+    try:
+        books = json.loads((ROOT / "books.json").read_text(encoding="utf-8"))
+    except Exception:
+        books = []
+    links = {b["t"]: "https://bookpod.co.il/book/" + urllib.parse.quote(b["u"]) for b in books if b.get("t") and b.get("u")}
+    links.setdefault("מסר השעה", "https://bookpod.co.il/book/37528")  # הקישור שרם נתן לספר (8.12.2026)
+    links["מילה שבונה"] = "https://bookpod.co.il/book/33898"  # רם ביקש תמיד את הקישור הזה (9.12.2026)
+    return sorted(links.items(), key=lambda kv: -len(kv[0]))
+
+
+BOOK_LINKS = _book_links()
+
+
 def with_store(desc):
-    """ביקש רם 8.12.2026: בכל פרק של ספר יופיע קישור לחנות הספרים שלו בבוקפוד."""
-    if STORE_URL in (desc or ""):
+    """ביקש רם 8.12.2026: בכל פרק של ספר יופיע קישור לחנות הספרים שלו בבוקפוד.
+    ביקש רם 20.12.2026: הקישור לספר עצמו יופיע כבר בשורה הראשונה של התיאור, כי רוב המאזינים לא גוללים עד הסוף."""
+    desc = desc or ""
+    if desc.startswith('<p>📖 '):
         return desc
-    return (desc or "") + (f'<p>📚 כל הספרים של רם שמריהו מנשה בחנות: '
-                           f'<a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>')
+    head = desc[:600]
+    book = next(((t, u) for t, u in BOOK_LINKS if t in head), None)
+    if book:
+        top = f'<p>📖 הספר "{html.escape(book[0])}" בבוקפוד: <a href="{html.escape(book[1])}">bookpod.co.il</a></p>'
+    else:
+        top = f'<p>📖 כל הספרים של רם שמריהו מנשה: <a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>'
+    if STORE_URL not in desc:
+        desc += (f'<p>📚 כל הספרים של רם שמריהו מנשה בחנות: '
+                 f'<a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>')
+    return top + desc
+
+
 TRANSCRIPTS = ROOT / "docs" / "transcripts"
 BOOK_PREFIX = "עומדים על הרגליים – "
 SESSIONS_TOTAL = 48
