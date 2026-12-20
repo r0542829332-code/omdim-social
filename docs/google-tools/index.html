@@ -158,8 +158,8 @@ function card(id,i,R){
   if(R){
     var ls=(R.why[id]||[]).sort(function(a,b){return b.s-a.s}).slice(0,2).map(function(x){return x.l});
     var ws=uniq(R.words[id]||[]).slice(0,4).map(function(x){return "„"+esc(x)+"“"});
-    if(ls.length)w+="מתאים ל"+esc(ls.join(" ול"));
-    if(ws.length)w+=(w?", ":"")+"כי כתבתם "+ws.join(", ");
+    if(ls.length)w+="עונה על: "+esc(ls.join(" · "));
+    if(ws.length)w+=(w?". ":"")+"כתבתם "+ws.join(", ");
   }
   return '<article class="tool"><h3><span class="num" aria-hidden="true">'+(i+1)+'</span>'+esc(t.n)+'</h3>'+
    '<span class="price '+PL[t.p]+'">'+esc(t.pt)+'</span>'+
