@@ -7,6 +7,7 @@
     ["meser","מסר השעה","Meser HaSha'a"],
     ["mila","מילה שבונה","Mila Shebona"],
     ["challenge","אתגר 21 יום על הרגליים","21-Day Balance Challenge"],
+    ["google-tools","מה הכלי שלי? כלי גוגל לעסק","Google tools finder"],
     ["books","כל הספרים","All books"]
   ];
   if(document.getElementById("oa-apps"))return;
