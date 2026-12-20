@@ -174,7 +174,12 @@ function run(text){
   if(!text){res.innerHTML='<p class="note">כתבו כמה מילים על האתגר, או בחרו דוגמה.</p>';return;}
   var R=analyze(text),h="";
   var top=R.ids.filter(function(id){return R.score[id]>=1});
-  if(!top.length){
+  if(!top.length&&R.outside.length){
+    h+='<h2 id="rh" tabindex="-1">את זה כלי גוגל לא פותרים לבד</h2>';
+    R.outside.forEach(function(m){h+='<p class="note">'+esc(m)+'</p>'});
+    R.outside=[];
+    h+='<p>מה שכן אפשר לעשות עם גוגל:</p>'+card("sheets",0,null);
+  }else if(!top.length){
     h+='<h2 id="rh" tabindex="-1">לא זיהינו כלי מסוים</h2><p class="note">נסו לכתוב במילים אחרות מה קורה בעסק, למשל "אין מספיק לקוחות" או "אני שוכח משימות". בינתיים, אלה כלי הבסיס שכדאי לכל עסק:</p>';
     BASIC.forEach(function(id,i){h+=card(id,i,null)});
   }else{
