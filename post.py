@@ -60,6 +60,9 @@ REFUA = "רפואה בבית האדם"  # ספר שמע שלישי, קטע בי�
 NEWBOOKS = {json.loads(f.read_text(encoding="utf-8"))["title"]: dict(json.loads(f.read_text(encoding="utf-8")), slug=f.parent.name)
             for f in sorted((Path(__file__).parent / "books").glob("*/book.json"))}
 ROTATION = (REFUA, ZCHUT, *NEWBOOKS)  # הספרים שמוקלטים בסבב
+# ספרים שהפרסום שלהם ברשתות מושהה (ביקש רם 20.12.2026: "החותם האנושי" יוקלט מחדש אחרי תיקון הספר).
+# הפרקים נשארים בפיד; רק הסרטונים, הפוסטים והטלגרם לא בוחרים אותם. להחזרה: מוחקים את השם מכאן.
+PAUSED_BOOKS = ("החותם האנושי",)
 REFUA_BOOK_URL = "https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%91%D7%99%D7%AA-%D7%94%D7%90%D7%93%D7%9D-34565"
 
 
@@ -160,7 +163,8 @@ def read_feed():
     db = ROOT / "episodes.json"
     if db.exists():
         book = {i["guid"] for i in json.loads(db.read_text(encoding="utf-8"))["items"] if i.get("book") in ("omdim", "zchut", "refua", *[c["slug"] for c in NEWBOOKS.values()])}
-    return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])]
+    return [i for i in items if i["audio"] and (i["guid"] in book or TITLE_FILTER in i["title"])
+            and not i["title"].startswith(PAUSED_BOOKS)]
 
 
 def daily_pick(todo, n):
