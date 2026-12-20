@@ -125,7 +125,8 @@
   "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
   "a6393dde-cfb4-50e0-af88-6454ef0a010d",
   "893184d6-5a28-55c7-b8e6-df15e1ed8e80",
-  "10521107-16b6-5f92-8fa0-8e7195829177"
+  "10521107-16b6-5f92-8fa0-8e7195829177",
+  "d70f4bd7-c86e-5235-a9a7-5f2d788807f3"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -165,7 +166,8 @@
   "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8",
   "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
   "81451cc0-5012-5cee-aaa8-074fb4deb18b",
-  "2a356d55-c4ea-5e7d-b6df-788cedd43c7f"
+  "2a356d55-c4ea-5e7d-b6df-788cedd43c7f",
+  "5f52a165-28e6-5080-a902-78b725000341"
  ],
  "content_facebook": [
   0,
@@ -197,7 +199,7 @@
   8,
   11
  ],
- "last_post_date": "2026-12-19",
+ "last_post_date": "2026-12-20",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -451,10 +453,17 @@
      "threads"
     ],
     "bad": []
+   },
+   "creation_youtube": {
+    "title": "רפואה בבית האדם – פרק 3: יסודות התרגול בצ'יגונג",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-19",
+ "tiktok_sent": "2026-12-20",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
