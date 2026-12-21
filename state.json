@@ -126,7 +126,8 @@
   "a6393dde-cfb4-50e0-af88-6454ef0a010d",
   "893184d6-5a28-55c7-b8e6-df15e1ed8e80",
   "10521107-16b6-5f92-8fa0-8e7195829177",
-  "d70f4bd7-c86e-5235-a9a7-5f2d788807f3"
+  "d70f4bd7-c86e-5235-a9a7-5f2d788807f3",
+  "080f529e-7b0e-5c56-bba5-c44e4ac8c466"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -167,7 +168,8 @@
   "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
   "81451cc0-5012-5cee-aaa8-074fb4deb18b",
   "2a356d55-c4ea-5e7d-b6df-788cedd43c7f",
-  "5f52a165-28e6-5080-a902-78b725000341"
+  "5f52a165-28e6-5080-a902-78b725000341",
+  "bed8c926-e5e3-535c-9c8b-e2f0e7a9d2d8"
  ],
  "content_facebook": [
   0,
@@ -201,7 +203,7 @@
   11,
   45
  ],
- "last_post_date": "2026-12-20",
+ "last_post_date": "2026-12-21",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -479,10 +481,17 @@
     "bad": [
      "threads"
     ]
+   },
+   "creation_youtube": {
+    "title": "זכות, לא בושה – פרק 6: מדריך צעד אחר צעד",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-20",
+ "tiktok_sent": "2026-12-21",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
