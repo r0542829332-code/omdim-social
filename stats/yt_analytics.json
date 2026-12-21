@@ -1,10 +1,10 @@
 {
- "from": "2026-11-22",
- "to": "2026-12-20",
- "views": 2292,
- "minutes": 460,
+ "from": "2026-11-23",
+ "to": "2026-12-21",
+ "views": 2326,
+ "minutes": 469,
  "subs_gained": 9,
- "avg_view_seconds": 37,
+ "avg_view_seconds": 36,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -21,7 +21,7 @@
   {
    "title": "פרק 2: הפרישה של נועה | החותם האנושי #Shorts",
    "url": "https://youtu.be/AW1ASEeFw2I",
-   "views": 72,
+   "views": 75,
    "minutes": 3
   },
   {
@@ -40,15 +40,15 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1775
+   "views": 1780
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 242
+   "views": 256
   },
   {
    "source": "YT_SEARCH",
-   "views": 119
+   "views": 140
   },
   {
    "source": "YT_CHANNEL",
@@ -56,11 +56,11 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 45
+   "views": 34
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 18
+   "views": 21
   },
   {
    "source": "PLAYLIST",
@@ -72,7 +72,7 @@
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 7
+   "views": 8
   },
   {
    "source": "NOTIFICATION",
