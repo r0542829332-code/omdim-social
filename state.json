@@ -182,7 +182,8 @@
   43,
   44,
   8,
-  11
+  11,
+  45
  ],
  "content_instagram": [
   0,
@@ -197,7 +198,8 @@
   43,
   44,
   8,
-  11
+  11,
+  45
  ],
  "last_post_date": "2026-12-20",
  "telegram": [
@@ -465,6 +467,19 @@
     ],
     "bad": []
    }
+  },
+  "2026-12-21": {
+   "creation": {
+    "title": "הבית שלנו משפיע על הבריאות",
+    "ok": [
+     "facebook",
+     "instagram",
+     "telegram"
+    ],
+    "bad": [
+     "threads"
+    ]
+   }
   }
  },
  "tiktok_sent": "2026-12-20",
@@ -472,22 +487,23 @@
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
  "content_day": {
-  "date": "2026-12-20",
-  "id": 11,
+  "date": "2026-12-21",
+  "id": 45,
   "done": [
    "facebook",
    "instagram",
-   "threads",
    "telegram"
   ]
  },
  "content_topics": [
   "omdim",
-  "forever"
+  "forever",
+  "refua"
  ],
  "content_telegram": [
   8,
-  11
+  11,
+  45
  ],
  "clips_last_date": "2026-12-19",
  "clips": {
