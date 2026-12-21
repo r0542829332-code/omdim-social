@@ -476,11 +476,10 @@
     "ok": [
      "facebook",
      "instagram",
-     "telegram"
-    ],
-    "bad": [
+     "telegram",
      "threads"
-    ]
+    ],
+    "bad": []
    },
    "creation_youtube": {
     "title": "זכות, לא בושה – פרק 6: מדריך צעד אחר צעד",
@@ -501,7 +500,8 @@
   "done": [
    "facebook",
    "instagram",
-   "telegram"
+   "telegram",
+   "threads"
   ]
  },
  "content_topics": [
@@ -527,6 +527,7 @@
   ]
  },
  "content_threads": [
-  11
+  11,
+  45
  ]
 }
