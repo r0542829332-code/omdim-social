@@ -16,7 +16,7 @@
 <atom:link href="https://r0542829332-code.github.io/omdim-social/feed.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Mon, 21 Dec 2026 08:38:36 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 10:11:45 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. הספר המלא זמין עכשיו: "עומדים על הרגליים" – כל 48 המפגשים הקצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי.
 
@@ -61,6 +61,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>4</itunes:season>
 <itunes:episode>12</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/e9fb51aa-faf4-5905-8b58-543158b5d70f.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/e9fb51aa-faf4-5905-8b58-543158b5d70f.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_cover.jpg"/>
 </item>
 <item>
@@ -75,6 +77,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>5</itunes:season>
 <itunes:episode>10</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/1c2d31c9-6491-592c-bc48-669d6d82eb40.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/1c2d31c9-6491-592c-bc48-669d6d82eb40.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/nega_cover.jpg"/>
 </item>
 <item>
