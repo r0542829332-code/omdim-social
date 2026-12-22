@@ -9,6 +9,8 @@
   4. פרסום (POST/PUT/DELETE) לא נשלח שוב אחרי תקלת רשת או 5xx – אולי כבר פורסם, ופרסום כפול הוא ספאם.
      רק 429/503, שבהן השרת דחה את הבקשה בוודאות, מותר לנסות שוב.
   5. בקשת קריאה (GET) מותר לנסות שוב גם אחרי 5xx/תקלת רשת, בהמתנה הולכת וגדלה.
+     כך גם בקשת POST שהקוד הקורא מסמן idempotent=True – בקשה שאינה מפרסמת דבר ובטוח לחזור עליה
+     (למשל getUpdates בטלגרם, שרק קורא הודעות).
 """
 import email.utils, json, random, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 
@@ -49,8 +51,9 @@ def _retry_after(err, body):
     return float(m.group(1)) if m else None
 
 
-def urlopen(req, data=None, timeout=60):
+def urlopen(req, data=None, timeout=60, idempotent=None):
     host, method = _host(req), _method(req, data)
+    safe = (method == "GET") if idempotent is None else idempotent  # מותר לנסות שוב בלי חשש לכפילות
     for attempt in range(MAX_RETRIES + 1):
         _space(host)
         try:
@@ -63,7 +66,7 @@ def urlopen(req, data=None, timeout=60):
             e.read = lambda b=body.encode(): b
             if e.code == 429 and re.search(r"per ?day|daily|PerDay", body, re.I):
                 raise  # מכסה יומית – לא מנסים שוב; הקוד הקורא מזהה את זה מגוף התשובה
-            if e.code not in (429, 503) and method != "GET":
+            if e.code not in (429, 503) and not safe:
                 raise  # פרסום לא נשלח שוב אחרי שגיאת שרת – אולי כבר עבר
             wait = _retry_after(e, body)
             if wait is None:
@@ -73,7 +76,9 @@ def urlopen(req, data=None, timeout=60):
             wait += random.uniform(0, 3)
             print(f"[polite] {host} HTTP {e.code} – ממתין {wait:.0f} שניות לפני ניסיון {attempt + 2}", file=sys.stderr)
             time.sleep(wait)
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if method != "GET" or attempt == MAX_RETRIES:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if not safe or attempt == MAX_RETRIES:
                 raise
-            time.sleep(15 * (attempt + 1))
+            wait = 15 * (attempt + 1)
+            print(f"[polite] {host} תקלת רשת ({e}) – ממתין {wait} שניות לפני ניסיון {attempt + 2}", file=sys.stderr)
+            time.sleep(wait)

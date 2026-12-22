@@ -36,17 +36,25 @@ def today():
     return (dt.datetime.utcnow() + dt.timedelta(hours=2)).date()
 
 
+READ_ONLY = {"getUpdates", "getMe"}  # קריאה בלבד – בטוח לנסות שוב אחרי תקלת רשת
+
+
 def tg(method, **p):
     import urllib.request
     req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/{method}", data=urllib.parse.urlencode(p).encode())
     try:
-        with polite.urlopen(req, timeout=30) as r:
+        with polite.urlopen(req, timeout=30, idempotent=method in READ_ONLY) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         try:
             return json.loads(e.read() or b"{}")
         except ValueError:
             return {"ok": False, "error_code": e.code}
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        # תקלת רשת (למשל "Connection reset by peer" – כמו בריצה שנכשלה ב-21.12.2026).
+        # לא מפילים את הריצה: מחזירים כישלון, והקוד שומר את מה שכבר נעשה וממשיך בריצה הבאה.
+        print(f"תקלת רשת מול טלגרם ({method}): {e}")
+        return {"ok": False, "network_error": True}
 
 
 # ---------- תוכן 21 הימים: מפגשים 1-21 של הספר, מתוך הסיכומים בדפי התמלול ----------
@@ -160,6 +168,9 @@ def run():
                          f"אפשר להמשיך עם כל 48 המפגשים של הספר, בחינם: {SITE}?utm_source=telegram&utm_medium=bot&utm_campaign=challenge21_done"))
         elif r.get("error_code") == 403:  # המשתמש חסם את הבוט – מוציאים מהרשימה
             people.pop(cid, None)
+        elif r.get("network_error"):  # אין חיבור לטלגרם – עוצרים, שומרים, ומנסים שוב בריצה הבאה
+            print("עוצרים את השליחה בריצה הזו בגלל תקלת רשת; מי שלא קיבל יקבל בריצה הבאה")
+            break
         time.sleep(0.5)  # קצב רגוע, הרבה מתחת למגבלות של טלגרם
 
     data["stats"] = {"active": len(people), "joined_total": data.get("stats", {}).get("joined_total", 0) + joined}
