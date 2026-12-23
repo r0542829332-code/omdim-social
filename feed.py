@@ -208,7 +208,9 @@ def default_description(title, it=None):
     e = html.escape
     t = title.replace(BOOK_PREFIX, "")
     blurb = it.get("blurb") or f"{t}."
-    if it.get("season") == 2:
+    if it.get("season") == 2 and it.get("episode", 0) > SESSIONS_TOTAL:
+        where = f"פרק הסיום, אחרי {SESSIONS_TOTAL} המפגשים, בספר השמע"
+    elif it.get("season") == 2:
         where = f"מפגש {it['episode']} מתוך {SESSIONS_TOTAL} בספר השמע"
     else:
         where = "פרק מבוא מתוך ספר השמע"
@@ -241,6 +243,24 @@ def cmd_add():
             log("חסר קובץ שמע עבור", meta.name)
             continue
         # GUID קבוע לפי מספר המפגש: גם אם אותו מפגש נשלח פעמיים, הוא לא ייכנס פעמיים
+        if m.get("replace") and m.get("guid") in have:
+            # החלפת שמע (ותיאור, אם נשלח) של פרק קיים לפי GUID, גם בפרקים הישנים של "עומדים על הרגליים"
+            # (ביקש רם 23.12.2026: לחתוך הוראות הקראה באנגלית בלי להקליט מחדש). שם קובץ חדש כדי שהאפליקציות יורידו מחדש.
+            it = next(i for i in db["items"] if i["guid"] == m["guid"])
+            stem = it["audio"].rsplit("/", 1)[-1].rsplit(".", 1)[0]
+            name = f"{stem}_{m['replace']}.mp3"
+            dst = WORK / name
+            WORK.mkdir(exist_ok=True)
+            dst.write_bytes(mp3.read_bytes())
+            files.append(dst)
+            it.update({"audio": f"{MEDIA_BASE}/{name}", "length": dst.stat().st_size, "duration": duration_of(dst)})
+            for k in ("title", "description"):
+                if m.get(k):
+                    it[k] = m[k]
+            for ext in ("vtt", "txt", "html", "summary.json"):  # תמלול חדש ייווצר אוטומטית
+                (TRANSCRIPTS / f"{it['guid']}.{ext}").unlink(missing_ok=True)
+            added.append(it["title"] + " (הוחלף)")
+            continue
         if m.get("book") in ("zchut", "refua") or (ROOT / "books" / str(m.get("book")) / "book.json").exists():  # כל ספרי השמע באותו ערוץ (4.12, 8.12, 9.12.2026)
             bk = m["book"]
             guid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{bk}/{m['n']}"))
