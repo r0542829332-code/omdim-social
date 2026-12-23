@@ -46,11 +46,24 @@ def _state(data):
     return data.setdefault("livriut", {"subs": {}, "last": "", "joined_total": 0})
 
 
+def _forget(st, cid):
+    """מחיקה מלאה מהרשימה (תנאי טלגרם למפתחי בוטים 4.2: מחיקת מידע לפי בקשה)."""
+    st["done_today"] = [c for c in st.get("done_today", []) if c != cid]
+    return st["subs"].pop(cid, None)
+
+
 def handle(data, tg, chat_id, text):
     """מטפל בהודעה לבוט אם היא שייכת ל"לבריאות". מחזיר True אם טופלה כאן."""
     st, cid = _state(data), str(chat_id)
+    if text.split("@")[0] in ("/privacy", "/developer_info"):  # מדיניות הפרטיות הסטנדרטית של טלגרם לבוטים, סעיפים 3.1, 7.3
+        tg("sendMessage", chat_id=cid, disable_web_page_preview="true",
+           text=("הבוט מופעל על ידי רם שמריהו מנשה, באופן עצמאי (לא מטעם טלגרם).\n"
+                 "חלה מדיניות הפרטיות הסטנדרטית של טלגרם לבוטים: https://telegram.org/privacy-tpa\n"
+                 f"ב\"{NAME}\" נשמר רק מזהה הצ'אט, מוצפן, ורק כדי לשלוח את ההודעה היומית. בביטול הוא נמחק מהרשימה.\n"
+                 f"לביטול ומחיקה: {LEAVE}"))
+        return True
     if text.startswith("/start livriut_stop"):
-        if st["subs"].pop(cid, None) is not None:
+        if _forget(st, cid) is not None:
             tg("sendMessage", chat_id=cid, text=f"ההרשמה ל\"{NAME}\" בוטלה, ולא יגיעו יותר הודעות יומיות. תודה! 🌿\n"
                                                 f"אפשר לחזור בכל זמן: {JOIN}")
         else:
@@ -62,13 +75,14 @@ def handle(data, tg, chat_id, text):
             st["joined_total"] = st.get("joined_total", 0) + 1
             tg("sendMessage", chat_id=cid, parse_mode="HTML", disable_web_page_preview="true",
                text=(f"ברוכים הבאים ל<b>{NAME}</b> 🌿\n"
-                     "כל בוקר ב-08:00 תגיע לכאן הודעה אחת עם התוכן של היום.\n\n"
+                     "כל בוקר ב-08:00 תגיע לכאן הודעה אחת עם התוכן של היום.\n"
+                     "נשמר רק מזהה הצ'אט שלך, מוצפן, ורק לשליחה הזו. בביטול הוא נמחק. פרטים: /privacy\n\n"
                      f"לביטול ההרשמה בכל רגע: {LEAVE}"))
         else:
             tg("sendMessage", chat_id=cid, text=f"את/ה כבר רשום/ה ל\"{NAME}\" 🌿 ההודעה הבאה תגיע ב-08:00.")
         return True
     if text in ("הסרה", "עצור", "/stop", "stop") and cid in st["subs"]:
-        st["subs"].pop(cid, None)
+        _forget(st, cid)
         tg("sendMessage", chat_id=cid, text=f"ההרשמה ל\"{NAME}\" בוטלה. אפשר לחזור בכל זמן: {JOIN}")
         return text == "הסרה"  # "עצור" ממשיך גם לאתגר, אם המשתתף רשום גם שם
     if text.startswith("תוכן:") and data.get("report_chat") and str(data["report_chat"]) == cid:
@@ -93,8 +107,8 @@ def send_daily(data, tg):
     st, s, now = _state(data), settings(), now_il()
     today = now.date().isoformat()
     sent = 0
-    if not s.get("active"):
-        print(f"{NAME}: השליחה היומית עוד לא הופעלה (active=false). נרשמים: {len(st['subs'])}")
+    if not s.get("active") or today < s.get("start", ""):
+        print(f"{NAME}: השליחה היומית עוד לא פועלת (active={s.get('active')}, מתחילה {s.get('start', '-')}). נרשמים: {len(st['subs'])}")
     elif (now.hour, now.minute) < SEND_AT or st.get("last") == today:
         print(f"{NAME}: לא עכשיו (נשלח כבר היום או לפני 08:00). נרשמים: {len(st['subs'])}")
     else:
@@ -110,7 +124,7 @@ def send_daily(data, tg):
                 done.add(cid)
                 sent += 1
             elif r.get("error_code") == 403:  # חסם את הבוט – מוציאים מהרשימה
-                st["subs"].pop(cid, None)
+                _forget(st, cid)
             elif r.get("network_error") or r.get("error_code") == 429:
                 # תקלת רשת, או שטלגרם ביקש להאט גם אחרי ההמתנה שביקש (polite.py כבר חיכה retry_after וניסה שוב).
                 # לא ממשיכים להציף: שומרים מי כבר קיבל, ומי שלא קיבל יקבל בהרצה הבאה (כל שעה).
