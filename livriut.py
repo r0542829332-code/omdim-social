@@ -12,6 +12,10 @@
 
 רשימת הנרשמים נשמרת מוצפנת יחד עם משתתפי האתגר (challenge/participants.enc, מפתח "livriut").
 השליחה היא רק למי שלחץ בעצמו על קישור ההרשמה (כללי טלגרם לבוטים), בקצב רגוע, עם קישור ביטול בכל הודעה.
+קצב: כל פנייה לטלגרם עוברת דרך polite.py – לפחות 2 שניות בין פניות (כולל הודעות "ברוכים הבאים" וביטול),
+ועוד חצי שנייה בין הודעות יומיות. כלומר פחות מהודעה אחת בשנייה, הרבה מתחת למגבלה של טלגרם (כ-30 בשנייה לשידור,
+והודעה אחת בשנייה לאותו צ'אט). על שגיאה 429 polite.py מחכה בדיוק retry_after שטלגרם ביקש ומנסה שוב;
+אם עדיין 429 – עוצרים ומשלימים בהרצה הבאה.
 """
 import datetime as dt
 import html
@@ -107,14 +111,16 @@ def send_daily(data, tg):
                 sent += 1
             elif r.get("error_code") == 403:  # חסם את הבוט – מוציאים מהרשימה
                 st["subs"].pop(cid, None)
-            elif r.get("network_error"):  # שומרים מי כבר קיבל, וממשיכים בריצה הבאה
+            elif r.get("network_error") or r.get("error_code") == 429:
+                # תקלת רשת, או שטלגרם ביקש להאט גם אחרי ההמתנה שביקש (polite.py כבר חיכה retry_after וניסה שוב).
+                # לא ממשיכים להציף: שומרים מי כבר קיבל, ומי שלא קיבל יקבל בהרצה הבאה (כל שעה).
                 stopped = True
                 break
-            time.sleep(0.5)
+            time.sleep(0.5)  # בנוסף למרווח של 2 שניות בין כל פנייה לטלגרם (polite.py): פחות מהודעה אחת בשנייה
         st["done_today"] = sorted(done)
         if not stopped:
             st["last"] = today
-        print(f"{NAME}: נשלחו {sent} הודעות" + (" (נעצר בגלל תקלת רשת, ימשיך בריצה הבאה)" if stopped else ""))
+        print(f"{NAME}: נשלחו {sent} הודעות" + (" (נעצר בגלל תקלת רשת או בקשת האטה מטלגרם; ימשיך בהרצה הבאה)" if stopped else ""))
     STATS.write_text(json.dumps({"subscribers": len(st["subs"]), "joined_total": st.get("joined_total", 0),
                                  "last_send": st.get("last", ""), "sent_last_run": sent, "updated": today}),
                      encoding="utf-8")
