@@ -117,6 +117,15 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+def norm_faq(faq):
+    """שאלות ותשובות תמיד כרשימת {q, a}. מקבל גם רשימת מחרוזות לסירוגין (שאלה, תשובה) ומדלג על כל צורה אחרת."""
+    if not isinstance(faq, list):
+        return []
+    if faq and all(isinstance(x, str) for x in faq):
+        return [{"q": q, "a": a} for q, a in zip(faq[0::2], faq[1::2]) if q.strip() and a.strip()]
+    return [f for f in faq if isinstance(f, dict) and f.get("q") and f.get("a")]
+
+
 def cmd_index():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -129,6 +138,7 @@ def cmd_index():
         name = f"{it['guid']}.html"
         sj = OUT / f"{it['guid']}.summary.json"
         sm = json.loads(sj.read_text(encoding="utf-8")) if sj.exists() else {}
+        sm["faq"] = norm_faq(sm.get("faq"))  # 23.12.2026: סיכום אחד הגיע עם שאלות ותשובות כרשימת מחרוזות והפיל את כל השמירה
         bk = books_info.get(it.get("book"))
         extra, head, desc = "", "", f"תמלול מלא של {it['title']} מתוך ספר השמע {bk['name']}: {bk['about']}"
         ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": it["title"], "url": f"{HOME}transcripts/{name}",
