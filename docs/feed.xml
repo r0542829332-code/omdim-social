@@ -16,7 +16,7 @@
 <atom:link href="https://r0542829332-code.github.io/omdim-social/feed.xml" rel="self" type="application/rss+xml"/>
 <language>he</language>
 <copyright><![CDATA[רם שמריהו מנשה]]></copyright>
-<lastBuildDate>Wed, 23 Dec 2026 12:10:31 GMT</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 12:36:55 GMT</lastBuildDate>
 <itunes:author><![CDATA[רם שמריהו מנשה]]></itunes:author>
 <itunes:summary><![CDATA[ספרי שמע בעברית מאת רם שמריהו מנשה. הספר המלא זמין עכשיו: "עומדים על הרגליים" – כל 48 המפגשים הקצרים של תרגול עדין בהשראת צ'יקונג וטאי צ'י, לשיפור שיווי המשקל, למניעת נפילות ולהליכה בטוחה בכל גיל. מתאים לגיל הזהב ולכל מי שרוצה להרגיש יציב יותר. מאזינים לפי הסדר, מפגש ביום, בקצב שלכם וליד כיסא יציב. התרגול אינו מחליף ייעוץ רפואי.
 
@@ -61,6 +61,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>4</itunes:season>
 <itunes:episode>14</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/6b5a0ce1-cea2-5dd7-8ae3-ecf117e296cc.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/6b5a0ce1-cea2-5dd7-8ae3-ecf117e296cc.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_cover.jpg"/>
 </item>
 <item>
@@ -75,6 +77,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>7</itunes:season>
 <itunes:episode>11</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/7b0dbdd0-6253-53fd-bdc9-9df43e58b319.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/7b0dbdd0-6253-53fd-bdc9-9df43e58b319.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/pensia_cover.jpg"/>
 </item>
 <item>
@@ -89,6 +93,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>5</itunes:season>
 <itunes:episode>11</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/c15f4e7c-ca2b-5f37-bfb9-2230ff8b08a6.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/c15f4e7c-ca2b-5f37-bfb9-2230ff8b08a6.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/nega_cover.jpg"/>
 </item>
 <item>
@@ -103,6 +109,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>6</itunes:season>
 <itunes:episode>11</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3ce0098f-37d3-5d2e-b130-582cd06637c1.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3ce0098f-37d3-5d2e-b130-582cd06637c1.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/mila_cover.jpg"/>
 </item>
 <item>
@@ -1147,6 +1155,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>49</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a5dd5080-dfae-5760-95dd-e26269709fc3.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/a5dd5080-dfae-5760-95dd-e26269709fc3.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1251,6 +1261,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>48</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/88f0be23-941d-587c-8fd0-577d862c97cb.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/88f0be23-941d-587c-8fd0-577d862c97cb.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1297,6 +1309,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>45</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/907de36d-d50d-5c78-bb1e-00caed467444.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/907de36d-d50d-5c78-bb1e-00caed467444.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1327,6 +1341,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>43</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/d06104e9-fea2-5fdb-ab9e-e48ace1d602d.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/d06104e9-fea2-5fdb-ab9e-e48ace1d602d.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1341,6 +1357,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>42</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/4c60f579-4ddc-5633-9923-f08891cdfc61.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/4c60f579-4ddc-5633-9923-f08891cdfc61.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1495,6 +1513,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>34</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/9cc236a2-a8ac-5a37-9f11-a7079fa493a6.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/9cc236a2-a8ac-5a37-9f11-a7079fa493a6.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1605,6 +1625,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>27</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/67d98119-b173-56a5-bbc4-c03053cceca9.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/67d98119-b173-56a5-bbc4-c03053cceca9.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1635,6 +1657,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>25</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/dddb3ded-2013-575c-8546-17cc344cca27.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/dddb3ded-2013-575c-8546-17cc344cca27.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1697,6 +1721,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>21</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/169fa021-49df-5909-a623-8b422f31ab15.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/169fa021-49df-5909-a623-8b422f31ab15.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1775,6 +1801,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>16</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/39a86e87-70ad-5885-a7a2-b792fe160323.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/39a86e87-70ad-5885-a7a2-b792fe160323.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg"/>
 </item>
 <item>
@@ -1821,6 +1849,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>13</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/35dae43c-7564-4a3a-a6f0-22b375d41c3f.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/35dae43c-7564-4a3a-a6f0-22b375d41c3f.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_1b9dc24b6034.jpg"/>
 </item>
 <item>
@@ -1867,6 +1897,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>10</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3d880371-37ef-45ee-8c85-c6a326379dfd.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3d880371-37ef-45ee-8c85-c6a326379dfd.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_ab4430f4167b.jpg"/>
 </item>
 <item>
@@ -1881,6 +1913,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>9</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/91a72fa0-6d95-4924-add2-d748b0bcc106.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/91a72fa0-6d95-4924-add2-d748b0bcc106.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_5d7ca0376612.jpg"/>
 </item>
 <item>
@@ -1943,6 +1977,8 @@
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:season>2</itunes:season>
 <itunes:episode>5</itunes:episode>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3f718236-ed73-4daf-9d8c-c66e4a3328a6.vtt" type="text/vtt" language="he"/>
+<podcast:transcript url="https://r0542829332-code.github.io/omdim-social/transcripts/3f718236-ed73-4daf-9d8c-c66e4a3328a6.txt" type="text/plain" language="he"/>
 <itunes:image href="https://github.com/r0542829332-code/omdim-social/releases/download/audio/old_07dffb67b711.jpg"/>
 </item>
 <item>
