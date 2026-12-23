@@ -6,6 +6,8 @@
 
 התוכן וההפעלה נשמרים בקובץ הגלוי challenge/livriut_settings.json:
   "content" – הטקסט שנשלח כל בוקר (אפשר קישור, אפשר כמה שורות).
+  "schedule" – תוכן לפי תאריך: {"2026-12-25": "..."}. בכל יום נשלח התוכן של התאריך האחרון שהגיע (עד היום כולל);
+               אם אין תאריך כזה – "content". כך תוכן חדש נשאר עד שמחליפים אותו.
   "active"  – false: נרשמים מתקבלים, אבל השליחה היומית עוד לא פועלת.
 רם יכול להחליף את התוכן גם מהטלגרם: לשלוח לבוט הודעה שמתחילה ב"תוכן:" ואחריה התוכן החדש
 (עובד רק מהצ'אט שרשום לדוח הבוקר, כלומר רק מהטלגרם של רם).
@@ -40,6 +42,12 @@ def now_il():
 
 def settings():
     return json.loads(SETTINGS.read_text(encoding="utf-8"))
+
+
+def content_for(s, day):
+    """התוכן של יום מסוים: התאריך האחרון ב-schedule שאינו אחרי day, ואם אין – content."""
+    past = sorted(d for d in s.get("schedule", {}) if d <= day)
+    return s["schedule"][past[-1]] if past else s["content"]
 
 
 def _state(data):
@@ -88,8 +96,13 @@ def handle(data, tg, chat_id, text):
     if text.startswith("תוכן:") and data.get("report_chat") and str(data["report_chat"]) == cid:
         new = text[len("תוכן:"):].strip()
         if new:
-            s = settings()
-            s["content"], s["changed"] = new, now_il().isoformat(timespec="minutes")
+            s, now = settings(), now_il()
+            st_ = _state(data)
+            # חל מההודעה הבאה: היום אם עוד לא נשלח (לפני 08:00), אחרת ממחר
+            sent_today = st_.get("last") == now.date().isoformat() or (now.hour, now.minute) >= SEND_AT
+            day = (now.date() + dt.timedelta(days=1 if sent_today else 0)).isoformat()
+            s.setdefault("schedule", {})[day] = new
+            s["changed"] = now.isoformat(timespec="minutes")
             SETTINGS.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
             tg("sendMessage", chat_id=cid, text=f"✅ התוכן של \"{NAME}\" עודכן. מעכשיו יישלח כל בוקר:\n\n{new}")
         return True
@@ -114,7 +127,7 @@ def send_daily(data, tg):
     else:
         done = set(st.get("done_today", [])) if st.get("day") == today else set()
         st["day"] = today
-        text = message(s["content"])
+        text = message(content_for(s, today))
         stopped = False
         for cid in list(st["subs"]):
             if cid in done:
