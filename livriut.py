@@ -1,0 +1,120 @@
+"""מערכת "לבריאות" (ביקש רם 23.12.2026) – הודעה אחת ביום ב-08:00 (שעון ישראל) לכל מי שנרשם, דרך הבוט בטלגרם.
+
+הרשמה:  https://t.me/omdim_ram_menashe_bot?start=livriut
+ביטול:  https://t.me/omdim_ram_menashe_bot?start=livriut_stop  (מופיע בסוף כל הודעה; גם המילה "הסרה" עובדת)
+דף הסבר באתר: docs/livriut/index.html
+
+התוכן וההפעלה נשמרים בקובץ הגלוי challenge/livriut_settings.json:
+  "content" – הטקסט שנשלח כל בוקר (אפשר קישור, אפשר כמה שורות).
+  "active"  – false: נרשמים מתקבלים, אבל השליחה היומית עוד לא פועלת.
+רם יכול להחליף את התוכן גם מהטלגרם: לשלוח לבוט הודעה שמתחילה ב"תוכן:" ואחריה התוכן החדש
+(עובד רק מהצ'אט שרשום לדוח הבוקר, כלומר רק מהטלגרם של רם).
+
+רשימת הנרשמים נשמרת מוצפנת יחד עם משתתפי האתגר (challenge/participants.enc, מפתח "livriut").
+השליחה היא רק למי שלחץ בעצמו על קישור ההרשמה (כללי טלגרם לבוטים), בקצב רגוע, עם קישור ביטול בכל הודעה.
+"""
+import datetime as dt
+import html
+import json
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+BOT = "omdim_ram_menashe_bot"
+JOIN = f"https://t.me/{BOT}?start=livriut"
+LEAVE = f"https://t.me/{BOT}?start=livriut_stop"
+SETTINGS = ROOT / "challenge" / "livriut_settings.json"
+STATS = ROOT / "challenge" / "livriut_stats.json"
+SEND_AT = (8, 0)
+NAME = "לבריאות"
+
+
+def now_il():
+    return dt.datetime.now(ZoneInfo("Asia/Jerusalem"))
+
+
+def settings():
+    return json.loads(SETTINGS.read_text(encoding="utf-8"))
+
+
+def _state(data):
+    return data.setdefault("livriut", {"subs": {}, "last": "", "joined_total": 0})
+
+
+def handle(data, tg, chat_id, text):
+    """מטפל בהודעה לבוט אם היא שייכת ל"לבריאות". מחזיר True אם טופלה כאן."""
+    st, cid = _state(data), str(chat_id)
+    if text.startswith("/start livriut_stop"):
+        if st["subs"].pop(cid, None) is not None:
+            tg("sendMessage", chat_id=cid, text=f"ההרשמה ל\"{NAME}\" בוטלה, ולא יגיעו יותר הודעות יומיות. תודה! 🌿\n"
+                                                f"אפשר לחזור בכל זמן: {JOIN}")
+        else:
+            tg("sendMessage", chat_id=cid, text=f"את/ה לא רשום/ה ל\"{NAME}\", אז אין מה לבטל.")
+        return True
+    if text.startswith("/start livriut"):
+        if cid not in st["subs"]:
+            st["subs"][cid] = {"since": now_il().date().isoformat()}
+            st["joined_total"] = st.get("joined_total", 0) + 1
+            tg("sendMessage", chat_id=cid, parse_mode="HTML", disable_web_page_preview="true",
+               text=(f"ברוכים הבאים ל<b>{NAME}</b> 🌿\n"
+                     "כל בוקר ב-08:00 תגיע לכאן הודעה אחת עם התוכן של היום.\n\n"
+                     f"לביטול ההרשמה בכל רגע: {LEAVE}"))
+        else:
+            tg("sendMessage", chat_id=cid, text=f"את/ה כבר רשום/ה ל\"{NAME}\" 🌿 ההודעה הבאה תגיע ב-08:00.")
+        return True
+    if text in ("הסרה", "עצור", "/stop", "stop") and cid in st["subs"]:
+        st["subs"].pop(cid, None)
+        tg("sendMessage", chat_id=cid, text=f"ההרשמה ל\"{NAME}\" בוטלה. אפשר לחזור בכל זמן: {JOIN}")
+        return text == "הסרה"  # "עצור" ממשיך גם לאתגר, אם המשתתף רשום גם שם
+    if text.startswith("תוכן:") and data.get("report_chat") and str(data["report_chat"]) == cid:
+        new = text[len("תוכן:"):].strip()
+        if new:
+            s = settings()
+            s["content"], s["changed"] = new, now_il().isoformat(timespec="minutes")
+            SETTINGS.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+            tg("sendMessage", chat_id=cid, text=f"✅ התוכן של \"{NAME}\" עודכן. מעכשיו יישלח כל בוקר:\n\n{new}")
+        return True
+    return False
+
+
+def message(content):
+    return (f"🌿 <b>{NAME}</b> – התוכן של היום\n\n{html.escape(content, quote=False)}\n\n"
+            f"<i>התוכן אינו מחליף ייעוץ רפואי.</i>\n"
+            f"לביטול ההרשמה: {LEAVE}")
+
+
+def send_daily(data, tg):
+    """שולח פעם אחת ביום, מ-08:00 שעון ישראל, אם השליחה הופעלה. בקצב רגוע, הרבה מתחת למגבלות טלגרם."""
+    st, s, now = _state(data), settings(), now_il()
+    today = now.date().isoformat()
+    sent = 0
+    if not s.get("active"):
+        print(f"{NAME}: השליחה היומית עוד לא הופעלה (active=false). נרשמים: {len(st['subs'])}")
+    elif (now.hour, now.minute) < SEND_AT or st.get("last") == today:
+        print(f"{NAME}: לא עכשיו (נשלח כבר היום או לפני 08:00). נרשמים: {len(st['subs'])}")
+    else:
+        done = set(st.get("done_today", [])) if st.get("day") == today else set()
+        st["day"] = today
+        text = message(s["content"])
+        stopped = False
+        for cid in list(st["subs"]):
+            if cid in done:
+                continue
+            r = tg("sendMessage", chat_id=cid, text=text, parse_mode="HTML")
+            if r.get("ok"):
+                done.add(cid)
+                sent += 1
+            elif r.get("error_code") == 403:  # חסם את הבוט – מוציאים מהרשימה
+                st["subs"].pop(cid, None)
+            elif r.get("network_error"):  # שומרים מי כבר קיבל, וממשיכים בריצה הבאה
+                stopped = True
+                break
+            time.sleep(0.5)
+        st["done_today"] = sorted(done)
+        if not stopped:
+            st["last"] = today
+        print(f"{NAME}: נשלחו {sent} הודעות" + (" (נעצר בגלל תקלת רשת, ימשיך בריצה הבאה)" if stopped else ""))
+    STATS.write_text(json.dumps({"subscribers": len(st["subs"]), "joined_total": st.get("joined_total", 0),
+                                 "last_send": st.get("last", ""), "sent_last_run": sent, "updated": today}),
+                     encoding="utf-8")

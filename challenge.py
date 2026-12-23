@@ -10,6 +10,7 @@
   python challenge.py site   - בונה את דף האתגר docs/challenge/index.html
 """
 import polite  # פניות מנומסות – ראו polite.py
+import livriut  # מערכת "לבריאות" – הודעה יומית ב-08:00 (23.12.2026)
 import base64
 import datetime as dt
 import hashlib
@@ -137,6 +138,8 @@ def run():
             data["report_chat"] = chat["id"]  # נשמר מוצפן, לא במאגר הגלוי
             reg = True
             tg("sendMessage", chat_id=cid, text="✅ מעכשיו דוח הבוקר יגיע לכאן כל יום.")
+        elif livriut.handle(data, tg, cid, text):  # הרשמה/ביטול/תוכן של "לבריאות" – לא נוגע באתגר
+            pass
         elif text.startswith("/start"):
             if cid not in people:
                 people[cid] = {"start": today().isoformat(), "sent": 0, "last": ""}
@@ -172,6 +175,8 @@ def run():
             print("עוצרים את השליחה בריצה הזו בגלל תקלת רשת; מי שלא קיבל יקבל בריצה הבאה")
             break
         time.sleep(0.5)  # קצב רגוע, הרבה מתחת למגבלות של טלגרם
+
+    livriut.send_daily(data, tg)  # פעם ביום, מ-08:00 שעון ישראל
 
     data["stats"] = {"active": len(people), "joined_total": data.get("stats", {}).get("joined_total", 0) + joined}
     save(data)
