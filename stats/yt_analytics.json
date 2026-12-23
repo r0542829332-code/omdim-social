@@ -1,10 +1,10 @@
 {
- "from": "2026-11-24",
- "to": "2026-12-22",
- "views": 2592,
- "minutes": 523,
+ "from": "2026-11-25",
+ "to": "2026-12-23",
+ "views": 2939,
+ "minutes": 554,
  "subs_gained": 9,
- "avg_view_seconds": 36,
+ "avg_view_seconds": 34,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -15,8 +15,14 @@
   {
    "title": "מה קורה בשנייה שבה משחררים בינה מלאכותית? | החותם האנושי, ספר שמע",
    "url": "https://youtu.be/IMlJPKXLHR4",
-   "views": 141,
-   "minutes": 12
+   "views": 261,
+   "minutes": 21
+  },
+  {
+   "title": "אמיר בנאי זכה במקום הראשון בפסטיגל | החדשה הטובה של היום #Shorts",
+   "url": "https://youtu.be/eg-KkdZJcBE",
+   "views": 109,
+   "minutes": 4
   },
   {
    "title": "פתיחה: פתח דבר, אזהרות ובטיחות ואיך להשתמש בספר | טיפול טבעי בעור ובפסוריאזיס | נגע בעור #Shorts",
@@ -25,30 +31,24 @@
    "minutes": 7
   },
   {
-   "title": "פרק 2: הפרישה של נועה | החותם האנושי #Shorts",
-   "url": "https://youtu.be/AW1ASEeFw2I",
-   "views": 75,
-   "minutes": 3
-  },
-  {
-   "title": "הקדמת המחבר: טכנאי של מילים, והקדמה: מילה שבונה, מילה שמרפאה | NLP ותנ\"ך – כוחן של מילים #Shorts",
-   "url": "https://youtu.be/DW11OpvpOIs",
-   "views": 70,
-   "minutes": 3
+   "title": "פרק 5: חרבות, מראות ואלגוריתמים | החותם האנושי #Shorts",
+   "url": "https://youtu.be/Gn_0WDA3yBA",
+   "views": 81,
+   "minutes": 4
   }
  ],
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1987
+   "views": 2255
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 299
+   "views": 308
   },
   {
    "source": "YT_SEARCH",
-   "views": 149
+   "views": 188
   },
   {
    "source": "YT_CHANNEL",
@@ -56,19 +56,19 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 38
+   "views": 48
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 25
-  },
-  {
-   "source": "PLAYLIST",
-   "views": 10
+   "views": 33
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 9
+   "views": 11
+  },
+  {
+   "source": "PLAYLIST",
+   "views": 11
   },
   {
    "source": "EXT_URL",
@@ -76,7 +76,7 @@
   },
   {
    "source": "NOTIFICATION",
-   "views": 2
+   "views": 6
   }
  ]
 }
