@@ -51,7 +51,6 @@ def _book_links():
     except Exception:
         books = []
     links = {b["t"]: "https://bookpod.co.il/book/" + urllib.parse.quote(b["u"]) for b in books if b.get("t") and b.get("u")}
-    links.setdefault("מסר השעה", "https://bookpod.co.il/book/37528")  # הקישור שרם נתן לספר (8.12.2026)
     links["מילה שבונה"] = "https://bookpod.co.il/book/33898"  # רם ביקש תמיד את הקישור הזה (9.12.2026)
     return sorted(links.items(), key=lambda kv: -len(kv[0]))
 

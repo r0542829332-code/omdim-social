@@ -105,7 +105,7 @@ COMMENT_TEXTS = (
 BOOKS = {  # ספר: (קישור לחנות, דף המתנה)
     "עומדים על הרגליים": ("https://www.bookpod.co.il/index.php/component/virtuemart/manufacturer/1279?Itemid=0", SITE + "subscribe/"),
     "זכות, לא בושה": ("https://www.bookpod.co.il/index.php/component/virtuemart/manufacturer/1279?Itemid=0", SITE + "subscribe/"),
-    "רפואה בבית האדם": ("https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%91%D7%99%D7%AA-%D7%94%D7%90%D7%93%D7%9D-34565", SITE + "refua/"),
+    "רפואה בבית האדם": ("https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94", SITE + "refua/"),
 }
 
 

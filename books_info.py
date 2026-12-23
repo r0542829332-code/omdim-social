@@ -13,7 +13,7 @@ BOOKS = {
     "zchut": {"name": "זכות, לא בושה", "about": "המדריך הפשוט לזכויות בסל שיקום.",
               "store": STORE, "gift": HOME + "zchut/", "kind": "guide"},
     "refua": {"name": "רפואה בבית האדם", "about": "רפואה טבעית ואורח חיים בריא בבית: הרגלים, תזונה ותנועה.",
-              "store": "https://bookpod.co.il/book/%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%91%D7%91%D7%99%D7%AA-%D7%94%D7%90%D7%93%D7%9D-34565",
+              "store": "https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94",
               "gift": HOME + "refua/", "kind": "health"},
 }
 for p in sorted((ROOT / "books").glob("*/book.json")):
