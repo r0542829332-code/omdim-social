@@ -1,0 +1,37 @@
+name: יומן מדדים ופעולות
+
+# מופעל כל בוקר מהמתזמן (sched.py) אחרי איסוף הנתונים. רושם את אתמול; ביום ראשון שולח לרם את קובץ ה-Word בטלגרם.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal
+  cancel-in-progress: false
+
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 400
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-docx==1.1.2 cryptography==44.0.0
+      - name: יומן
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python journal.py
+      - name: שמירה
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add stats/journal.json stats/journal.md
+          [ -f stats/journal_sent.txt ] && git add stats/journal_sent.txt
+          git diff --cached --quiet || (git commit -m "יומן מדדים ופעולות")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
