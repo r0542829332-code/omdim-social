@@ -1,10 +1,10 @@
 {
- "from": "2026-11-25",
- "to": "2026-12-23",
- "views": 2939,
- "minutes": 554,
- "subs_gained": 9,
- "avg_view_seconds": 34,
+ "from": "2026-11-26",
+ "to": "2026-12-24",
+ "views": 3029,
+ "minutes": 561,
+ "subs_gained": 10,
+ "avg_view_seconds": 33,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
@@ -15,14 +15,14 @@
   {
    "title": "מה קורה בשנייה שבה משחררים בינה מלאכותית? | החותם האנושי, ספר שמע",
    "url": "https://youtu.be/IMlJPKXLHR4",
-   "views": 261,
+   "views": 264,
    "minutes": 21
   },
   {
    "title": "אמיר בנאי זכה במקום הראשון בפסטיגל | החדשה הטובה של היום #Shorts",
    "url": "https://youtu.be/eg-KkdZJcBE",
-   "views": 109,
-   "minutes": 4
+   "views": 138,
+   "minutes": 5
   },
   {
    "title": "פתיחה: פתח דבר, אזהרות ובטיחות ואיך להשתמש בספר | טיפול טבעי בעור ובפסוריאזיס | נגע בעור #Shorts",
@@ -31,24 +31,24 @@
    "minutes": 7
   },
   {
-   "title": "פרק 5: חרבות, מראות ואלגוריתמים | החותם האנושי #Shorts",
-   "url": "https://youtu.be/Gn_0WDA3yBA",
-   "views": 81,
+   "title": "פרק 3: יסודות התרגול בצ'יגונג | רפואה טבעית ואורח חיים בריא | רפואה בבית האדם #Shorts",
+   "url": "https://youtu.be/9NwwcpDghb8",
+   "views": 88,
    "minutes": 4
   }
  ],
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 2255
+   "views": 2301
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 308
+   "views": 321
   },
   {
    "source": "YT_SEARCH",
-   "views": 188
+   "views": 215
   },
   {
    "source": "YT_CHANNEL",
@@ -56,15 +56,15 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 48
+   "views": 53
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 33
+   "views": 24
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 11
+   "views": 12
   },
   {
    "source": "PLAYLIST",
@@ -72,7 +72,7 @@
   },
   {
    "source": "EXT_URL",
-   "views": 8
+   "views": 7
   },
   {
    "source": "NOTIFICATION",
