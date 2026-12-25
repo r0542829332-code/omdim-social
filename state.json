@@ -134,7 +134,8 @@
   "080f529e-7b0e-5c56-bba5-c44e4ac8c466",
   "59b865af-43a7-5859-836b-3d931d2127a5",
   "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8",
-  "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71"
+  "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
+  "81451cc0-5012-5cee-aaa8-074fb4deb18b"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -180,7 +181,8 @@
   "d14462c2-15dd-5a5e-8fc5-7002f82c3e2d",
   "837be64e-c7dc-541e-8895-88de7b7adeee",
   "4c5d0bf3-c563-5081-95f7-bbc028505742",
-  "7bc99ac7-e81f-50e5-ab4f-d8ebb23f8ef1"
+  "7bc99ac7-e81f-50e5-ab4f-d8ebb23f8ef1",
+  "9c36c5aa-129f-5e83-8eba-1d7c5236f147"
  ],
  "content_facebook": [
   0,
@@ -218,7 +220,7 @@
   48,
   49
  ],
- "last_post_date": "2026-12-24",
+ "last_post_date": "2026-12-25",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -599,10 +601,17 @@
      "threads"
     ],
     "bad": []
+   },
+   "creation_youtube": {
+    "title": "זכות, לא בושה – פרק 7: שאלות שאנשים מחפשים, ותשובות פשוטות",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-24",
+ "tiktok_sent": "2026-12-25",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
