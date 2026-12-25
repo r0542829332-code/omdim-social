@@ -197,7 +197,8 @@
   8,
   11,
   45,
-  48
+  48,
+  49
  ],
  "content_instagram": [
   0,
@@ -214,7 +215,8 @@
   8,
   11,
   45,
-  48
+  48,
+  49
  ],
  "last_post_date": "2026-12-24",
  "telegram": [
@@ -586,6 +588,18 @@
     ],
     "bad": []
    }
+  },
+  "2026-12-25": {
+   "creation": {
+    "title": "כשמילים לא מספיקות",
+    "ok": [
+     "facebook",
+     "instagram",
+     "telegram",
+     "threads"
+    ],
+    "bad": []
+   }
   }
  },
  "tiktok_sent": "2026-12-24",
@@ -593,23 +607,27 @@
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
  "content_day": {
-  "date": "2026-12-23",
-  "id": 48,
+  "date": "2026-12-25",
+  "id": 49,
   "done": [
    "facebook",
-   "instagram"
+   "instagram",
+   "threads",
+   "telegram"
   ]
  },
  "content_topics": [
   "omdim",
   "forever",
   "refua",
-  "meser"
+  "meser",
+  "hamelech"
  ],
  "content_telegram": [
   8,
   11,
-  45
+  45,
+  49
  ],
  "clips_last_date": "2026-12-19",
  "clips": {
@@ -625,6 +643,7 @@
  },
  "content_threads": [
   11,
-  45
+  45,
+  49
  ]
 }
