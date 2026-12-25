@@ -16,6 +16,17 @@ MESER = {"meser_share_click": "שיתופים", "meser_gate_shown": "הגיעו 
          "meser_join_click": "לחצו הירשם למסר יומי", "meser_gift_click": "לחצו על המתנה (ניוזלטר)"}
 
 
+SKIP_APPS = {"apps", "books"}  # בסרגל, אבל הם רשימות ולא אפליקציות
+
+
+def apps():
+    """(תיקייה, שם) לכל אפליקציה בסרגל המשותף docs/apps.js."""
+    import re
+    from pathlib import Path
+    js = (Path(__file__).parent / "docs" / "apps.js").read_text(encoding="utf-8")
+    return [(a, b) for a, b in re.findall(r'\["([a-z0-9-]+)","([^"]+)"', js) if a not in SKIP_APPS]
+
+
 def lines():
     key, prop = os.environ.get("GA_SA_KEY"), (os.environ.get("GA_PROPERTY_ID") or "567148500").strip()  # נכס "נכסי רם מנשה – אתר ובלוגים"
     if not key or not prop:
@@ -48,24 +59,27 @@ def lines():
                     "inListFilter": {"values": list(CLICKS)}}}})
         cl = ", ".join(f"{CLICKS[r['dimensionValues'][0]['value']]} {r['metricValues'][0]['value']}" for r in rows)
         out.append("• לחיצות ב-7 ימים: " + (cl or "עוד אין"))
-        # אפליקציית "מסר השעה" (docs/meser/)
+        # מונה ביקורים לכל אפליקציה (ביקש רם 25.12.2026): כמה מבקרים בכל אפליקציה, כדי לדעת איזו מביאה אנשים.
+        # רשימת האפליקציות נקראת מ-docs/apps.js, כך שאפליקציה חדשה בסרגל נכנסת לדוח מעצמה.
         try:
-            pf = {"filter": {"fieldName": "pagePath", "stringFilter": {"matchType": "CONTAINS", "value": "/meser/"}}}
-            parts = []
-            for label, start in (("אתמול", "yesterday"), ("7 ימים", "7daysAgo")):
-                r = run({"dateRanges": [{"startDate": start, "endDate": "yesterday"}], "metrics": [{"name": "activeUsers"}, {"name": "screenPageViews"}],
-                         "dimensionFilter": pf})
-                u, v = (r[0]["metricValues"][0]["value"], r[0]["metricValues"][1]["value"]) if r else ("0", "0")
-                parts.append(f"{label}: {u} מבקרים, {v} כניסות")
+            out.append("<b>📱 מבקרים באפליקציות</b> (אתמול / 7 ימים)")
+            rows_out = []
+            for slug, name in apps():
+                pf = {"filter": {"fieldName": "pagePath", "stringFilter": {"matchType": "CONTAINS", "value": f"/{slug}/"}}}
+                r = run({"dateRanges": [{"startDate": "yesterday", "endDate": "yesterday", "name": "d1"},
+                                        {"startDate": "7daysAgo", "endDate": "yesterday", "name": "d7"}],
+                         "metrics": [{"name": "activeUsers"}], "dimensionFilter": pf})
+                got = {x["dimensionValues"][0]["value"]: int(x["metricValues"][0]["value"]) for x in r if x.get("dimensionValues")}
+                rows_out.append((got.get("d7", 0), got.get("d1", 0), name))
+            for d7, d1, name in sorted(rows_out, key=lambda x: -x[0]):
+                out.append(f"• {name}: {d1} / {d7}")
             ev = run({"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensions": [{"name": "eventName"}],
                       "metrics": [{"name": "eventCount"}], "dimensionFilter": {"filter": {"fieldName": "eventName",
                       "inListFilter": {"values": list(MESER)}}}})
             evs = ", ".join(f"{MESER[x['dimensionValues'][0]['value']]} {x['metricValues'][0]['value']}" for x in ev)
-            out.append("<b>✦ אפליקציית מסר השעה</b>")
-            out.append("• " + " | ".join(parts))
-            out.append("• פעולות ב-7 ימים: " + (evs or "עוד אין"))
+            out.append("• מסר השעה, פעולות ב-7 ימים: " + (evs or "עוד אין"))
         except Exception as e:
-            print("Analytics meser:", e)
+            print("Analytics apps:", e)
         return out
     except Exception as e:
         print("Analytics:", e)

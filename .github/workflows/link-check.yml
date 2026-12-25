@@ -1,0 +1,22 @@
+name: בדיקת קישורים שבועית (דוח בטלגרם)
+
+# ביקש רם 25.12.2026. מופעל בכל יום ראשון ב-09:33 שעון ישראל דרך המתזמן (sched.py). רץ ב-GitHub בלי Claude.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography==44.0.0
+      - run: python link_check.py
