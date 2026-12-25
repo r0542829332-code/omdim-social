@@ -34,6 +34,13 @@ JOBS = [
 ]
 
 
+def on_day(wf, days, now):
+    """האם הפעולה רצה היום. בשבוע ההשקה (plan.LAUNCH) כרטיס היצירה רץ בכל יום."""
+    if wf == "content.yml" and plan.launch_day():
+        return True
+    return days is None or now.weekday() in days
+
+
 def tick():
     now = datetime.datetime.now(ZoneInfo("Asia/Jerusalem"))
     st = json.loads(ST.read_text(encoding="utf-8")) if ST.exists() else {}
@@ -41,7 +48,7 @@ def tick():
     for wf, hm, days, late in JOBS:
         if not (ROOT / ".github" / "workflows" / wf.split("#")[0]).exists():
             continue
-        if days is not None and now.weekday() not in days:
+        if not on_day(wf, days, now):
             continue
         h, m = map(int, hm.split(":"))
         due = now.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -58,7 +65,7 @@ def tick():
     # כמה שניות עד הפעולה הבאה שעוד לא רצה היום
     waits = []
     for wf, hm, days, late in JOBS:
-        if days is not None and now.weekday() not in days or st.get(wf) == today:
+        if not on_day(wf, days, now) or st.get(wf) == today:
             continue
         h, m = map(int, hm.split(":"))
         due = now.replace(hour=h, minute=m, second=0, microsecond=0)

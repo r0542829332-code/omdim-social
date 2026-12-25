@@ -144,6 +144,9 @@ def choose(state):
         return next((p for p in queue if p["id"] == day["id"]), None), day
     used = set(state.get("content_facebook", [])) | set(state.get("content_instagram", [])) | set(state.get("content_books", []))
     fresh = [p for p in queue if p["id"] not in used and p.get("from", "0000") <= plan.today() <= p.get("until", "9999")]
+    pinned = [p for p in fresh if p.get("pin")]  # פוסט שנקבע לתאריך מסוים (שבוע ההשקה) קודם לסבב
+    if pinned:
+        return pinned[0], {"date": plan.today(), "id": pinned[0]["id"], "done": []}
     if not fresh:  # כל הכרטיסים עלו – ספרי החנות מתחילים סבב חדש
         state["content_books"] = []
         fresh = book_cards()

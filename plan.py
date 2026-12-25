@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 
 CARD_DAYS = (0, 2, 4, 6)  # 0=שני, 2=רביעי, 4=שישי, 6=ראשון
 QA_DAY = 2                # רביעי
+# שבוע ההשקה של "מה הקשר בין חשבון לבריאות?" (אישר רם 25.12.2026): כרטיס יצירה בכל יום, עם פוסט מהספר.
+LAUNCH = ("2026-12-27", "2027-01-04")
 
 
 def now():
@@ -24,8 +26,12 @@ def today():
     return now().date().isoformat()
 
 
+def launch_day():
+    return LAUNCH[0] <= today() <= LAUNCH[1]
+
+
 def card_day():
-    return now().weekday() in CARD_DAYS
+    return now().weekday() in CARD_DAYS or launch_day()
 
 
 def log(state, kind, title, ok=(), bad=()):
