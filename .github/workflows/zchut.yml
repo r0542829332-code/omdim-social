@@ -54,8 +54,7 @@ jobs:
         run: |
           mkdir -p docs/zchut
           python zchut/site.py zchut/content.txt docs/zchut/index.html zchut/site_tpl.html
-          # פינים לפינטרסט הושהו 26.12.2026: רם העביר את פינטרסט לניהול של Muse
-          # pip install -q python-bidi==0.6.6 Pillow==11.1.0 && python zchut/pins.py
+          pip install -q python-bidi==0.6.6 Pillow==11.1.0 && python zchut/pins.py
       - name: שמירה
         if: always()
         run: |

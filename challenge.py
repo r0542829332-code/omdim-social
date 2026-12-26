@@ -156,10 +156,7 @@ def run():
 
     sent = 0
     t = today().isoformat()
-    # הושהה 26.12.2026: רם העביר את ההודעות היומיות לניהול של Muse. ההרשמה וההסרה ממשיכות לעבוד.
-    # להפעלה מחדש: למחוק את הקובץ challenge/paused.txt
-    paused = (ROOT / "challenge" / "paused.txt").exists()
-    for cid, p in ([] if paused else list(people.items())):
+    for cid, p in list(people.items()):
         if p["last"] == t or p["sent"] >= len(all_days):
             continue
         day = all_days[p["sent"]]

@@ -39,8 +39,7 @@ jobs:
         if: always()
         run: python transcribe.py index
       - name: פינים ופיד לפינטרסט
-        # הושהה 26.12.2026: רם העביר את פינטרסט לניהול של Muse. להפעלה מחדש: always()
-        if: false
+        if: always()
         run: python episode_pages.py pins
       - name: שמירה
         if: always()
