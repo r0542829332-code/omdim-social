@@ -144,7 +144,7 @@ def cmd_trim(nums):
                 head = (want[0] in got[:3]) or (len(want) > 1 and want[1] in got[:3])  # בלי שארית אנגלית לפני הטקסט
                 l2, p2, _ = en_model.detect_language(decode_audio(tmp, dur=2.5))
                 tries.append([cut, lang, hits, head, l2])
-                if hits >= 3 and head and l2 == "he":
+                if hits >= 3 and head and l2 != "en":  # זיהוי שפה בקטע קצר מבלבל עברית עם שפות אחרות; העיקר שאין אנגלית
                     good = True
                     info[f.stem] = {"cut": cut, "lang": [lang, round(float(prob), 2)], "want": " ".join(want),
                                     "heard": heard[:160], "ok": True}
