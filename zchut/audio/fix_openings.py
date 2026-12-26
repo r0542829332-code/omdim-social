@@ -91,21 +91,21 @@ def silences(path, start, dur):
 
 
 def find_cut(model, f):
-    """איפה נגמרות ההוראות באנגלית: המילה האחרונה של ההוראות, ואחריה השקט הראשון."""
+    """נקודות חיתוך אפשריות: אחרי כל מילה מסוף ההוראות באנגלית, בשקט הראשון שאחריה. מנסים מהמוקדמת,
+    והראשונה שאחריה הקטע מתחיל במילים של הטקסט - נבחרת (כך לא חותכים עברית אמיתית)."""
     audio = decode_audio(f, dur=60)
     segs, _ = model.transcribe(audio, language="en", word_timestamps=True, condition_on_previous_text=False)
     words = [w for s in segs for w in (s.words or [])]
-    end = None
+    cuts = []
     for w in words:  # ההוראות נגמרות ב-"...between paragraphs and before headings."
         if w.start > 55:
             break
-        if re.search(r"heading|paragraph|narrator|instruction|marker", w.word, re.I):
-            end = w.end
-    if end is None:
-        return None, "לא נמצא סוף ההוראות"
-    sil = [x for x in silences(f, max(0, end - 0.3), 5) if x[1] > end]
-    cut = (sil[0][1] - 0.12) if sil else end + 0.3
-    return round(cut, 2), ""
+        if re.search(r"heading|paragraph|narrator|instruction|marker|pace|pause", w.word, re.I):
+            sil = [x for x in silences(f, max(0, w.end - 0.3), 5) if x[1] > w.end]
+            c = round((sil[0][1] - 0.12) if sil else w.end + 0.3, 2)
+            if c not in cuts:
+                cuts.append(c)
+    return cuts
 
 
 def cmd_trim(nums):
@@ -129,20 +129,28 @@ def cmd_trim(nums):
         for i, f in enumerate(parts):
             if not chk.get(f.stem, {}).get("suspect"):
                 final.append(f); continue
-            cut, why = find_cut(en_model, f)
-            if cut is None:
-                ok = False; info[f.stem] = {"why": why}; continue
+            cuts, good, tries = find_cut(en_model, f), False, []
             tmp = w / "new" / f"{f.stem}.wav"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(cut), "-i", str(f), "-map", "0:a", "-ac", "1",
-                            "-ar", "24000", str(tmp)], check=True)
-            lang, prob, _ = en_model.detect_language(decode_audio(tmp, dur=6))
-            segs, _ = he_model.transcribe(decode_audio(tmp, dur=12), language="he", condition_on_previous_text=False)
-            heard = " ".join(x.text.strip() for x in segs)
-            want, got = hnorm(texts[i])[:4], hnorm(heard)[:10]
-            hits = sum(1 for x in want if x in got)
-            good = lang == "he" and prob >= 0.6 and hits >= 3
-            info[f.stem] = {"cut": cut, "lang": [lang, round(float(prob), 2)], "want": " ".join(want),
-                            "heard": heard[:160], "ok": good}
+            for cut in cuts:
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(cut), "-i", str(f), "-map", "0:a", "-ac", "1",
+                                "-ar", "24000", str(tmp)], check=True)
+                lang, prob, _ = en_model.detect_language(decode_audio(tmp, dur=6))
+                if lang != "he" or prob < 0.6:
+                    tries.append([cut, lang]); continue
+                segs, _ = he_model.transcribe(decode_audio(tmp, dur=12), language="he", condition_on_previous_text=False)
+                heard = " ".join(x.text.strip() for x in segs)
+                want, got = hnorm(texts[i])[:4], hnorm(heard)[:10]
+                hits = sum(1 for x in want if x in got)
+                head = (want[0] in got[:3]) or (len(want) > 1 and want[1] in got[:3])  # בלי שארית אנגלית לפני הטקסט
+                l2, p2, _ = en_model.detect_language(decode_audio(tmp, dur=2.5))
+                tries.append([cut, lang, hits, head, l2])
+                if hits >= 3 and head and l2 == "he":
+                    good = True
+                    info[f.stem] = {"cut": cut, "lang": [lang, round(float(prob), 2)], "want": " ".join(want),
+                                    "heard": heard[:160], "ok": True}
+                    break
+            if not good:
+                info[f.stem] = {"ok": False, "why": "לא נמצאה נקודת חיתוך שעוברת בדיקה", "tries": tries}
             print(f.stem, "✓" if good else "✗", info[f.stem], flush=True)
             if not good:
                 ok = False; continue
