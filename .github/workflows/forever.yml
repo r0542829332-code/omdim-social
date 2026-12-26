@@ -1,0 +1,34 @@
+name: פוסט פוראוור לטלגרם
+
+# פוסט אחד בערב מתוך forever_posts.json, רק לערוץ הטלגרם (ביקש רם 26.12.2026). השעה: sched.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  forever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-bidi==0.6.6 Pillow==11.1.0
+      - run: python forever_daily.py
+      - name: שמירת מצב
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "עדכון מצב פוראוור")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
