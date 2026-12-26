@@ -16,6 +16,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -65,11 +66,15 @@ def with_store(desc):
     if desc.startswith('<p>📖 '):
         return desc
     head = desc[:600]
-    book = next(((t, u) for t, u in BOOK_LINKS if t in head), None)
+    # 26.12.2026: רק שם ספר במירכאות. בלי זה "מדריך פשוט, צעד אחר צעד" בתיאור של "זכות, לא בושה"
+    # קיבל בטעות את הקישור לספר "צעד אחר צעד". אם כמה ספרים מופיעים - הראשון בתיאור.
+    found = [(m.start(), t, u) for t, u in BOOK_LINKS for m in [re.search('["“״]' + re.escape(t), head)] if m]
+    book = min(found)[1:] if found else None
+    # רווח ושורה חדשה אחרי הקישור: בספוטיפיי הקישור נדבק למילה הראשונה של הפסקה הבאה ("bookpod.co.ilפרק 18")
     if book:
-        top = f'<p>📖 הספר "{html.escape(book[0])}" בבוקפוד: <a href="{html.escape(book[1])}">bookpod.co.il</a></p>'
+        top = f'<p>📖 הספר "{html.escape(book[0])}" בבוקפוד: <a href="{html.escape(book[1])}">bookpod.co.il</a> </p>\n'
     else:
-        top = f'<p>📖 כל הספרים של רם שמריהו מנשה: <a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>'
+        top = f'<p>📖 כל הספרים של רם שמריהו מנשה: <a href="{html.escape(STORE_URL)}">bookpod.co.il</a> </p>\n'
     if STORE_URL not in desc:
         desc += (f'<p>📚 כל הספרים של רם שמריהו מנשה בחנות: '
                  f'<a href="{html.escape(STORE_URL)}">bookpod.co.il</a></p>')

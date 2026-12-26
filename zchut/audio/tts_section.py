@@ -49,10 +49,26 @@ def tts(text):
 
 def transcribe(mp3):
     body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(open(mp3, "rb").read()).decode()}},
-            {"text": "תמלל את ההקלטה בעברית מילה במילה. בלי ניקוד, בלי הערות ובלי כותרות."}]}],
+            {"text": "תמלל את ההקלטה מילה במילה, בשפה שבה היא נאמרת: עברית באותיות עבריות, וכל מילה שנאמרת באנגלית - באותיות לועזיות, בלי לתרגם. בלי ניקוד, בלי הערות ובלי כותרות."}]}],
             "generationConfig": {"temperature": 0}}
     d = call(STT_MODEL, body)
     return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+
+def score(ch, heard):
+    """דמיון בין הטקסט למה שהוקרא. norm מסנן אותיות לועזיות, ולכן קריאה בטעות של הוראות ההקראה באנגלית
+    לא הורידה את הציון (פרק 18 של "זכות, לא בושה", 26.12.2026). עכשיו: מילים באנגלית שלא בטקסט,
+    או פתיחה שלא מתחילה במילים של הטקסט - פסילה, וההקראה נעשית שוב."""
+    ratio = difflib.SequenceMatcher(None, norm(ch), norm(heard)).ratio()
+    allowed = {w.lower() for w in re.findall(r"[A-Za-z]+", ch)}
+    extra = [w for w in re.findall(r"[A-Za-z]{2,}", heard) if w.lower() not in allowed]
+    if len(extra) >= 2:
+        print(f"  english not in text: {' '.join(extra[:12])}", file=sys.stderr)
+        return min(ratio, 0.5)
+    want, got = norm(ch)[:3], norm(heard)[:12]
+    if want and not all(w in got for w in want):
+        print(f"  opening mismatch: want {' '.join(want)} | heard {' '.join(got[:8])}", file=sys.stderr)
+        return min(ratio, 0.6)
+    return ratio
 
 def chunks(text, size=2600):
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
@@ -79,14 +95,14 @@ for i, ch in enumerate(chunks(text)):
         wavs.append(part); continue
     if not os.path.exists(wav):
         best = None
-        for attempt in range(2):
+        for attempt in range(3):  # ניסיון שלישי כשקטע נפסל (למשל קריאת ההוראות באנגלית)
             pcm = tts(ch)
             tmpw = wav + f".try{attempt}.wav"; tmpm = tmpw + ".mp3"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1",
                             "-i", "-", tmpw], input=pcm, check=True)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmpw, "-b:a", "64k", tmpm], check=True)
             try:
-                ratio = difflib.SequenceMatcher(None, norm(ch), norm(transcribe(tmpm))).ratio()
+                ratio = score(ch, transcribe(tmpm))
             except DailyQuota:
                 print("  stt quota over - keeping unverified", file=sys.stderr); ratio = -1.0
             except Exception as e:
