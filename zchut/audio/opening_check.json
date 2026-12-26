@@ -1,81 +1,29 @@
 {
- "01_000": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.98
-   ],
-   [
-    6,
-    "he",
-    1.0
-   ],
-   [
-    12,
-    "he",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.99
-   ]
-  ],
-  "text": "פתח דבר למה יש לך טלפון היד? יש לך טלפון היד למה? כי קניתה אותו הוא למה קניתה אותו? כי מישהו שווק לך את הרעיון פרסומות, חברים, שלטים בכביש מישהו דאג שתדע שהוא קיים מה הוא נותן לך ואיך מסיגים אותו עכשיו שאלה אחרת האם מישהו פעם ש..."
- },
  "02_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.84
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "he",
-    0.64
-   ]
-  ],
-  "text": "ריד הלעוד, עוד-לעוד, only the Hebrew text between the markers, three asterisks and three dollar signs. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm and confident, relaxed base, natural poses between paragraphs and before headings."
- },
- "03_000": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    0.92
+    0.99
    ],
    [
     6,
     "he",
-    0.83
+    0.99
    ],
    [
     12,
     "he",
-    0.98
+    0.97
    ],
    [
     18,
     "he",
-    0.97
+    0.99
    ]
   ],
-  "text": "פרק שני, כל מה שסלע שיקום נותן סלע שיקום מותם אישית לא יכול אחד מקבל את הכל, כל אחד מקבל את מה שמתאים לו ולמטרות שלו אלא התחומים העיקרים תחום, מה אפשר לקבל דיור, הוסטל, כהילת הומכת דיור מוגן ציוד למגורים סיוע ברכישת ציוד רימן"
+  "text": "פרק אחד. מה זה סל שיקום ולמגיע? במשפט אחד. סל שיקום הוא חבילת שירוטים עם משרד הבריאות, שעוזרת לאדם שמתמודד עם קושי נפשי, לחיות חיים מלאים בקהילה. לגור, לעבוד, ללמוד, להכיר אנשים ולקבל עיווי. מה אומר החוק? הזכות נקבעה בחוק שיקום נכן איפה ש..."
  },
  "04_000": {
   "suspect": false,
@@ -83,7 +31,7 @@
    [
     0,
     "he",
-    0.99
+    1.0
    ],
    [
     6,
@@ -98,44 +46,248 @@
    [
     18,
     "he",
-    0.97
+    0.98
    ]
   ],
-  "text": "ברק שלוש. מה חושם אנשים מלקבל סלשיקום? אם הזכות קיימת בחוק, למה רוב האנשים לא משתמשים בה? כי בדרך יש חסמים, חלקם בתוך האדם, חלקם בסביבה וחלקם במערכת. כדי לפרק חסם, קודם צריך לתת לו שם. חסמים רגשיים. בושה. מה יגידו אם ידעו שאני מקבל סלשיקום?"
+  "text": "פרק שלוש. מה חושם אנשים מלקבל סלשיקום? אם הזכות קיימת בחוק, למה רוב האנשים לא משתמשים בה? כי בדרך יש חסמים. חלקם בתוך האדם, חלקם בסביבה וחלקם במערכת. כדי לפרק חסם, קודם צריך לתת לו שם. חסמים רגשיים. בושה. מה יגידו אם ידעו שאני מקבל סלשיקום?"
  },
  "04_001": {
-  "suspect": true,
+  "suspect": false,
   "windows": [
    [
     0,
-    "en",
-    0.97
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
+    "he",
     1.0
    ],
    [
-    18,
-    "en",
-    0.97
+    6,
+    "he",
+    0.98
    ]
   ],
-  "text": "Read aloud, word for word, only the Hebrew texts between the markers slash slash and exclamation exclamation. Do not add, skip or change any word. Do not read these instructions or the markers. Style? A professional Hebrew audiobook narrator. Warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. Saad Katan Laayom"
+  "text": "צאד קטן להיום כתוב על דף את החסם הכי גדול שלך רק לתת לו שם, זה כבר חצי מהדרך"
  },
- "05_000": {
+ "08_000": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.98
+   ],
+   [
+    12,
+    "he",
+    0.98
+   ],
+   [
+    18,
+    "he",
+    1.0
+   ]
+  ],
+  "text": "פרק שבע, שאלות שאנשים מחפשים ותשובות פשוטות אלה שאלות שאנשים שואלים ומחפשים באינטרנט שוב השוב, ישירות או בהקיפין על סל שיקום התשובות כלליות, בכל מקרה אישי כדאי לבדוק מול איש מקצוע על הזקאות מה זה סל שיקום? חבילת שירותים עם משרד הבריאות לאנשים שמתמודדים עם כושי נפשי, שעוזרת בדי"
+ },
+ "08_001": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.98
+   ],
+   [
+    12,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "כהילה תומכת או הוססל בריאות הנפש תעסוקה נתמכת בריאות הנפש איראו רחלתת ועדת שיקום צד קטן להיום בחר שאלה אחת מהפרק הזה שהכי מטרידה אותך ושאל אותה את איש המקצוע הבא שתפגוש"
+ },
+ "14_000": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.98
+   ],
+   [
+    6,
+    "he",
+    1.0
+   ],
+   [
+    12,
+    "he",
+    0.99
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "פרק 13. לימודים והסקלה. אף פעם לא מאוחר ללמוד. הרבה אנשים מספרים שהמשבר הנפשי הגיע בדיוק באמצע הדרך, באמצע התיכון, באמצע הצבא, באמצע התואר. פתאום הכול נעצר, והלימודים נשארו מאחור. שנים אחר כך נשאר את תחושה של פספסטי. אין תעודת בגרות, התואר לא הוא שלם, ולפעמים יש גם בושה."
+ },
+ "14_001": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
     0.97
+   ],
+   [
+    6,
+    "he",
+    0.96
+   ],
+   [
+    12,
+    "he",
+    0.98
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "3. בוחרים תוכנית יחד עם המלווה, בוחרים מה ללמוד ואיפה 4. מבקשים הצעת מחיר מבקשים עם מקום הלימודים הצעת מחיר עם פרטי התוכנית 5. שולחים למשרד הבריאות את הצעת המחיר ואת היטק אישור סל השיקום שולחים לרכז את ההשכלה נתמכת במשרד הבריאות פרטי הקשר המאודכנים מופיעים באתר כל זכות טיפ"
+ },
+ "14_002": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.97
+   ],
+   [
+    6,
+    "he",
+    0.99
+   ],
+   [
+    12,
+    "he",
+    1.0
+   ],
+   [
+    18,
+    "he",
+    0.98
+   ]
+  ],
+  "text": "המשמעות, אפשר לבדוק את שני המסלולים, למשל להשלים בגרות בסביבה תומחת דרך סל השיקום, ואחר כך, לבקש מהביטוח הלאומי עזרה בלימודי מקצוע או בתואר. נושא, השלמת הסקלה בסל השיקום, שיקום מקצועי בביטוח הלאומי. מנותן, משרד הבריאות, הביטוח הלאומי. מה לומדים? אול פן, יצא."
+ },
+ "14_003": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.98
+   ]
+  ],
+  "text": "ואם אהבתם, נסוגם את ספר השמה עומדים על הרגליים, על שיווי משקל ועליחה בטוחה, ומחכה לכם באותו פוטקסט."
+ },
+ "15_000": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.97
+   ],
+   [
+    6,
+    "he",
+    0.98
+   ],
+   [
+    12,
+    "he",
+    0.97
+   ],
+   [
+    18,
+    "he",
+    0.94
+   ]
+  ],
+  "text": "פרק 14, חברה, פניי וכונחות, לא להישאר לבד. יש אנשים שאומרים, את התרופות אני לוקח, לטיפול אני מגיע, אבל בערב, כשהבית שקט, אין לי מילה דבר. בדידות היא אחד הדברים הקשים ביותר בהתמודדות נפשית, לפעמים היא קשה יותר מהתסמינים עצמם. החברים מפעם התרחקו, המשפחה היפה, והיציעה מהבדדות."
+ },
+ "15_001": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.86
+   ],
+   [
+    12,
+    "he",
+    0.98
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "מועדון חברתי מרכז קבוע עם חוגים ופעילויות, למי שרוצה מקום קבוע ותומך מועדון משולב בקהילה אירועים, טיולים, התנדבות, הקרויות למי שרוצה לצאת יותר החוצה פעילות מקוונת, מבגשים ברשת, לימים שבהם קשה לצאת מהבית קבוצה שיקומית קבוצה עם שיטה מובנת כמו DBT או CBT"
+ },
+ "15_002": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.97
+   ],
+   [
+    6,
+    "he",
+    0.74
+   ],
+   [
+    12,
+    "he",
+    0.96
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "אם כבר יש לך סלשיקום מאושר. אחד, פונים לייש המקצוע שמלווה אותך, למשל הובדה סוציאלי או מתאים הטיפול. שתיים, מבקשים ממנו להעלות בוועדת השיקום את הצורך בשירותי פניי או באכונכות חברתית. שלוש, מחכים לתשובת הוועדה. אם עוד לא הגשת בקשה לסלשיקום. אחד, בתופס הבקשה כותבים שיש צורך בשירותי חברה ופניי,"
+ },
+ "15_003": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    1.0
    ],
    [
     6,
@@ -145,28 +297,28 @@
    [
     12,
     "he",
-    0.96
+    0.91
    ],
    [
     18,
     "he",
-    0.69
+    0.99
    ]
   ],
-  "text": "פרק ארבע. מה אומר מבקר המדינה? מבקר המדינה בדק את שיקום נפגעי הנפש בקהילה כמה פעמים לאורך השנים. הבדיקה מפורטת ביותר נעשתה בשנת 2015 ופורסמה בדוח 66 גימל. הנתונים ישנים אבל הם מראים בבירור את הבעיה. הממצאים העיקריים. רק מעטים מקבלים. מתוך כ-100 אלף אדמי..."
+  "text": "זהו סיפור להמחשה. השם והפלטים בדויים. דני בין שלושים ושש, אחרי השפוז ארוך הוא חזר לגור בדירה קטנה. הוא הגיע לכל הפגישות במרפאה, אבל לטרוב היום יביר מול הטלוויזיה. אין נכוח לאנשים, אמרו. העובדת הסוציאלית שאלה אותו מה הוא אהב פעם. דני חשב הרבה ואז אמר, צמחים, לסבתא שלי הייתה גינה."
  },
- "06_000": {
+ "16_000": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    0.96
+    0.97
    ],
    [
     6,
     "he",
-    0.96
+    0.97
    ],
    [
     12,
@@ -176,39 +328,75 @@
    [
     18,
     "he",
-    0.74
+    0.89
    ]
   ],
-  "text": "פרק חמישה. סיפורים אמיתיים. סיפורים מפרכים בושה יותר מכל הסבר. כשאדם שומע שמישהו אחר עבר את אותו הדבר, הוא מרגיש שהוא לא לבד. הסיפור של רם. מהרחב לדירה. רם גר ברחב. לא לילה אחד, ולא שבוע. זה היה הבית שלו. בלילה הוא כיפל את המושב."
+  "text": "פרק 15, לבוי ותאום טיפול, סומכות שיקומית, טיפולי שיניים וציוד לדירה. כשמדברים על סל שיקום, אנשים רבים חושבים יד על המטרות הגדולות, למצוא דירה, למצוא עבודה, להרשם ללימודים או להתתרף למועדון חברתי. אלה אכן אבני היסוד של השיקום, אבל כדי שאפשר יהיה להסיג את המטרות האלה,"
  },
- "06_001": {
+ "16_001": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    0.98
+    0.99
    ],
    [
     6,
     "he",
-    0.98
+    0.95
+   ],
+   [
+    12,
+    "he",
+    0.83
+   ],
+   [
+    18,
+    "he",
+    1.0
    ]
   ],
-  "text": "צעד קטן להיום חשוב מי יכול להיות השגריר שלך? אדם אחד שתוכל לבקש ממנו לבוא איתך לפגישה"
+  "text": "לפעמים, בתקופות של משבר או דיקאון, הפעולות הבסיסיות ביותר הופכות למשימות כמעט בלתי אפשריות, לקום בבוקר, לסדר את החדר, לבשל הרוחה מזינה, לפתוח מכתבים או לשלם חשבונות, הסומכות השיקומית נמצא שם כדי לעשות את הדברים יחד איתך, ולא במקוםך. במהוזר הסומך השיקומי"
  },
- "07_000": {
+ "16_002": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    0.98
+    1.0
    ],
    [
     6,
+    "he",
+    0.98
+   ],
+   [
+    12,
+    "he",
+    1.0
+   ],
+   [
+    18,
     "he",
     0.94
+   ]
+  ],
+  "text": "משרד הבריאות מבין שרחישת מוצרי חשמל וריחות פסיסי קרוכה בהוצאה כספית כדולה מאוד. לכן זקי אס על שיקום העוברים לדיור עצמאי בקהילה והעומדים בקריטריונים של המשרד יכולים לקבל לשור לסיוע ברחישת ציוד ראשוני לדירה. אלו מוצרים ניתן לרכוש באמצעות הסיוע. הסיוע מיועד אך ורק למוצרים פסיסיים וחיוניים למגורים כגון"
+ },
+ "16_003": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.96
+   ],
+   [
+    6,
+    "he",
+    0.99
    ],
    [
     12,
@@ -218,23 +406,49 @@
    [
     18,
     "he",
-    0.99
+    0.96
    ]
   ],
-  "text": "פרק 6. מדריך צעד אחר צעד לפני כשמתחילים, צ'קליסט משמחים מכתב מהביתוח הלאומי עם אחוזי הנכות משמחים רפואים עדכניים, סיכום מהפסיכיאטר או מהמרפאה תעודד זהות תופסה בקשה לבדת השיקום, נמצא באתר משרד הבריאות או אצל העובד הסוציאלי רשימה קצרה של מה שאתה רוצה"
+  "text": "בוועדה עצמה, הספר מדועה השירותים האלה יעזרו לך. למשל, קשה לי לשמור על סדר בבית ולבשל, ואני זכוק לסומך שיעזור לי לבנות שגרה. ארבע, מימוש הזכאות. לאחר קבלת האישור מהוועדה. לתאום טיפול או סומכות. רק אז השיקום יקשר אותך עם חברה או עמותה מספקת את השירות."
  },
- "08_000": {
+ "17_000": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    1.0
+    0.92
    ],
    [
     6,
     "he",
-    0.98
+    0.96
+   ],
+   [
+    12,
+    "he",
+    0.94
+   ],
+   [
+    18,
+    "he",
+    0.95
+   ]
+  ],
+  "text": "פרק 16. המשפחה. פשרותי תמיכה למשפחות, איך לדבר, איך לעזור בלי להשתלט. כשבין משפחה מתמודד עם הגבלה נפשית או עובר משבר נפשי, החיים של כל הבית משתנים. המשפחה היא כמעט תמיד קו ההגנה הראשון. ההורים, בני הזוג, האחים או הילדים הבוגרים, הם אלה שנמצאים שם ברגעים הקשים. מלווים לבדיקות,"
+ },
+ "17_001": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.95
    ],
    [
     12,
@@ -244,49 +458,179 @@
    [
     18,
     "he",
-    1.0
+    0.99
    ]
   ],
-  "text": "פרק שבע שאלות שאנשים מחפשים ותשובות פשוטות אלה שאלות שאנשים שואלים ומחפשים באינטרנט שוב ושוב ישירות או בהקיפין על סל שיקום התשובות כלליות בכל מקרה אישי כדאי לבדוק מול איש מקצוע על הזקאות מה זה סל שיקום? חבילת שירותים עם משרד הבריאות לאנשים שמתמודדים עם קושי נפשי שעוזרת בדי"
+  "text": "כשאנחנו אוהבים מישהו ורואים אותו בסבל או בחוסר תפקוד, הדחף הטבעי שלנו להיכנס לפעולה, להחליט בשבילו, להתקשר במקומו, ללחוץ עליו לקום האמיתה, או לנהל לו את לוח הזמנים. למרות שהכוונות הן הטובות ביותר, התוצאה עלולה להיות הפוכה. האדם המתמודד מרגיש שיבדו את האמון בהיכולות שלו ותחושת המסוגלות העצמית שלו נפגעת."
  },
- "08_001": {
-  "suspect": true,
+ "17_002": {
+  "suspect": false,
   "windows": [
    [
     0,
-    "en",
+    "he",
     0.97
    ],
    [
     6,
-    "en",
-    1.0
+    "he",
+    0.96
    ],
    [
     12,
-    "en",
-    0.99
+    "he",
+    0.96
    ],
    [
     18,
     "he",
-    0.88
+    1.0
    ]
   ],
-  "text": "Read aloud, word-for-word, only the Hebrew text between the markers ve, zeu. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm, and confident. Relax pace. Natural poses between paragraphs and before headings."
+  "text": "ירידה במצב הרוח, חרדה או בעיות שנה, ויתור מוחלט על תחביבים וקשרים חברתיים אישיים. איך שומרים על עצמכם? הצבת גבולות בריאים. מותר לכם לומר לא, מותר לכם להגדיר שעות שבהן אתם נחים או עוסקים בעניינכם. חלוקת נתלים. אל תישאר לבד, חלוק את המשימות,"
  },
- "09_000": {
+ "17_003": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    1.0
+    0.95
    ],
    [
     6,
     "he",
+    0.99
+   ],
+   [
+    12,
+    "he",
+    0.61
+   ],
+   [
+    18,
+    "he",
+    0.95
+   ]
+  ],
+  "text": "חמש, קוויאת זמן אישי ביומן, הציבו בלוח הזמנים שלכם לפחות פעילות אחת בשבוע שמיועדת אך ורק להנאה, למנוחה, או לבריאות שלכם. צעד קטן להיום, בדקו עוד היום באינטרנט, באתר כל זכות או משחד הבריאות, איפה נמצא מרכז התמיכה למשפחות הקרוב אליכם ושריינו לעצמכם חצי."
+ },
+ "18_000": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.93
+   ],
+   [
+    12,
+    "he",
     0.98
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "פרק 17. ביתוח לאומי הוא כפיאת נחות נפשית, ועדות רפויות, החנה, מסמכים, ערר. המפגש עם המוסד לביתוח לאומי מעורר אצל רוב האנשים חשש כבד. כאשר מדובר בהתמודדות עם משבר נפשי או מגבלה נפשית, החשש הזה מוכפל. רבים מרגישים מבוכה, פחד משיפוטיות, או חרדה מאצם המחשבה שהיא"
+ },
+ "18_001": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.95
+   ],
+   [
+    6,
+    "he",
+    0.99
+   ],
+   [
+    12,
+    "he",
+    0.99
+   ],
+   [
+    18,
+    "he",
+    0.97
+   ]
+  ],
+  "text": "האיתרון במסלול זה הוא יימנעות מרישום בביתוח הלאומי. הכי שרונו שמסלול זה אינו בוחן זקעות לקצבת נחות קספית, לפתורים ממיסים או לטבות אחרות שביתוח הלאומי מעניק. כדאי לבדוק את הפרטים המאותכנים ואת אופן הפנייה על הוועדה זו מול העובד הסוציאליה מלווה אותך או באתר כל זכות. איסוף המשמחים, הבסיס לכל הצלחה בתביעה. הוועדה הרפוץ,"
+ },
+ "18_002": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.99
+   ],
+   [
+    6,
+    "he",
+    0.94
+   ],
+   [
+    12,
+    "he",
+    0.93
+   ],
+   [
+    18,
+    "he",
+    0.95
+   ]
+  ],
+  "text": "פקידי הטביעות בודקים את התפסים ומבדעים שכל המשמחים הנדרשים קיימים. לאחר מכן, הטיק מועבר למחלקת ועדות רפויות, ונשלח אליכם זימון בדואר או בעודת טלפון עם תאריך ושעה להתייצבות בוועדה. יום הוועדה הרפוית, מה באמת קורה בחדר? המתנה לבעדה והכניסה לחדר עשויות להלכיץ מאוד. ידיעה מראש של המבנה והכללים תסייע לכם להגיע רגועים ו..."
+ },
+ "18_003": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.98
+   ],
+   [
+    6,
+    "he",
+    1.0
+   ],
+   [
+    12,
+    "he",
+    0.98
+   ],
+   [
+    18,
+    "he",
+    0.95
+   ]
+  ],
+  "text": "1. הודעה על ההחלטה. האם התביעה התקבלה, ואם כן, מה הם אחוזי הנכות הרפואית שנקבעו, והאם נקבעה הדרגת היא כושר? 2. פרוטוקול הוועד הרפואית. משמח מפורט שבו רשומים דברכם, ממצאי הבדיקה של הרופא, ושאיפי הליכוי שנקבעו לפי החוק. 3. תוקף הקביעה. האם התביעה נקבעה?"
+ },
+ "18_004": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.95
+   ],
+   [
+    6,
+    "he",
+    0.9
    ],
    [
     12,
@@ -296,158 +640,70 @@
    [
     18,
     "he",
-    0.99
+    0.94
    ]
   ],
-  "text": "פרק שמונה. שאלות שכדאי לשאול. שאלה טובה שווה יותר מעשר תשובות. הנה שאלות שיעזרו לך לחוון את הדרך. שאלות לעצמך. מה הייתי רוצה שיהיה אחרת בחיים שלי בעוד שנה? איפה הייתי רוצה לגור? מה הייתי רוצה לעשות ביום יום, לעבוד, ללמוד, להתנדב? מה הכי מפחיד אותי בפניה לסל שיקום? מי יכול ללבות אותי בתה?"
+  "text": "כאשר ניסה להגיש טביעה לביתוח הלאומי בחוכות עצמו בפעם הראשונה, הגיע לרופא המשפחה שלו וביקש מכתב קצר. המכתב הכיל רק שלוש שורות. הנל סובל ממצב רוח ירוד ומתופל בחדורים נגד דיקאון. דניאל ניגש לוועדה לבדו. כשהרופא שאל אותו, איך אתה מרגיש היום? דניאל, שהתבייש מאוד מהסיטואציה,"
  },
- "10_000": {
+ "18_005": {
   "suspect": false,
   "windows": [
    [
     0,
-    "he",
-    0.96
-   ],
-   [
-    6,
-    "he",
-    0.97
-   ],
-   [
-    12,
-    "he",
-    0.96
-   ],
-   [
-    18,
-    "he",
-    0.98
-   ]
-  ],
-  "text": "פרק תיישה. רעיונות לכידום הנגישות לסל שיקום. הספר הזה הוא הצעד הראשון. הנה רעיונות שיכולים להפוך את סל השיקום לנגיש לכל אדם בישראל. חלקם לכל אחד וחלקם למערכת. מה כל אחד יכול לעשות? לספר. כל אדם שיודע על סל שיקום יכול לספר לאדם נוסף."
- },
- "11_000": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.98
-   ],
-   [
-    6,
-    "he",
-    0.97
-   ],
-   [
-    12,
     "he",
     1.0
    ],
    [
-    18,
+    6,
     "he",
-    0.99
+    0.93
    ]
   ],
-  "text": "פרק עשר, מילה לבני משפחה ולאנשי מקצוע, לבני משפחה, אתם לא צריכים להיות מומחים, אתם צריכים להיות שם, לפעמים הדבר הכי חשוב הוא להציע, רוצה שהבוא איתך, הקשיבו, לפני שאתם מציעים פתרון, אל תחליטו במקום האדם, עזרו לו להחליט, גם לכם מגיעת מחה."
+  "text": "ואם אהבתם, נסו גם את ספר השמה עומדים על הרגליים, על שיווי משקל ועל איכה בטוחה. הוא מחכה לכם באותו פודקאסט."
  },
- "12_000": {
+ "19_000": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    0.99
+    0.95
    ],
    [
     6,
-    "he",
-    0.88
-   ],
-   [
-    12,
-    "he",
-    0.97
-   ],
-   [
-    18,
-    "he",
-    0.87
-   ]
-  ],
-  "text": "פרק אחד הסר, דיור בסל שיקום, איפה גרים ואיך בוחרים. ביתו לא רק קירות, ביתו מקום שבו אפשר לנוח, לשון בשקט, לבשל ארוחה ולהתחיל יום חדש. לנשים רבים שהם התמודדים עם משבר נפשי, הביתו דווקא המקום הכי קשה. יש מי שגר לבד ומרגיש בודד, יש מי שגר עם ההורים ומרגיש בודד,"
- },
- "12_001": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.99
-   ],
-   [
-    6,
-    "he",
-    0.84
-   ],
-   [
-    12,
-    "he",
-    1.0
-   ],
-   [
-    18,
     "he",
     0.98
-   ]
-  ],
-  "text": "מי מלווה אותי? לפי משרד הבריאות, צוות הקהילה זמין 24 שעות בעיממה. כל משתקם מקבל עיווי צמות של שני אנשי צוות. עובד, או עובד אצוציאלית, ומדריך או מדריכה שיקומית. בצוות יש גם אנשי מקצוע נוספים, כמו פסיכולוגים ואין שרפוע. למי זה מתאים? למי שעצמאי ומתפקד יחסית, אבל עדיין צריך מגורים משותפים"
- },
- "12_002": {
-  "suspect": false,
-  "windows": [
+   ],
    [
-    0,
+    12,
     "he",
     0.94
    ],
    [
-    6,
-    "he",
-    0.99
-   ],
-   [
-    12,
-    "he",
-    1.0
-   ],
-   [
     18,
     "he",
-    0.97
+    0.94
    ]
   ],
-  "text": "3. מקבלים זימון לבעדה. לפי משרד הבריאות אפשר להעלות את הבקשה לדיור גם בהלפה, בעוועדה עצמה. אם הבקשה נדחתה, יש אפשרות להרער. פרטים על כך מופיעים באתר השירותים הממשלתי ונרכיב עליהם בהמשך הספר. איך בוחרים מזגרת? צד אחר צד. משרד הבריאות ממליץ לבקר במסגרות לפני שבוחר..."
+  "text": "פרק 18. ועדת השיקום לעומק, החנה, דוגמאות לשיחה, מה לומר, מה להביא. עברת הייתה משוכה הראשונה. יש בידך הקרה בניחות רפואית על ריקה נפשי בשיעור של 40% לפחות, או שפנית על המסטול המקביל לבדיקת זקעות לסל שיקום. כעת מגיעה השלב המשמעותי והמרגש ביותר בתהליך. ועדת השיקום האזורית של משרד הבריאות."
  },
- "12_003": {
+ "19_001": {
   "suspect": false,
   "windows": [
    [
     0,
     "he",
-    1.0
+    0.99
    ],
    [
     6,
     "he",
-    0.98
+    0.99
    ],
    [
     12,
     "he",
-    0.99
+    1.0
    ],
    [
     18,
@@ -455,838 +711,110 @@
     0.89
    ]
   ],
-  "text": "ריבים שותפים, הצוות אמור לטווח ולנסות למצוא פתרון, פני אליו, רוצה יותר עצמאות, דבר על כך בפגישת התוכנית האישית, זו בדיוק המטרה, צריך יותר תמיכה, גם זה בסדר, לבקש יותר אזרה זה לא כישלון, מעבר מהוסטל לדירה עצמאית הוא הצלחה, אבל גם מעבר מדירה"
- },
- "13_000": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.95
-   ],
-   [
-    6,
-    "he",
-    0.85
-   ],
-   [
-    12,
-    "he",
-    0.95
-   ],
-   [
-    18,
-    "he",
-    0.99
-   ]
-  ],
-  "text": "פרק 12. תעסוקה. עבודה בקצב שלך. עבודה היא לא רק כסף. עבודה היא סיבה לקום בבוקר. היא מקום שבו פוגשים אנשים, לומדים משהו חדש, ומרגישים שעושים משהו שיש לו ערך. לאנשים רבים שעברו משבר נפשי, החזרה לעבודה היא אחד הצעדים הכי חשובים בדרך. אבל לא תמיד אפשר לקפות ציישר למשרה מלאה."
- },
- "13_001": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.99
-   ],
-   [
-    6,
-    "he",
-    0.99
-   ],
-   [
-    12,
-    "he",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    1.0
-   ]
-  ],
-  "text": "אומיים זכויות עובדים, לפי כל זכות, לפי החוק, מפעל מוגן לא נחשב מקום עבודה. לכן אין לה משתקמים זכויות עובדים, כמו חופשה, מסקורת מלאה, ימי מחלה או פנציה. כדאי לדעת את זה מראש, כדי שלא תהפתע. למי זמטים? למי שרוצה להשתלב בעבודה בעתיד, אבל צריך קודם לשפר את הקישורים שלו. לפעמים המפעל הוא גם מקום קבוע לאורך"
- },
- "13_002": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    0.86
-   ],
-   [
-    6,
-    "he",
-    0.88
-   ],
-   [
-    12,
-    "he",
-    0.67
-   ],
-   [
-    18,
-    "he",
-    0.97
-   ]
-  ],
-  "text": "אני מגיע בזמן, הוא מודיע אם אני מאחר או לא מגיע. אני יכול לעבוד שלוש שעות ביום ובהדרגה לפחות חמש שעות. אני מבין אוראות ומקבל שמחות של מנהל. אני יכול לבצע מסימה של שלב אחד ובהמשך גם של שני שלבים עם הדרכה. אני יכול לתקשר עם אנשים. אני יכול להרגן את היום שלי."
- },
- "13_003": {
-  "suspect": false,
-  "windows": [
-   [
-    0,
-    "he",
-    1.0
-   ],
-   [
-    6,
-    "he",
-    0.98
-   ],
-   [
-    12,
-    "he",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.96
-   ]
-  ],
-  "text": "זה הפחד הכי נפוץ. אם התחיל לעבוד, יורידו לי את הקצבה. חשוב לדעת, עבודה והכנסה עלולות להשפיע על קצבת הנכות, לפי הכללים של הביטוח הלאומי. הכללים מורכבים ומשתנים, ולכן לא נפרט אותם כאן. נרחיב עליהם בפרק נפרד בהמשך הספר. בינתיים, הכלל הוא פשוט. לפני שמתחילים לעבוד, שואלים. אפשר לשאול את העובד הסוציאלי"
- },
- "14_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.98
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.96
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers, up a bracket and lower bracket. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audio book narrator. Warm, calm and confident. Relaxed pace, natural pauses between paragraphs and before headings."
- },
- "14_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    1.0
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "he",
-    0.96
-   ]
-  ],
-  "text": "יחד עם המלווה, בוחרים מה ללמוד ואיפה. ארבע. מבקשים הצעת מפ..."
- },
- "14_002": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    1.0
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "en",
-    0.93
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers and, and, and. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm, and confident, relaxed pace, natural pauses between paragraphs and before headings."
- },
- "14_003": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    1.0
-   ],
-   [
-    6,
-    "en",
-    0.98
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.99
-   ]
-  ],
-  "text": "ראית אלאות, עוד ועוד, only the Hebrew text between the markers and the brackets. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm, and confident, relaxed pace, natural pauses between paragraphs and before headings. ועם ההוותם, נסוג המצפה רשמה עומדים על הרגליים, על שיווי משקל ועליכה בטוחה. ומחכה לכם באות"
- },
- "15_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.96
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "en",
-    0.99
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers ke'e arba'asal and end. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm and confident. Relaxed pace, natural pauses between paragraphs and before headings. Perekor Basra"
- },
- "15_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.62
-   ]
-  ],
-  "text": "Read aloud word for word only the Hebrew text between the markers and end. Do not add, skip, or change any word. Do not read these instructions or the markers. Style? A professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. Mu'adon chevrati. And I would like to thank all of you for watching this video, and I will see y"
- },
- "15_002": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "he",
-    0.96
-   ]
-  ],
-  "text": "Read aloud word for word only the Hebrew text between the markers and markers, do not add skip or change any word, do not read these instructions or the markers, style a professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. If there is already a problem with the management of a company, one, let's say the company that"
- },
- "15_003": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.88
-   ],
-   [
-    18,
-    "he",
-    0.91
-   ]
-  ],
-  "text": "לדי-אר, ישלו לדי-אר, תעשי לךunky חשב, היו של לדי-אר. זהו סיפור להמחשה. השם והפלטים בדויים. דני בין שלושים ושש. אחרי השפוז ארוך הוא חזר לגור ב..."
- },
- "16_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.79
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers and markers. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. Perik-15, Livui-Uteum-Tipul-Somchut-Shikumit."
- },
- "16_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "en",
-    0.96
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers XXX and XXX. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm, and confident. Relaxed pace, natural pauses between paragraphs and before headings. Le famim, bid kufortul mashbe..."
- },
- "16_002": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "he",
-    0.63
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers and and the. Do not add, skip, or change any word. Do not read these instructions or the markers. Style. A professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. The Ministry of Health understands that the Ministry of Health, Health, and Physical Healt"
- },
- "16_003": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "he",
-    0.97
-   ]
-  ],
-  "text": "ראית אלאוד, word for word, only the Hebrew text between the markers and end. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. בוועדה עצמה, הספר מדוע שירותים האלה יזרו לך. למשל, קשה לי לשמור על סדר בו,"
- },
- "17_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "he",
-    0.86
-   ]
-  ],
-  "text": "Read aloud word for word, only the Hebrew text between the markers and end. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audio book narrator. Warm, calm, and confident, relaxed pace, natural pauses between paragraphs and before headings. Perik 16. The family. When a family member comes to the house, how to talk to them?"
- },
- "17_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    1.0
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "he",
-    0.97
-   ]
-  ],
-  "text": "mythicalaloud password for Word Only the Hebrew text between the markers XX and XXX. Do not add, skip or change any word. Don't read these instructions or the markers. Style? A professional Hebrew audiobook narrator. Warm, calm and confident. Relaxed pace. Natural pauses between paragraphs and before headings. כשאנחנו אוהבים משהו ורואים אותו בסבל, או בחוסר טפקוד. הדחף התביאי שלנו יקשפ dissim Raj M"
- },
- "17_002": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.55
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers CSI and CSI2. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, common, confident, relaxed pace, natural pauses between paragraphs and before headings."
- },
- "17_003": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.98
-   ],
-   [
-    18,
-    "en",
-    0.99
-   ]
-  ],
-  "text": "Read aloud word for word only the Hebrew text between the markers and do not add, skip or change any word. Do not read these instructions or the markers. Style. A professional Hebrew audiobook narrator. Warm, calm, and confident, relaxed pace, natural pauses between paragraphs and before Hamesh, kviat zaman ishi ba..."
- },
- "18_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    0.99
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "he",
-    1.0
-   ]
-  ],
-  "text": "פרק 17. ביטוח לאומי וקפיאת נכות נפשית. ועדות רפויות, החנה,"
- },
- "18_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "en",
-    0.66
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers and, and, and. Do not add, skip, or change any word. Do not read these instructions or the markers. Style? A professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. I don't know what this is, but I don't know what this is."
- },
- "18_002": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.86
-   ]
-  ],
-  "text": "כתוביל את התפסים ומבדעים שכל המשמחים הנדרשים קיימים."
- },
- "18_003": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    1.0
-   ],
-   [
-    18,
-    "en",
-    0.87
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers and markers. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm, and confident. Relaxed pace, natural pauses between paragraphs and before headings. Echad. Chod'ah al-ha'a-akhlata. Ha'imah tvi'ayat."
- },
- "18_004": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.98
-   ],
-   [
-    18,
-    "en",
-    1.0
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers exclamation point and equal sign. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. kashir nisa"
- },
- "18_005": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.97
-   ],
-   [
-    18,
-    "he",
-    0.73
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew texts between the markers XXX and XXX. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. And if you love them, try the book of the Name, Omedim al-Araglaim. Al-Shibuq."
- },
- "19_000": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "he",
-    0.84
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers XX and YY. Do not add, skip or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. Perak 18."
- },
- "19_001": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "en",
-    0.63
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers, exclamation, exclamation. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm, and confident. Relaxed pace, natural pauses between paragraphs and before headings."
+  "text": "החנת עתיק לבדה נעשית ברובה בשיתוף פעולה עם האגורם המקצועי שמלווה אותך, עובד סוציאלי במרפאה לבריאות הנפש במחלקת רווחה, במחלקת אישפוז או בקופת החולים. עם זאת חשוב מאוד שתדע בעצמך אלו משמחים נשלחים בשמחה ותשמור לעצמך עוד תקמלא. שם המשמח? מי מכין אותו? למה או משמש? אישור נכות רפואית"
  },
  "19_002": {
-  "suspect": true,
+  "suspect": false,
   "windows": [
    [
     0,
-    "en",
+    "he",
     0.99
    ],
    [
     6,
-    "en",
-    1.0
+    "he",
+    0.99
    ],
    [
     12,
-    "en",
-    0.99
+    "he",
+    0.84
    ],
    [
     18,
     "he",
-    0.58
+    0.99
    ]
   ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers A and A. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator. Warm, calm, and confident, relaxed pace, natural pauses between paragraphs and before headings. The people of the village are welcomed by the people of the community. The people of the vill"
+  "text": "חברי הוועדה מקבלים מלווים בברכה, המלווין נמצא שם כדי להשעות עליכם ביטחון, להזכיר לך דברים שרצית אלומר, אם שכחת המרובית הרגשות ולתת תמונה תומכת על המאמצים שלך בבית. אם קשה לך לדבר, המלווי יכול לעזור ולתווך, החוועדה תמיד תרצה לשמוע ישירות גם את כלך וריצומך בכל דרך שתוכליה ביעותם. מהלך הפגישה"
  },
  "19_003": {
-  "suspect": true,
+  "suspect": false,
   "windows": [
    [
     0,
-    "en",
-    0.99
+    "he",
+    1.0
    ],
    [
     6,
-    "en",
+    "he",
     1.0
    ],
    [
     12,
-    "en",
-    0.99
-   ],
-   [
-    18,
-    "en",
-    0.75
-   ]
-  ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers, slash slash, and slash slash slash. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audiobook narrator, warm, calm, and confident. Relaxed pace, natural pauses between paragraphs and before headings. I'll see you next time with a new video, if you're still not read"
- },
- "19_004": {
-  "suspect": true,
-  "windows": [
-   [
-    0,
-    "en",
-    0.99
-   ],
-   [
-    6,
-    "en",
-    1.0
-   ],
-   [
-    12,
-    "en",
-    1.0
+    "he",
+    0.97
    ],
    [
     18,
     "he",
-    1.0
+    0.99
    ]
   ],
-  "text": "read aloud word for word only Hebrew text between the markers and and after. Do not add skip or change any word. do not read these instructions or the markers. Stile a professional Hebrew audio book narrator. Warm calm and confident. Relaxed ace. Natural pauses between paragraphs and before headings. הוועדה אינה מחפשת להחשי לתפונה אלא מעוניינת להקשיב להצרכים האמיטיים שלו. החנה מוקדמה ומסגרת חזה co"
+  "text": "דוגמה לתשובה, אם עדיין לא מוכנים, אני מאוד רוצה לחזור לעבוד בעתיד, אבל כרגע אני מרגיש שזה מלחיץ אותי מדי. אני רוצה קודם כל להתייצב עם החונך ולהתרגל לצאת מהבית ורק אחר כך לחשוב על תעסוקה. דוגמה לתשובה, אם מעוניינים, כן, הייתי רוצה לנסות תעסוקה נתמכת לכמה שעוד בודדות בשבוע. ביטנאי שזה ים אקום"
  },
- "19_005": {
-  "suspect": true,
+ "19_004": {
+  "suspect": false,
   "windows": [
    [
     0,
-    "en",
-    0.99
+    "he",
+    1.0
    ],
    [
     6,
-    "en",
-    0.99
+    "he",
+    0.98
    ],
    [
     12,
-    "en",
-    0.99
+    "he",
+    0.91
    ],
    [
     18,
-    "en",
-    0.38
+    "he",
+    0.99
    ]
   ],
-  "text": "Read aloud, word for word, only the Hebrew text between the markers at and crucian. Do not add, skip, or change any word. Do not read these instructions or the markers. Style, a professional Hebrew audio book narrator, warm, calm and confident, relaxed pace, natural pauses between paragraphs and before headings. one of the most important is NO."
+  "text": "הוועדה אינה מחפשת להחשיל את הפונה, אלא מעוניינת להקשיב להצרכים האמיתייים שלו. החנה מוקדמת, כתיבת נקודות על דף, והגאה היא מלווק קרוב, הופכות את המפגש מאירוע מעיים למעמד מעצים ובונה. טיפים מעשיים ליום הוועדה. כדי לעבור את יום הוועדה בצורה הטובה ביותר, כדי להמצאת ההמלצות הברות. כתוב לעצמך, פתק ביטחון. כתוב על דף קטן, שלוש עד ארבעת,"
+ },
+ "19_005": {
+  "suspect": false,
+  "windows": [
+   [
+    0,
+    "he",
+    0.9
+   ],
+   [
+    6,
+    "he",
+    0.94
+   ],
+   [
+    12,
+    "he",
+    0.98
+   ],
+   [
+    18,
+    "he",
+    0.99
+   ]
+  ],
+  "text": "חד משמעית לא ועדת סל שיקום של משרד הבריאות אינה קשורה לביטוח הלאומי ואין לשום סמכות לשנות להפכית או לבטל את אחוזי הנכות או את גובה הקצבה הקספית שנקבעו לך האם אני חייב להשתמש בכל השירותים שאישרו לי? ממש לא האישור של ועדת סל שיקום הוא קרטיס כניסה וזכות ולא חובה"
  }
 }
