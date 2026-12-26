@@ -32,8 +32,8 @@ jobs:
       MAX_FULL_PER_RUN: "1"   # הפרק המלא של היצירה היומית (16.12.2026; קודם 2). מכסת יוטיוב: 1,600 יחידות להעלאה מתוך 10,000 ביום
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      FB_PAGE_TOKEN: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.IG_USER_ID }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -43,7 +43,7 @@ jobs:
       PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      THREADS_TOKEN: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.THREADS_TOKEN }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

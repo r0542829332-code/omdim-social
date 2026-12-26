@@ -22,9 +22,9 @@ jobs:
     timeout-minutes: 15
     env:
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
-      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      FB_PAGE_TOKEN: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.IG_USER_ID }}
+      THREADS_TOKEN: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.THREADS_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PUBLIC_BASE: https://github.com/${{ github.repository }}/releases/download/media
       GH_TOKEN: ${{ github.token }}

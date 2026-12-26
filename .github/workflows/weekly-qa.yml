@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      THREADS_TOKEN: ""  # פייסבוק, אינסטגרם ו-Threads עברו לניהול של Muse (ביקש רם 26.12.2026). להחזרה: ${{ secrets.THREADS_TOKEN }}
       CHECK_ONLY: ${{ github.event.inputs.check }}
     steps:
       - uses: actions/checkout@v5

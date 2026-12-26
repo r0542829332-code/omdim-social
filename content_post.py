@@ -142,7 +142,7 @@ def choose(state):
     day = state.get("content_day", {})
     if day.get("date") == plan.today():  # ריצה חוזרת באותו יום: אותו כרטיס, רק לרשתות שחסרות
         return next((p for p in queue if p["id"] == day["id"]), None), day
-    used = set(state.get("content_facebook", [])) | set(state.get("content_instagram", [])) | set(state.get("content_books", []))
+    used = set(state.get("content_facebook", [])) | set(state.get("content_instagram", [])) | set(state.get("content_books", [])) | set(state.get("content_telegram", []))  # מ-26.12.2026 רק טלגרם מתפרסם מכאן
     fresh = [p for p in queue if p["id"] not in used and p.get("from", "0000") <= plan.today() <= p.get("until", "9999")]
     pinned = [p for p in fresh if p.get("pin")]  # פוסט שנקבע לתאריך מסוים (שבוע ההשקה) קודם לסבב
     if pinned:
