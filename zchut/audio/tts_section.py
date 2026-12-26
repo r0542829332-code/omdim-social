@@ -7,10 +7,9 @@ import base64, difflib, json, os, re, subprocess, sys, tempfile, time, urllib.re
 KEY = os.environ["GEMINI_KEY"]
 TTS_MODEL, STT_MODEL, VOICE = "gemini-3.8-flash-tts", os.environ.get("STT_MODEL","gemini-3.5-transcribe"), "Charon"
 class DailyQuota(Exception): pass
-STYLE = ("Read aloud, word for word, ONLY the Hebrew text between the markers <<< and >>>. "
-         "Do not add, skip, or change any word. Do not read these instructions or the markers. "
-         "Style: a professional Hebrew audiobook narrator, warm, calm and confident, relaxed pace, "
-         "natural pauses between paragraphs and before headings.\n\n<<<\n")
+# 26.12.2026: ההוראה הארוכה באנגלית (עם הסימנים <<< >>>) הוקראה בעצמה בתחילת רוב הקטעים מאז 18.12.
+# עכשיו הוראה קצרה בתבנית המומלצת ל-Gemini TTS ("Read aloud in a ... voice:"), בלי סימנים.
+STYLE = "Read aloud in a warm, calm voice, like a professional audiobook narrator, at a relaxed pace:\n\n"
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
 def call(model, body, timeout=300):
@@ -41,7 +40,7 @@ def tts(text):
     _CALLS[0] += 1
     if MAX_CALLS and _CALLS[0] > MAX_CALLS:
         raise DailyQuota("share")  # חצי מהמכסה היומית לכל ספר (ביקש רם 4.12.2026)
-    body = {"contents": [{"parts": [{"text": STYLE + text + "\n>>>"}]}],
+    body = {"contents": [{"parts": [{"text": STYLE + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
     d = call(TTS_MODEL, body)
