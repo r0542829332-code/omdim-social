@@ -27,7 +27,13 @@ def done_parts():
 
 
 def cmd_check(nums):
-    from faster_whisper import WhisperModel, decode_audio
+    import numpy as np
+    from faster_whisper import WhisperModel
+
+    def decode_audio(path, sampling_rate=16000):  # דרך ffmpeg (ה-decode של faster-whisper לא מסתדר עם av החדש)
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-t", "30", "-f", "s16le", "-ac", "1",
+                              "-ar", str(sampling_rate), "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
     st, parts = done_parts()
     nums = nums or parts
     dl = WORK / "check"; dl.mkdir(parents=True, exist_ok=True)
