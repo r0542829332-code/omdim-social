@@ -135,7 +135,8 @@
   "59b865af-43a7-5859-836b-3d931d2127a5",
   "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8",
   "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
-  "81451cc0-5012-5cee-aaa8-074fb4deb18b"
+  "81451cc0-5012-5cee-aaa8-074fb4deb18b",
+  "5f52a165-28e6-5080-a902-78b725000341"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -182,7 +183,8 @@
   "837be64e-c7dc-541e-8895-88de7b7adeee",
   "4c5d0bf3-c563-5081-95f7-bbc028505742",
   "7bc99ac7-e81f-50e5-ab4f-d8ebb23f8ef1",
-  "9c36c5aa-129f-5e83-8eba-1d7c5236f147"
+  "9c36c5aa-129f-5e83-8eba-1d7c5236f147",
+  "48c10980-2b28-54f9-ba8b-c36ef446d95c"
  ],
  "content_facebook": [
   0,
@@ -220,7 +222,7 @@
   48,
   49
  ],
- "last_post_date": "2026-12-25",
+ "last_post_date": "2026-12-26",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -247,7 +249,8 @@
   "a6393dde-cfb4-50e0-af88-6454ef0a010d",
   "893184d6-5a28-55c7-b8e6-df15e1ed8e80",
   "59b865af-43a7-5859-836b-3d931d2127a5",
-  "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8"
+  "5aa5a37a-b2c1-51d8-8e40-a69b0455bae8",
+  "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71"
  ],
  "last_book": "zchut",
  "tg_last_book": "omdim",
@@ -613,9 +616,25 @@
     ],
     "bad": []
    }
+  },
+  "2026-12-26": {
+   "creation_youtube": {
+    "title": "מילה שבונה – היכרות: על מה הספר ולמי הוא מתאים",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
+   },
+   "creation": {
+    "title": "רפואה בבית האדם – פרק 4: יסוד המתכת – ריאות, נשימה ושחרור",
+    "ok": [
+     "telegram"
+    ],
+    "bad": []
+   }
   }
  },
- "tiktok_sent": "2026-12-25",
+ "tiktok_sent": "2026-12-26",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
