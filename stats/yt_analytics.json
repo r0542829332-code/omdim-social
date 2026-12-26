@@ -1,16 +1,16 @@
 {
- "from": "2026-11-27",
- "to": "2026-12-25",
- "views": 3108,
- "minutes": 587,
- "subs_gained": 10,
+ "from": "2026-11-28",
+ "to": "2026-12-26",
+ "views": 3205,
+ "minutes": 595,
+ "subs_gained": 8,
  "avg_view_seconds": 34,
  "top_videos": [
   {
    "title": "פרק 2: הבהרה חשובה לפני הכול | תרגילי שיווי משקל ומניעת נפילות | עומדים על הרגליים #Shorts",
    "url": "https://youtu.be/QwmSbLdQNhQ",
-   "views": 288,
-   "minutes": 20
+   "views": 272,
+   "minutes": 15
   },
   {
    "title": "מה קורה בשנייה שבה משחררים בינה מלאכותית? | החותם האנושי, ספר שמע",
@@ -40,15 +40,15 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 2337
+   "views": 2408
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 350
+   "views": 370
   },
   {
    "source": "YT_SEARCH",
-   "views": 234
+   "views": 235
   },
   {
    "source": "YT_CHANNEL",
@@ -56,23 +56,23 @@
   },
   {
    "source": "SUBSCRIBER",
-   "views": 58
+   "views": 64
   },
   {
    "source": "NO_LINK_OTHER",
    "views": 24
   },
   {
+   "source": "YT_OTHER_PAGE",
+   "views": 13
+  },
+  {
    "source": "PLAYLIST",
    "views": 13
   },
   {
-   "source": "YT_OTHER_PAGE",
-   "views": 12
-  },
-  {
    "source": "EXT_URL",
-   "views": 9
+   "views": 7
   },
   {
    "source": "NOTIFICATION",
