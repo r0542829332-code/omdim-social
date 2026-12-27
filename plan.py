@@ -30,8 +30,17 @@ def launch_day():
     return LAUNCH[0] <= today() <= LAUNCH[1]
 
 
+def pinned_today():
+    """האם יש היום פוסט שנקבע לתאריך (תוכנית ינואר 2027, אישר רם 27.12.2026) – אז כרטיס היצירה רץ גם ביום שאינו יום כרטיס."""
+    import json
+    from pathlib import Path
+    t = today()
+    q = json.loads((Path(__file__).parent / "content_queue.json").read_text(encoding="utf-8"))
+    return any(p.get("pin") and p.get("from", "0000") <= t <= p.get("until", "9999") for p in q)
+
+
 def card_day():
-    return now().weekday() in CARD_DAYS or launch_day()
+    return now().weekday() in CARD_DAYS or launch_day() or pinned_today()
 
 
 def log(state, kind, title, ok=(), bad=()):

@@ -172,7 +172,7 @@ def main():
         img.with_suffix(".txt").write_text(caption(p, "facebook"), encoding="utf-8")
         return
     nets = networks.available()
-    if plan.now().weekday() == plan.QA_DAY:  # ביום רביעי היצירה בטלגרם וב-Threads היא השאלה השבועית
+    if plan.now().weekday() == plan.QA_DAY and not p.get("pin"):  # ביום רביעי היצירה בטלגרם וב-Threads היא השאלה השבועית; פוסט שנקבע לתאריך עולה בכל זאת (27.12.2026)
         nets = [n for n in nets if n not in ("telegram", "threads")]
     url, errors = f"{post.PUBLIC_BASE}/{img.name}", []
     for net in nets:

@@ -38,7 +38,7 @@ JOBS = [
 
 def on_day(wf, days, now):
     """האם הפעולה רצה היום. בשבוע ההשקה (plan.LAUNCH) כרטיס היצירה רץ בכל יום."""
-    if wf == "content.yml" and plan.launch_day():
+    if wf == "content.yml" and (plan.launch_day() or plan.pinned_today()):  # גם ביום עם פוסט שנקבע לתאריך (27.12.2026)
         return True
     return days is None or now.weekday() in days
 
