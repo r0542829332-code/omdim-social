@@ -39,7 +39,25 @@ def chapters():
             cur = [line[2:].strip(), []]; out.append(cur)
         elif cur:
             cur[1].append(line)
-    return [(t, "\n".join(b)) for t, b in out]
+    res, seen = [], set()
+    for t, b in out:
+        body = "\n".join(b)
+        if not body.strip() or t in seen:
+            continue  # כותרת כפולה בלי טקסט (למשל "אחרית דבר" שמופיעה פעמיים)
+        seen.add(t); res.append((t, body))
+    # פרקים 30-31 קיימים רק בספר המודפס - נכנסים להקראה לפני אחרית דבר (ביקש רם 27.12.2026)
+    extra = A / "extra_chapters.md"
+    if extra.exists():
+        add, cur = [], None
+        for line in extra.read_text(encoding="utf-8").splitlines():
+            if line.startswith("# "):
+                cur = [line[2:].strip(), []]; add.append(cur)
+            elif cur:
+                cur[1].append(line)
+        add = [(t, "\n".join(b)) for t, b in add if t not in seen]
+        i = next((k for k, (t, _) in enumerate(res) if t.startswith("אחרית דבר")), len(res))
+        res[i:i] = add
+    return res
 
 
 def to_speech(title, body):
