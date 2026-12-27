@@ -1,0 +1,43 @@
+name: ערוץ זוג ידיים חדש – קריינות לסרטון (Gemini)
+
+# ביקש רם 27.12.2026: ערוץ יוטיוב חדש "זוג ידיים חדש" עם קול של בינה מלאכותית.
+# הפעלה ידנית בלבד. מקריא את ai-channel/scripts/NN.txt ושומר את הקריינות כקובץ להורדה (artifact). לא מפרסם כלום.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "מספר התסריט, למשל 01"
+        required: true
+        default: "01"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audio-rotation
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TTS_MAX_CALLS: "4"
+      ALBUM: "זוג ידיים חדש"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done
+      - name: קריינות
+        working-directory: ai-channel
+        run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ inputs.script }}
+          path: |
+            ai-channel/audio/*.mp3
+            ai-channel/issues.log
+          retention-days: 7
