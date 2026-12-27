@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>מתכוננים לוועדת סל שיקום – כלי חינמי</title>
 <meta name="description" content="כלי חינמי שעוזר לזכאי סל שיקום להבין מה הוא צריך ולהתכונן לוועדת השיקום: תחומי הסל, זכאות, רשימת מסמכים ודף אישי לוועדה. שום מידע לא נשמר אצלנו.">
 <link rel="canonical" href="https://r0542829332-code.github.io/omdim-social/vaada/">
@@ -12,10 +13,10 @@
 body{font-family:Heebo,Arial,sans-serif;background:#f7f3ea;color:#1d1a14;margin:0;line-height:1.65;font-size:18px;padding-bottom:70px}
 header{background:#141a33;color:#f3e2b3;text-align:center;padding:24px 16px 18px}
 header h1{margin:0;font-size:27px;line-height:1.25}header p{margin:6px 0 0;color:#e9e4d4;font-size:16px}
-.privacy{max-width:760px;margin:14px auto 0;background:#e6f4ea;border:2px solid #0b7a3b;border-radius:14px;padding:12px 14px;font-size:16px}
+.privacy{max-width:760px;margin:14px auto 0;background:#e6f4ea;border:2px solid #0b7a3b;border-radius:14px;padding:12px 14px;font-size:16px;color:#1d1a14;text-align:right}
 .privacy b{color:#0b5a2c}
-nav{position:sticky;top:0;z-index:5;background:#f7f3ea;border-bottom:1px solid #e3d6b8;display:flex;overflow-x:auto;gap:6px;padding:10px 12px}
-nav button{flex:0 0 auto;font:700 15px/1 Heebo,Arial,sans-serif;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid #c9b78f;background:#fff;color:#141a33;cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:#f7f3ea;border-bottom:1px solid #e3d6b8;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 10px}
+nav button{flex:0 0 auto;min-width:46%;font:700 15px/1 Heebo,Arial,sans-serif;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid #c9b78f;background:#fff;color:#141a33;cursor:pointer}
 nav button[aria-current=true]{background:#141a33;color:#fff;border-color:#141a33}
 main{max-width:760px;margin:0 auto;padding:14px 16px 30px}
 section{display:none}section.on{display:block}
@@ -42,6 +43,7 @@ label{display:block;font-weight:700;margin:12px 0 4px}
 .alert.on{display:block}
 .eran{position:fixed;bottom:0;left:0;right:0;background:#b3261e;color:#fff;text-align:center;padding:10px 12px;font-size:16px;z-index:9}
 .eran a{color:#fff;font-weight:700}
+#sheet,#areasWrap{scroll-margin-top:120px}
 #sheet{background:#fff;border:2px solid #141a33;border-radius:14px;padding:18px;margin-top:14px}
 #sheet h2{margin-top:0}#sheet p{margin:4px 0 12px;white-space:pre-wrap}
 #sheet .k{font-weight:700;margin:0}
