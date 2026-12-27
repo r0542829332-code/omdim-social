@@ -10,6 +10,7 @@ class DailyQuota(Exception): pass
 # 26.12.2026: ההוראה הארוכה באנגלית (עם הסימנים <<< >>>) הוקראה בעצמה בתחילת רוב הקטעים מאז 18.12.
 # עכשיו הוראה קצרה בתבנית המומלצת ל-Gemini TTS ("Read aloud in a ... voice:"), בלי סימנים.
 STYLE = "Read aloud in a warm, calm voice, like a professional audiobook narrator, at a relaxed pace:\n\n"
+STYLE = os.environ.get("TTS_STYLE", STYLE)  # אפשרות להחליף את ההוראה (ערוץ זוג ידיים חדש, 27.12.2026); בלי המשתנה – בלי שינוי
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
 def call(model, body, timeout=300):

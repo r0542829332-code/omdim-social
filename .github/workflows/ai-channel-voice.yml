@@ -25,6 +25,7 @@ jobs:
       GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
       TTS_MAX_CALLS: "4"
       ALBUM: "זוג ידיים חדש"
+      TTS_STYLE: "הקרא את הטקסט הבא בעברית בלבד, בקול חם ורגוע, כמו קריין מקצועי של ספרי שמע. אל תתרגם ואל תוסיף מילים:\n\n"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -34,6 +35,8 @@ jobs:
       - name: קריינות
         working-directory: ai-channel
         run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script }}.txt
+      - name: בדיקה שהתחלה בעברית
+        run: python ai-channel/check_lang.py ai-channel/audio/${{ inputs.script }}.mp3
       - name: שמירה בענף טיוטות (לא באתר ולא בפיד)
         run: |
           mkdir -p /tmp/out && cp ai-channel/audio/*.mp3 /tmp/out/ && cp ai-channel/issues.log /tmp/out/ 2>/dev/null || true
