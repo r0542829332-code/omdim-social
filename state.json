@@ -636,6 +636,15 @@
     ],
     "bad": []
    }
+  },
+  "2026-12-27": {
+   "creation": {
+    "title": "ספר חדש: מה הקשר בין חשבון לבריאות?",
+    "ok": [
+     "telegram"
+    ],
+    "bad": []
+   }
   }
  },
  "tiktok_sent": "2026-12-26",
@@ -643,12 +652,9 @@
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
  "content_day": {
-  "date": "2026-12-25",
-  "id": 49,
+  "date": "2026-12-27",
+  "id": 54,
   "done": [
-   "facebook",
-   "instagram",
-   "threads",
    "telegram"
   ]
  },
@@ -657,13 +663,15 @@
   "forever",
   "refua",
   "meser",
-  "hamelech"
+  "hamelech",
+  "math-health"
  ],
  "content_telegram": [
   8,
   11,
   45,
-  49
+  49,
+  54
  ],
  "clips_last_date": "2026-12-19",
  "clips": {
