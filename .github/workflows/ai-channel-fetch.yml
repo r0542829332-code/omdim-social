@@ -1,0 +1,30 @@
+name: ערוץ זוג ידיים חדש – העברת קריינות מריצה קודמת לענף טיוטות
+
+# הפעלה ידנית בלבד. מעביר קובץ קריינות שנשמר כ-artifact בריצה קודמת לענף ai-channel-drafts, בלי להקריא שוב (חוסך מכסת Gemini).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "מספר הריצה של הקריינות"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/art
+      - run: |
+          git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
+          git fetch -q origin ai-channel-drafts && git checkout -q ai-channel-drafts || git checkout -q --orphan ai-channel-drafts
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p voice && find /tmp/art -type f \( -name '*.mp3' -o -name '*.log' \) -exec cp {} voice/ \;
+          git add voice && git commit -q -m "קריינות מריצה ${{ inputs.run_id }}" && git push -q origin ai-channel-drafts

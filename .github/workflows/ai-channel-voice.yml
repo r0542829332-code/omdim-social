@@ -1,7 +1,7 @@
 name: ערוץ זוג ידיים חדש – קריינות לסרטון (Gemini)
 
 # ביקש רם 27.12.2026: ערוץ יוטיוב חדש "זוג ידיים חדש" עם קול של בינה מלאכותית.
-# הפעלה ידנית בלבד. מקריא את ai-channel/scripts/NN.txt ושומר את הקריינות כקובץ להורדה (artifact). לא מפרסם כלום.
+# הפעלה ידנית בלבד. מקריא את ai-channel/scripts/NN.txt ושומר את הקריינות בענף ai-channel-drafts. לא מפרסם כלום.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         default: "01"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: audio-rotation
@@ -34,10 +34,11 @@ jobs:
       - name: קריינות
         working-directory: ai-channel
         run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script }}.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voice-${{ inputs.script }}
-          path: |
-            ai-channel/audio/*.mp3
-            ai-channel/issues.log
-          retention-days: 7
+      - name: שמירה בענף טיוטות (לא באתר ולא בפיד)
+        run: |
+          mkdir -p /tmp/out && cp ai-channel/audio/*.mp3 /tmp/out/ && cp ai-channel/issues.log /tmp/out/ 2>/dev/null || true
+          git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
+          git fetch -q origin ai-channel-drafts && git checkout -q ai-channel-drafts || git checkout -q --orphan ai-channel-drafts
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p voice && cp /tmp/out/* voice/ && git add voice
+          git commit -q -m "קריינות לסרטון ${{ inputs.script }}" && git push -q origin ai-channel-drafts
