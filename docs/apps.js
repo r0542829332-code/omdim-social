@@ -6,6 +6,7 @@
     ["hamelech","המלך","HaMelech"],
     ["meser","מסר השעה","Meser HaSha'a"],
     ["mila","מילה שבונה","Mila Shebona"],
+    ["math","תרגיל חשבון ביום","Daily math"],
     ["challenge","אתגר 21 יום על הרגליים","21-Day Balance Challenge"],
     ["google-tools","מה הכלי שלי? כלי גוגל לעסק","Google tools finder"],
     ["books","כל הספרים","All books"]
