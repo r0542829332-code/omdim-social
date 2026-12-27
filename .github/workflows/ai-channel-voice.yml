@@ -9,6 +9,9 @@ on:
         description: "מספר התסריט, למשל 01"
         required: true
         default: "01"
+  # ריצה חד-פעמית: 28.12 10:02 שעון ישראל, מיד אחרי חידוש המכסה היומית (תיקון סרטון 1)
+  schedule:
+    - cron: "2 8 28 12 *"
 
 permissions:
   contents: write
@@ -25,7 +28,7 @@ jobs:
       GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
       TTS_MAX_CALLS: "4"
       ALBUM: "זוג ידיים חדש"
-      TTS_STYLE: "הקרא את הטקסט הבא בעברית בלבד, בקול חם ורגוע, כמו קריין מקצועי של ספרי שמע. אל תתרגם ואל תוסיף מילים:\n\n"
+      TTS_STYLE: ""  # בלי הוראה בכלל: הוראה באנגלית או בעברית הוקראה בעצמה (27.12.2026)
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -34,9 +37,9 @@ jobs:
       - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done
       - name: קריינות
         working-directory: ai-channel
-        run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script }}.txt
+        run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script || '01' }}.txt
       - name: בדיקה שהתחלה בעברית
-        run: python ai-channel/check_lang.py ai-channel/audio/${{ inputs.script }}.mp3
+        run: python ai-channel/check_lang.py ai-channel/audio/${{ inputs.script || '01' }}.mp3
       - name: שמירה בענף טיוטות (לא באתר ולא בפיד)
         run: |
           mkdir -p /tmp/out && cp ai-channel/audio/*.mp3 /tmp/out/ && cp ai-channel/issues.log /tmp/out/ 2>/dev/null || true
@@ -44,4 +47,4 @@ jobs:
           git fetch -q origin ai-channel-drafts && git checkout -q ai-channel-drafts || git checkout -q --orphan ai-channel-drafts
           git rm -rq --cached . >/dev/null 2>&1 || true
           mkdir -p voice && cp /tmp/out/* voice/ && git add voice
-          git commit -q -m "קריינות לסרטון ${{ inputs.script }}" && git push -q origin ai-channel-drafts
+          git commit -q -m "קריינות לסרטון ${{ inputs.script || '01' }}" && git push -q origin ai-channel-drafts
