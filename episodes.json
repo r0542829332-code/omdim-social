@@ -2491,6 +2491,20 @@
    "duration": "00:03:52",
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_cover.jpg",
    "episodeType": "full"
+  },
+  {
+   "guid": "5bb589d7-7848-5f43-be12-3b97d96fa7dc",
+   "title": "זכות, לא בושה – פרק 19: ערעורים, תלונות וזכויות בתהליך – למי פונים, איך כותבים, לוחות זמנים",
+   "description": "<p>פרק 19: ערעורים, תלונות וזכויות בתהליך – למי פונים, איך כותבים, לוחות זמנים – מתוך ספר השמע \"זכות, לא בושה – המדריך הפשוט לסל שיקום\" מאת רם שמריהו מנשה: מדריך פשוט, צעד אחר צעד, לזכויות בסל השיקום של משרד הבריאות.</p><p>הספר המלא לקריאה חינם: <a href=\"https://r0542829332-code.github.io/omdim-social/zchut/\">https://r0542829332-code.github.io/omdim-social/zchut/</a></p><p>המידע כללי ואינו ייעוץ רפואי או משפטי. במצוקה רגשית: ער\"ן 1201.</p>",
+   "season": 3,
+   "episode": 20,
+   "book": "zchut",
+   "pubDate": "Mon, 28 Dec 2026 08:38:36 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/zchut_20.mp3",
+   "length": 21101966,
+   "duration": "00:21:58",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/cover.jpg",
+   "episodeType": "full"
   }
  ]
 }
