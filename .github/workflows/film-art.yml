@@ -1,0 +1,38 @@
+name: ציורים לסרט החותם האנושי
+
+# ציורים לסרט המצויר של "החותם האנושי" עם Gemini, החל מפרק 1. ביקש ואישר רם 28.12.2026.
+# רץ כשקובץ ההנחיות film_art/prompts.json משתנה.
+on:
+  push:
+    branches: [main]
+    paths: ["film_art/prompts.json", ".github/workflows/film-art.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: film-art
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: יצירת ציורים
+        run: python film_art/make.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add film_art
+          git diff --cached --quiet || (git commit -m "ציורים לסרט החותם האנושי")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
