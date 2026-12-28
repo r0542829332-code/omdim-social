@@ -7,11 +7,8 @@ on:
     inputs:
       script:
         description: "מספר התסריט, למשל 01"
-        required: true
+        required: false
         default: "01"
-  # ריצה חד-פעמית: 28.12 10:02 שעון ישראל, מיד אחרי חידוש המכסה היומית (תיקון סרטון 1)
-  schedule:
-    - cron: "2 8 28 12 *"
 
 permissions:
   contents: write
