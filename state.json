@@ -137,7 +137,8 @@
   "2e87abff-c23e-5ca9-b9bc-eff4a97c1d71",
   "81451cc0-5012-5cee-aaa8-074fb4deb18b",
   "5f52a165-28e6-5080-a902-78b725000341",
-  "bed8c926-e5e3-535c-9c8b-e2f0e7a9d2d8"
+  "bed8c926-e5e3-535c-9c8b-e2f0e7a9d2d8",
+  "d14462c2-15dd-5a5e-8fc5-7002f82c3e2d"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -186,7 +187,8 @@
   "7bc99ac7-e81f-50e5-ab4f-d8ebb23f8ef1",
   "9c36c5aa-129f-5e83-8eba-1d7c5236f147",
   "48c10980-2b28-54f9-ba8b-c36ef446d95c",
-  "0acc0f01-b5b7-55f4-b0d4-cd416dd4e0d0"
+  "0acc0f01-b5b7-55f4-b0d4-cd416dd4e0d0",
+  "49dc5464-c960-54d7-8e85-a74e85b1f511"
  ],
  "content_facebook": [
   0,
@@ -224,7 +226,7 @@
   48,
   49
  ],
- "last_post_date": "2026-12-27",
+ "last_post_date": "2026-12-28",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -673,10 +675,17 @@
      "telegram"
     ],
     "bad": []
+   },
+   "creation_youtube": {
+    "title": "היום שבו כולם יצאו לפנסיה – היכרות: על מה הספר ולמי הוא מתאים",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-27",
+ "tiktok_sent": "2026-12-28",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע"
  ],
