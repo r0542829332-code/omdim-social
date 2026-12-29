@@ -177,6 +177,7 @@ def run():
         time.sleep(0.5)  # קצב רגוע, הרבה מתחת למגבלות של טלגרם
 
     livriut.send_daily(data, tg)  # פעם ביום, מ-08:00 שעון ישראל
+    livriut.announce(tg)  # פוסט הזמנה חד-פעמי לערוץ, רק אם רם אישר ונקבעה שעה
 
     data["stats"] = {"active": len(people), "joined_total": data.get("stats", {}).get("joined_total", 0) + joined}
     save(data)

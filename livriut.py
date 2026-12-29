@@ -109,6 +109,27 @@ def handle(data, tg, chat_id, text):
     return False
 
 
+CHANNEL = "@omdim_al_haraglayim"  # ערוץ הטלגרם של רם (הבוט מנהל בו עם הרשאת פרסום)
+
+
+def announce(tg):
+    """פוסט הזמנה חד-פעמי לערוץ הטלגרם של רם, רק אחרי אישור שלו (ביקש 29.12.2026).
+    בקובץ ההגדרות: "announce": {"at": "YYYY-MM-DDTHH:MM", "text": "...", "approved": "..."}.
+    נשלח פעם אחת בלבד, בהרצה הראשונה אחרי השעה שנקבעה; אחרי השליחה נשמר "done" עם מספר ההודעה."""
+    s = settings()
+    a = s.get("announce")
+    if not a or a.get("done") or now_il().strftime("%Y-%m-%dT%H:%M") < a["at"]:
+        return
+    r = tg("sendMessage", chat_id=CHANNEL, text=a["text"])
+    if r.get("ok"):
+        a["done"] = now_il().isoformat(timespec="minutes")
+        a["message_id"] = r["result"]["message_id"]
+        SETTINGS.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{NAME}: פוסט ההזמנה פורסם בערוץ, הודעה מספר", a["message_id"])
+    else:
+        print(f"{NAME}: פרסום פוסט ההזמנה נכשל, ננסה שוב בהרצה הבאה:", str(r)[:200])
+
+
 def message(content):
     return (f"🌿 <b>{NAME}</b> – התוכן של היום\n\n{html.escape(content, quote=False)}\n\n"
             f"<i>התוכן אינו מחליף ייעוץ רפואי.</i>\n"
