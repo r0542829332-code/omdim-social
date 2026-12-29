@@ -36,10 +36,12 @@ jobs:
         working-directory: ai-channel
         run: python ../zchut/audio/tts_section.py scripts/${{ inputs.script || '01' }}.txt
       - name: בדיקה שהתחלה בעברית
-        run: python ai-channel/check_lang.py ai-channel/audio/${{ inputs.script || '01' }}.mp3
+        id: lang
+        continue-on-error: true
+        run: python ai-channel/check_lang.py ai-channel/audio/${{ inputs.script || '01' }}.mp3 | tee ai-channel/audio/${{ inputs.script || '01' }}-check.txt; exit ${PIPESTATUS[0]}
       - name: שמירה בענף טיוטות (לא באתר ולא בפיד)
         run: |
-          mkdir -p /tmp/out && cp ai-channel/audio/*.mp3 /tmp/out/ && cp ai-channel/issues.log /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp ai-channel/audio/*.mp3 ai-channel/audio/*.txt /tmp/out/ 2>/dev/null; echo "${{ steps.lang.outcome }}" > /tmp/out/${{ inputs.script || '01' }}-result.txt && cp ai-channel/issues.log /tmp/out/ 2>/dev/null || true
           git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
           git fetch -q origin ai-channel-drafts && git checkout -q ai-channel-drafts || git checkout -q --orphan ai-channel-drafts
           git rm -rq --cached . >/dev/null 2>&1 || true
