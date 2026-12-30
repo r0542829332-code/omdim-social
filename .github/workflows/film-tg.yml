@@ -1,0 +1,36 @@
+name: פוסט טלגרם על הסרט המצויר
+
+# פוסט אחד בערוץ הטלגרם על פרק 1 המצויר ביוטיוב. אישר רם 30.12.2026.
+on:
+  push:
+    branches: [main]
+    paths: ["film_yt/tg_go.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: film-yt
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: פרסום
+        run: python film_yt/telegram.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add film_yt
+          git diff --cached --quiet || (git commit -m "פוסט טלגרם על הסרט המצויר")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
