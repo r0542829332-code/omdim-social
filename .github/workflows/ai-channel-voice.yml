@@ -24,7 +24,7 @@ jobs:
     env:
       GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
       TTS_MAX_CALLS: "4"
-      ALBUM: "זוג ידיים חדש"
+      ALBUM: "כותבים בקלות"
       TTS_STYLE: ""  # בלי הוראה בכלל: הוראה באנגלית או בעברית הוקראה בעצמה (27.12.2026)
     steps:
       - uses: actions/checkout@v5
