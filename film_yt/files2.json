@@ -129,5 +129,97 @@
   ],
   "sha256": "83f532514d45db95d092846ac40be024a2473eda1e82f6693c4792b65e0bec81",
   "thumb": "1iCr-NOUuzViPK8061c3QGNrKwJxH25nJ"
+ },
+ "ch12": {
+  "parts": [
+   "1KSZDmpVazzX57As_3QDH9zrywMcqo_jN",
+   "1ZJ5DrwMadS7R43VRor70Vc7LYo0qYHGd",
+   "1NYubbX38fJ9glAcNaP5MlLwbUrmFdfF8",
+   "1S9RucYBBQr8gwU2t-YXKw-UdQuMTPklt",
+   "1guevN1dFeWXvCg06nVjpYBG4NokN0DCI",
+   "1ia_tKJPIVyQaBCY51wnsxHyns9ZTWFEn",
+   "1ARKTYoYQUsBX6toRGR_3dwKU2fxfkka5"
+  ],
+  "sha256": "705f309cbd7f8b742aa1ccec7fc1d33dd6b0115eca3534dc5a3ed467dea868e9",
+  "thumb": "1pou6pRiT4FaY4wtSph5Oe3hwYuX4qNSB"
+ },
+ "ch13": {
+  "parts": [
+   "1D-cIHln8Pvr86M7SbH_UwwTKfDxJQLui",
+   "1k4QiEKytNJbdruG1e3ZI7xo_3j8_0C9D",
+   "1uC0Z7PLzNKxG_mssem6VUimWNumWS_rA",
+   "1_8mBSVrqBdVA_vCHqHaqtDoRNdds1dF4",
+   "1EeFkNXG3hjEScZkn8G7ErgRFCO5KQaVO",
+   "1eKVOfoXhFy-K9hxUMsokuokksoCu4D5e",
+   "1HAyvKuqk_PxWKb3aPnHh0TcJErEhwICh"
+  ],
+  "sha256": "5f3709b66c9c6042b5c616a8f217d57611b3b048236d5f78803a099b36555f31",
+  "thumb": "1KO0byPujRplcNZu-C-qwAaJxhQouFlr4"
+ },
+ "ch14": {
+  "parts": [
+   "1Z8Lrs3iDH9dd4eMtBfC2pucQDJcRMUF2",
+   "1aXX7cBK7rIVeFkKB_qSSNQHh2_HGlaM3",
+   "1RxXBcnYeBedE2eSpfMfNibIyssxRaLVY",
+   "1clNk8Q1UWVBaxS6gNjQXdyYlaGzbVBU5",
+   "1YlPWi-Z44_tz69kxgFIkPuVtQJ8ebVqw",
+   "1Ggelvn1ANsI_kWEQnn6A3_OJRpMNqyOw",
+   "196SEANIyIySpok81jnoMUP6f5tQ-gxPB"
+  ],
+  "sha256": "59b3dea0ae3f995b55f6c4a6b4028406cfba51002f4e9699d73f46fc6857e78f",
+  "thumb": "1KqOMRi2Bn3fDnKJycVtKG11oZ6hAfnie"
+ },
+ "ch15": {
+  "parts": [
+   "1YEmS52KLdAkBZ231OQJlEx1LYTcBrrE9",
+   "1fe2GOR2V3RXwbapa_cVA6ep82jDHKM-V",
+   "18n9mVdtTdfW4nhZoMUS7fmqfbWph12aI",
+   "1HnCF2-Rfyn79tAwGKn-3armSDxXJEYIR",
+   "1yo2dkwJG8wkqzPsrcLldYmTtAOfv1Vqp",
+   "1dazt4vbu3-ItkQ5UQnWbLJ1FbtK6gc1V",
+   "17Qz8IppMCRgadiBpP96xKLX06xzy93T6"
+  ],
+  "sha256": "46b604287c3d7d1e52213fb9299daf9912d6a332dcf96409360d630733d415e3",
+  "thumb": "1TvgLltW2d1TMm06T1Kp9rMuV10JfkXg1"
+ },
+ "ch16": {
+  "parts": [
+   "1lrrP9FcVOeinwoo8pZQ4RsY9wq9Q_b3a",
+   "1tCQ5VsS9sl6kI4usgs0pD5-TxKxjGRoC",
+   "1CC_Bqc-JkNQTyhMukxXK7Pdy2Itp8z7P",
+   "1krJGsmhT1R8XZKNPNzdQoEupPOeedQX5",
+   "152zDMHYOFWv5imQASwnXuMUXyyi6MBYS",
+   "1Qp-gybj5raZms-pddUzQOWhcx9qIxwEJ",
+   "1tGPN_NKDUiY_PgugVwTZZUtfKwVSfUl6",
+   "1WBYeHFfv_ympG5awe4nVePVF1bH-88M7"
+  ],
+  "sha256": "6033efdea08467b81f21818d4ff6b6a255a633ebe1047785269ccde45b5f7e85",
+  "thumb": "1BxpNzULamIAITjVzO6ZybbLMo8s167pp"
+ },
+ "ch17": {
+  "parts": [
+   "1bVWItrX0VMr6HIhHaEXtLHMCJcM7u_wX",
+   "1EhGMoGUOeLk281eGc2xW3UUotQmIxwTd",
+   "1Rnrs9zk36gVmSvsnlR5tA-vCXejB1PMC",
+   "1xunARCWwTFHvHS8WR70R9772DOOu8dX2",
+   "1zqsVCsUriXo_TPXQTLubUzUi8hny6trD",
+   "1dK6-pNYQbDKXYnw1H7GRxvZagbJSudgi",
+   "1TRn2fTsLFthbRO_jUpOMF-fvwefgLGgc"
+  ],
+  "sha256": "4e6b280f4c4f2e1870adbed0bd26f9f441201e9af533f0abb3173eba98a73bd8",
+  "thumb": "1J6eRSUuWOMPFnSMzksjwtS80Z2KDbxES"
+ },
+ "ch18": {
+  "parts": [
+   "1iDMLE-YGHvwDRZTG40A78RfZ4PJJLXyW",
+   "1DB1T7pOnxzueeZG5oJARlBNaEMJelXqx",
+   "1Ha3X4YAsVS2-kSBzHfFf55pmJ9vxwX6W",
+   "156jPo9m2y5lYgomSMFPhyy8Axi99-4Rj",
+   "1k2CN6Kz_XHh58HkurQ1qTtxR5nCABfA4",
+   "1xdsyxmJl5JVyLM87D2yuJrheffQJgVJx",
+   "1QsggIFcDWR-iGX94jSOOLBvEjOMdPwbi"
+  ],
+  "sha256": "9d45114a260b8613baba5313f6576649df59c219545e268e1dc5f54b981b944a",
+  "thumb": "11dflrbjZ8Y0RLoZNPFNsYaXEw_zCByLp"
  }
 }
