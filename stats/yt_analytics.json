@@ -1,21 +1,21 @@
 {
- "from": "2026-12-01",
- "to": "2026-12-29",
- "views": 2875,
- "minutes": 644,
+ "from": "2026-12-02",
+ "to": "2026-12-30",
+ "views": 2834,
+ "minutes": 658,
  "subs_gained": 10,
  "avg_view_seconds": 38,
  "top_videos": [
   {
    "title": "מה קורה בשנייה שבה משחררים בינה מלאכותית? | החותם האנושי, ספר שמע",
    "url": "https://youtu.be/IMlJPKXLHR4",
-   "views": 267,
+   "views": 268,
    "minutes": 23
   },
   {
    "title": "אמיר בנאי זכה במקום הראשון בפסטיגל | החדשה הטובה של היום #Shorts",
    "url": "https://youtu.be/eg-KkdZJcBE",
-   "views": 140,
+   "views": 141,
    "minutes": 5
   },
   {
@@ -40,31 +40,31 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1976
+   "views": 1886
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 438
+   "views": 474
   },
   {
    "source": "YT_SEARCH",
-   "views": 262
+   "views": 266
   },
   {
    "source": "SUBSCRIBER",
-   "views": 66
+   "views": 67
   },
   {
    "source": "YT_CHANNEL",
-   "views": 62
+   "views": 63
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 26
+   "views": 27
   },
   {
    "source": "PLAYLIST",
-   "views": 19
+   "views": 21
   },
   {
    "source": "YT_OTHER_PAGE",
@@ -72,7 +72,7 @@
   },
   {
    "source": "EXT_URL",
-   "views": 7
+   "views": 9
   },
   {
    "source": "NOTIFICATION",
