@@ -1,0 +1,42 @@
+name: העלאת פרקים 2-11 המצוירים ליוטיוב
+
+# מעלה ליוטיוב את פרקים 2 עד 11 של "החותם האנושי", כל אחד מתוזמן ל-20:30 ביום אחר, ומאגד בפלייליסט. אישר רם 30.12.2026.
+# רץ פעם ביום אחרי איפוס מכסת יוטיוב (חצות שעון קליפורניה), עד 5 העלאות בכל פעם. כשהכול עלה, הסקריפט יוצא מיד.
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  push:
+    branches: [main]
+    paths: ["film_yt/go2.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: film-yt
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: העלאה
+        run: python film_yt/upload2.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add film_yt
+          git diff --cached --quiet || (git commit -m "העלאת פרקים מצוירים ליוטיוב")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
