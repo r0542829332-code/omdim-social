@@ -3,7 +3,7 @@ name: פרשת השבוע – תוכן יומי (Gemini כותב)
 # רם ביקש 29.12.2026: כל יום חלק אחד מהפרשה. 30.12: Gemini כותב, קלוד בודק ושומר ב-Drive למיוז.
 # עדיין לא מופעל אוטומטית: להפעלה מוסיפים ל-sched.py:
 #   ראשון–שישי 07:00 שעון ישראל, ובמוצאי שבת 19:00 (החלק השביעי).
-# הקובץ רק כותב לתיקייה parasha/out. שום דבר לא מתפרסם מכאן.
+# הקובץ רק כותב לתיקייה parasha/daily. שום דבר לא מתפרסם מכאן.
 on:
   workflow_dispatch:
     inputs:
@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "social-bot"
           git config user.email "social-bot@users.noreply.github.com"
-          git add parasha/out 2>/dev/null || true
+          git add parasha/daily 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "פרשת השבוע – תוכן יומי"
             for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done

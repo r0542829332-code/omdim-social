@@ -6,7 +6,7 @@
 2) ספריא: נוסח הפסוקים בעברית, כדי ש-Gemini יצטט רק מה שכתוב.
 3) Gemini: כותרת, פוסט לפייסבוק, נוסח ל-Threads (עד 500 תווים), נוסח לאינסטגרם, תסריט לפרק שמע ותיאור פרק.
 4) בדיקות: אורך Threads, קישור לחנות בבוקפוד, עברית בלבד, כל השדות קיימים.
-5) שמירה ב-parasha/out/: קובץ JSON וקובץ בקשת פרסום מוכן ל-Muse. קלוד קורא, בודק ושומר ב-Drive.
+5) שמירה ב-parasha/daily/: קובץ JSON וקובץ בקשת פרסום מוכן ל-Muse. קלוד קורא, בודק ושומר ב-Drive.
 שום דבר לא מתפרסם מכאן.
 
 שימוש:  python parasha/parasha_daily.py [--date YYYY-MM-DD] [--aliyah N]
@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import polite  # פניות מנומסות – ראו polite.py
 
-OUT = ROOT / "parasha" / "out"
+OUT = ROOT / "parasha" / "daily"  # לא out: התיקייה הזאת מוחרגת ב-.gitignore
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 STORE = "https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94"
