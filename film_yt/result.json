@@ -19,5 +19,9 @@
  "s4": {
   "id": "sLYuN19FSv0",
   "publishAt": "2027-01-03T18:30:00Z"
+ },
+ "telegram": {
+  "ok": true,
+  "message_id": 48
  }
 }
