@@ -5,7 +5,8 @@
 import base64, json, os, re, subprocess, sys, time, urllib.request, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import polite
 mp3 = sys.argv[1]
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-t", "25", "/tmp/head.mp3"], check=True)
+start = sys.argv[2] if len(sys.argv) > 2 else "0"  # 30.12.2026: אפשר לבדוק גם קטעים מאמצע הקובץ
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", start, "-i", mp3, "-t", "25", "/tmp/head.mp3"], check=True)
 audio = base64.b64encode(open("/tmp/head.mp3", "rb").read()).decode()
 PROMPTS = ["Transcribe this recording word for word, in the language it is actually spoken. Do not translate. If it is Hebrew write Hebrew letters, if it is English write English letters.",
            "תמלל את ההקלטה מילה במילה, בשפה שבה היא נאמרת: עברית באותיות עבריות, וכל מילה שנאמרת באנגלית - באותיות לועזיות, בלי לתרגם."]
@@ -22,7 +23,7 @@ for p in PROMPTS:
     if txt.strip():
         break
     print("תשובה ריקה:", json.dumps(d, ensure_ascii=False)[:800]); time.sleep(10)
-print("תמלול 25 השניות הראשונות:\n" + txt)
+print(f"תמלול 25 שניות מ-{start}:\n" + txt)
 he, en = len(re.findall(r"[א-ת]", txt)), len(re.findall(r"[A-Za-z]", txt))
 print(f"אותיות עבריות {he}, לועזיות {en}")
 if not txt.strip():

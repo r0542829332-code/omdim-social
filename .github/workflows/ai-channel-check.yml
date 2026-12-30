@@ -1,0 +1,43 @@
+name: ערוץ זוג ידיים חדש – בדיקת שפה לכל הקריינות
+
+# הפעלה ידנית בלבד (30.12.2026). בודק בחלונות של 25 שניות לאורך כל הקובץ שהקריינות בעברית. משתמש רק במודל התמלול, לא במכסת הקול.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "מספר התסריט, למשל 01"
+        required: false
+        default: "01"
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done
+      - name: בדיקה לאורך כל הקובץ
+        run: |
+          S=${{ inputs.script || '01' }}
+          git fetch -q origin ai-channel-drafts
+          git show origin/ai-channel-drafts:voice/$S.mp3 > /tmp/v.mp3
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/v.mp3)
+          : > /tmp/full-check.txt; fail=0
+          for t in $(python3 -c "import sys;d=float('$D');print(' '.join(str(int(x)) for x in range(0,int(d),25)))"); do
+            python ai-channel/check_lang.py /tmp/v.mp3 $t >> /tmp/full-check.txt 2>&1 || fail=1
+            echo "---" >> /tmp/full-check.txt; sleep 8
+          done
+          echo "תוצאה: $([ $fail = 0 ] && echo עברית בכל הקובץ || echo יש קטע שצריך לבדוק)" >> /tmp/full-check.txt
+          cat /tmp/full-check.txt
+          git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
+          git checkout -q -B ai-channel-drafts origin/ai-channel-drafts
+          cp /tmp/full-check.txt voice/$S-full-check.txt && git add voice/$S-full-check.txt
+          git commit -q -m "בדיקת שפה לכל קריינות $S" && git push -q origin ai-channel-drafts
