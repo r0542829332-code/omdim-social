@@ -19,7 +19,6 @@ JOBS = [
     ("goodnews.yml", "10:02", None, 6),         # ראשונה אחרי איפוס המכסה היומית של Gemini (10:00), לפני הכתיבה וההקראה שמסיימות אותה
     ("goodnews.yml#2", "13:47", None, 4),       # ניסיון שני: משלים רק מה שלא עלה בבוקר; אם הכול עלה – לא עושה כלום
     ("zchut.yml", "10:12", None, 12),           # כתיבה, אחרי החדשה הטובה
-    ("ai-channel-voice.yml", "10:06", None, 3),  # חד-פעמי 31.12.2026: קריינות אחרי תיקוני דקדוק בסרטון 1 של "זוג ידיים חדש" (ראו on_day)
     ("audio-rotation.yml", "10:20", None, 8),  # הקראה מעגלית: ספר 1, ספר 2, ספר 3... (ביקש רם 8.12.2026)
     ("release-queue.yml", "10:37", None, 8),   # פרק אחד ביום מהתור (החותם האנושי, 16.12.2026)
     ("transcribe.yml", "12:07", None, 8),     # תמלול יומי אחרי ההקראה (workflow_run לא נדלק כשהפיד מופעל אוטומטית)
@@ -39,8 +38,6 @@ JOBS = [
 
 def on_day(wf, days, now):
     """האם הפעולה רצה היום. בשבוע ההשקה (plan.LAUNCH) כרטיס היצירה רץ בכל יום."""
-    if wf == "ai-channel-voice.yml":  # רץ רק ביום אחד, כדי לא לגזול מכסת קול מספרי השמע
-        return now.date().isoformat() == "2026-12-31"
     if wf == "content.yml" and (plan.launch_day() or plan.pinned_today()):  # גם ביום עם פוסט שנקבע לתאריך (27.12.2026)
         return True
     return days is None or now.weekday() in days
