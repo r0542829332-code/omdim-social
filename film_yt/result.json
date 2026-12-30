@@ -1,0 +1,23 @@
+{
+ "ch01": {
+  "id": "NhVhuFoLS4k",
+  "publishAt": null,
+  "thumb": "ok"
+ },
+ "s1": {
+  "id": "k9xh41CtD-0",
+  "publishAt": "2026-12-31T18:30:00Z"
+ },
+ "s2": {
+  "id": "f-7CNvutNfQ",
+  "publishAt": "2027-01-01T18:30:00Z"
+ },
+ "s3": {
+  "id": "BGx0rQwRvho",
+  "publishAt": "2027-01-02T18:30:00Z"
+ },
+ "s4": {
+  "id": "sLYuN19FSv0",
+  "publishAt": "2027-01-03T18:30:00Z"
+ }
+}
