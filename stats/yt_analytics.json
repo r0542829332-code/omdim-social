@@ -1,9 +1,9 @@
 {
- "from": "2026-12-02",
- "to": "2026-12-30",
- "views": 2834,
- "minutes": 658,
- "subs_gained": 10,
+ "from": "2026-12-03",
+ "to": "2026-12-31",
+ "views": 2823,
+ "minutes": 667,
+ "subs_gained": 11,
  "avg_view_seconds": 38,
  "top_videos": [
   {
@@ -15,7 +15,7 @@
   {
    "title": "אמיר בנאי זכה במקום הראשון בפסטיגל | החדשה הטובה של היום #Shorts",
    "url": "https://youtu.be/eg-KkdZJcBE",
-   "views": 141,
+   "views": 142,
    "minutes": 5
   },
   {
@@ -40,19 +40,19 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1886
+   "views": 1827
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 474
+   "views": 501
   },
   {
    "source": "YT_SEARCH",
-   "views": 266
+   "views": 284
   },
   {
    "source": "SUBSCRIBER",
-   "views": 67
+   "views": 69
   },
   {
    "source": "YT_CHANNEL",
@@ -60,11 +60,11 @@
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 27
+   "views": 29
   },
   {
    "source": "PLAYLIST",
-   "views": 21
+   "views": 22
   },
   {
    "source": "YT_OTHER_PAGE",
