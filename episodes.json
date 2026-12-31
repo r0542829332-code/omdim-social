@@ -2645,6 +2645,20 @@
    "duration": "00:22:26",
    "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/chotam_cover.jpg",
    "episodeType": "full"
+  },
+  {
+   "guid": "ee1819aa-6c55-5330-988f-7a4dbe6db28e",
+   "title": "רפואה בבית האדם – פרק 16: ראייה, הליכה, רגליים, גב ובטן",
+   "description": "<p>פרק 16: ראייה, הליכה, רגליים, גב ובטן – מתוך ספר השמע \"רפואה בבית האדם: המדריך המשולב לריפוי הבית והגוף בעזרת צ'יגונג וחמשת היסודות\" מאת רם שמריהו מנשה. איך מצב הבית משפיע על הבריאות, ומה אפשר לתקן בבית ובגוף.</p><p>הספר המודפס: <a href=\"https://bookpod.co.il/author/%D7%A8%D7%9D-%D7%A9%D7%9E%D7%A8%D7%99%D7%94%D7%95-%D7%9E%D7%A0%D7%A9%D7%94\">bookpod.co.il</a> · פרקים לדוגמה במתנה: <a href=\"https://r0542829332-code.github.io/omdim-social/refua/\">להורדה</a></p><p>⭐ אם הקטע עזר לכם, אשמח לדירוג בספוטיפיי או באפל פודקאסטס.</p><p>המידע נועד להעשרה בלבד ואינו מחליף ייעוץ רפואי. לפני תרגול גופני, ובכל בעיה רפואית, יש להתייעץ עם רופא.</p>",
+   "season": 4,
+   "episode": 17,
+   "book": "refua",
+   "pubDate": "Thu, 31 Dec 2026 08:28:58 GMT",
+   "audio": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_17.mp3",
+   "length": 6192944,
+   "duration": "00:06:26",
+   "image": "https://github.com/r0542829332-code/omdim-social/releases/download/audio/refua_cover.jpg",
+   "episodeType": "full"
   }
  ]
 }
