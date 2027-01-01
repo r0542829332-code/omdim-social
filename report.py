@@ -111,7 +111,9 @@ def main():
         summary, v28, v28_prev = ["<b>📊 סקירת הנכסים</b>", "• לא הצלחתי לחשב את 28 הימים היום"], views28, None
     if yt_new is not None:
         summary.append(f"• צפיות חדשות ביוטיוב מאתמול: {yt_new:+,.0f}")
-    goal = f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון: {views:,.0f} חשיפות ב-28 יום (פייסבוק + אינסטגרם + יוטיוב)"
+    if v28:
+        views = v28  # כל המקורות שאישר רם 1.1.2027 (window28.GOAL_KEYS)
+    goal = f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון: {views:,.0f} חשיפות בחודש (יוטיוב, פייסבוק, אינסטגרם, Threads, הורדות פודקאסט ופינטרסט)"
     if v28_prev:
         goal += f" | 28 הימים שלפני כן: {v28_prev:,.0f} ({growth(v28, v28_prev)})"
     out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>", goal, ""]
@@ -171,6 +173,16 @@ def main():
                 th_followers = j["data"][0]["total_value"]["value"]
             except (TypeError, KeyError, IndexError):
                 print("ת'רדס: אין הרשאה לקרוא עוקבים")
+        th_views = None  # צפיות ב-28 יום – קריאה בלבד, בלי פרסום (אישר רם 1.1.2027)
+        if th:
+            import time as _t
+            until = int(_t.time()); since = until - 28 * 86400
+            j = get(f"https://graph.threads.net/v1.0/me/threads_insights?metric=views&since={since}&until={until}&access_token=" + urllib.parse.quote(th))
+            try:
+                m = j["data"][0]
+                th_views = m["total_value"]["value"] if "total_value" in m else sum(x.get("value", 0) for x in m.get("values", []))
+            except (TypeError, KeyError, IndexError):
+                print("ת'רדס: אין הרשאה לקרוא צפיות")
         xn, hl = {}, {}
         try:
             import extra_stats
@@ -178,7 +190,7 @@ def main():
         except Exception as e:
             print("תוספות:", e)
         dashboard.write(
-            extra={**xn, "tg_members": tg_count, "th_followers": th_followers,
+            extra={**xn, "tg_members": tg_count, "th_followers": th_followers, "th_views_28d": th_views,
                    "bsky_followers": (bsky or {}).get("followersCount"),
                    "bsky_posts": (bsky or {}).get("postsCount"), **blogs},
             status={"audio_done": done, "audio_waiting": waiting,

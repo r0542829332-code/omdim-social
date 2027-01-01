@@ -22,7 +22,14 @@ FLOW = [
     ("חשיפה באינסטגרם (אנשים)", "ig_reach_28d", "ig_reach_prev28"),
     ("הורדות הפודקאסט (אפל, אמזון ועוד; 30 יום)", "podcast_downloads_30d", None),
     ("מבקרים באתר ובבלוגים", "site_visitors_28d", "site_visitors_prev28"),
+    ("צפיות ב-Threads", "th_views_28d", None),                      # נקרא מ-1.1.2027 (אישר רם)
+    ("צפיות בפינטרסט (חודשי, נקרא פעם בשבוע)", "pinterest_monthly_views", None),
 ]
+# מה נספר ביעד המיליון (אישר רם 1.1.2027): חשיפות 28 יום ביוטיוב, פייסבוק, אינסטגרם ו-Threads,
+# הורדות הפודקאסט ב-30 יום וצפיות חודשיות בפינטרסט. טלגרם לא נכלל: טלגרם מוסר רק צפיות לכל פוסט, לא סך חודשי.
+GOAL_KEYS = ("yt_views_28d", "fb_post_impressions_28d", "ig_views_28d", "th_views_28d", "podcast_downloads_30d", "pinterest_monthly_views")
+GOAL_BASE = ("yt_views_28d", "fb_post_impressions_28d", "ig_views_28d")  # יום נספר רק כשיש לפחות את שלושת אלה
+SLACK = {"pinterest_monthly_views": 7}
 # (שם, מפתח מצטבר) – נספר רק מה שנוסף בתקופה
 GROW = [
     ("מנויים חדשים ביוטיוב (נטו)", "yt_subscribers"),
@@ -107,10 +114,11 @@ def rows(ref=None):
     d28, d56 = datetime.timedelta(days=28), datetime.timedelta(days=56)
     out = []
     for name, k, kp in FLOW:
-        now = _val(data, k, ref, 2)
+        sl = SLACK.get(k, 2)
+        now = _val(data, k, ref, sl)
         prev = _val(data, kp, ref, 2) if kp else None
         if prev is None:  # הערך המתגלגל שנרשם לפני 28 יום = בדיוק 28 הימים הקודמים
-            prev = _val(data, k, ref - d28, 2)
+            prev = _val(data, k, ref - d28, sl)
         if k in MEASURE_START and ref - datetime.timedelta(days=58) < MEASURE_START[k]:
             prev = None
         out.append({"group": "תנועה", "name": name, "now": now, "prev": prev})
@@ -191,14 +199,33 @@ def lines(html=True, with_missing=True):
     return out
 
 
+def goal_on(data, day):
+    """סך החשיפות ליעד המיליון ביום מסוים, או None אם חסר אחד ממקורות הבסיס."""
+    if any(_val(data, k, day, 0) is None for k in GOAL_BASE):
+        return None
+    return sum(_val(data, k, day, SLACK.get(k, 2)) or 0 for k in GOAL_KEYS)
+
+
+def goal_daily(days=120):
+    """[[תאריך, סך חשיפות]] לכל יום שיש בו נתוני בסיס – לגרף היומי בלוח המחוונים."""
+    data = load()
+    out = []
+    for d in sorted(data)[-days:]:
+        v = goal_on(data, datetime.date.fromisoformat(d))
+        if v is not None:
+            out.append([d, v])
+    return out
+
+
 def total_views():
-    """חשיפות 28 יום ליעד המיליון – פייסבוק + אינסטגרם + יוטיוב, כמו שאישר רם 1.1.2027. מחזיר (עכשיו, 28 הקודמים)."""
-    _, rs = rows()
-    keys = {"צפיות ביוטיוב", "צפיות בפייסבוק", "צפיות באינסטגרם"}
-    now = sum(r["now"] or 0 for r in rs if r["name"] in keys)
-    prevs = [r["prev"] for r in rs if r["name"] in keys]
-    prev = None if any(p is None for p in prevs) else sum(prevs)
-    return now, prev
+    """חשיפות ליעד המיליון לפי GOAL_KEYS (אישר רם 1.1.2027). מחזיר (עכשיו, 28 הקודמים)."""
+    data = load()
+    pts = goal_daily()
+    if not pts:
+        return 0, None
+    ref = datetime.date.fromisoformat(pts[-1][0])
+    before = goal_on(data, ref - datetime.timedelta(days=28))
+    return pts[-1][1], before
 
 
 if __name__ == "__main__":
