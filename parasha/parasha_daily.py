@@ -201,7 +201,8 @@ def main():
         f"נוסח ל-Threads (עד 500 תווים; כאן {len(th)}):", "", th, "",
         "נוסח לאינסטגרם (רק עם תמונה):", "", ig, "",
         "תמונה: אין עדיין."])
-    (OUT / f"{stem}_muse.txt").write_text(muse, encoding="utf-8")
+    if n != 7:  # החלק השביעי: רק ספוטיפיי, יוטיוב וטלגרם במוצאי שבת, בלי Muse (רם, 31.12.2026)
+        (OUT / f"{stem}_muse.txt").write_text(muse, encoding="utf-8")
     (OUT / f"{stem}_script.txt").write_text(record["script"] + "\n\n---\nתיאור הפרק:\n" + desc, encoding="utf-8")
     print("נשמר:", stem, "| Threads:", len(th), "תווים | בעיות:", issues or "אין")
     if issues:
