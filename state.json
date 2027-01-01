@@ -764,6 +764,13 @@
      "youtube"
     ],
     "bad": []
+   },
+   "creation": {
+    "title": "החלטה אחת לשנה החדשה",
+    "ok": [
+     "telegram"
+    ],
+    "bad": []
    }
   }
  },
@@ -773,8 +780,8 @@
   "פרק 2: כל מה שסל השיקום נותן"
  ],
  "content_day": {
-  "date": "2026-12-31",
-  "id": 58,
+  "date": "2027-01-01",
+  "id": 46,
   "done": [
    "telegram"
   ]
@@ -785,7 +792,8 @@
   "refua",
   "meser",
   "hamelech",
-  "math-health"
+  "math-health",
+  "challenge"
  ],
  "content_telegram": [
   8,
@@ -796,7 +804,8 @@
   55,
   56,
   57,
-  58
+  58,
+  46
  ],
  "clips_last_date": "2026-12-19",
  "clips": {
