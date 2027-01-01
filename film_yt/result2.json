@@ -6,7 +6,12 @@
   "GxifxOLE-6I",
   "hSAN76SUCXM",
   "RAia70mIt-A",
-  "9EhjSmD_YFM"
+  "9EhjSmD_YFM",
+  "QimDv_R9PeY",
+  "t5fBOkFkQQE",
+  "_Hzr9EuaL_s",
+  "J8eECqih5aI",
+  "bWUJwiJxMlg"
  ],
  "ch02": {
   "id": "DXGiMWYWwO0",
@@ -31,6 +36,31 @@
  "ch06": {
   "id": "9EhjSmD_YFM",
   "publishAt": "2027-01-04T18:30:00Z",
+  "thumb": "ok"
+ },
+ "ch07": {
+  "id": "QimDv_R9PeY",
+  "publishAt": "2027-01-05T18:30:00Z",
+  "thumb": "ok"
+ },
+ "ch08": {
+  "id": "t5fBOkFkQQE",
+  "publishAt": "2027-01-06T18:30:00Z",
+  "thumb": "ok"
+ },
+ "ch09": {
+  "id": "_Hzr9EuaL_s",
+  "publishAt": "2027-01-07T18:30:00Z",
+  "thumb": "ok"
+ },
+ "ch10": {
+  "id": "J8eECqih5aI",
+  "publishAt": "2027-01-08T18:30:00Z",
+  "thumb": "ok"
+ },
+ "ch11": {
+  "id": "bWUJwiJxMlg",
+  "publishAt": "2027-01-09T18:30:00Z",
   "thumb": "ok"
  }
 }
