@@ -28,6 +28,7 @@ JOBS = [
     ("bluesky.yml", "18:03", None, 5),           # ציטוט אחד ביום
     ("content.yml", "18:17", plan.CARD_DAYS, 5),  # כרטיס יצירה
     ("post.yml", "18:37", None, 5),             # קטע מספר שמע (בימי כרטיס – רק ליוטיוב)
+    ("book-shorts.yml", "19:27", None, 5),       # שורט ליוטיוב מפוסט הספר של היום, רק ביום עם פוסט שנקבע לתאריך (ביקש רם 1.1.2027)
     ("weekly-qa.yml", "19:07", (plan.QA_DAY,), 4),  # רביעי: היצירה של טלגרם ו-Threads
     ("forever.yml", "20:00", None, 3),         # פוסט פוראוור לטלגרם, 27.12.2026–2.1.2027 (ביקש רם 26.12.2026)
     ("yt-improve.yml", "20:47", None, 3),       # אחרי ההעלאות של היום, כדי לא לגזול מכסה
@@ -41,6 +42,8 @@ def on_day(wf, days, now):
     """האם הפעולה רצה היום. בשבוע ההשקה (plan.LAUNCH) כרטיס היצירה רץ בכל יום."""
     if wf == "ai-channel-voice.yml":  # רץ רק ביום אחד, כדי לא לגזול מכסת קול מספרי השמע
         return now.date().isoformat() == "2026-12-31"
+    if wf == "book-shorts.yml":
+        return plan.pinned_today() and now.weekday() != 5
     if wf == "content.yml" and (plan.launch_day() or plan.pinned_today()):  # גם ביום עם פוסט שנקבע לתאריך (27.12.2026)
         return True
     return days is None or now.weekday() in days
