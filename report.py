@@ -65,7 +65,7 @@ def main():
             return float(last.get(k) or 0)
         except ValueError:
             return 0.0
-    views = num("fb_post_impressions_28d") + num("ig_views_28d") + num("yt_views_total")
+    views = num("fb_post_impressions_28d") + num("ig_views_28d") + num("yt_views_28d")  # חשיפות 28 יום בלבד; קודם נספרו כל הצפיות ביוטיוב מאז ומעולם (תוקן 1.1.2027, אישר רם)
 
     # מספרים מטלגרם ובלוסקיי (לא נשמרים ב-history.csv, נשמרים ב-state.json להשוואה)
     tg_count = None
@@ -113,7 +113,7 @@ def main():
         summary.append(f"• צפיות חדשות ביוטיוב מאתמול: {yt_new:+,.0f}")
     summary.append(f"• תוכן שפורסם: {n(last, 'feed_episodes'):.0f} פרקים בפיד, {n(last, 'yt_videos'):.0f} סרטונים ביוטיוב, {n(last, 'ig_posts'):.0f} פוסטים באינסטגרם")
     out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>",
-           f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון (צפיות 28 יום + יוטיוב)", ""]
+           f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון (חשיפות 28 יום: פייסבוק + אינסטגרם + יוטיוב)", ""]
     if last.get("date") != today.isoformat():
         out.append(f"(הנתונים מ-{last.get('date', '?')})")
     out += summary + [""]

@@ -82,12 +82,20 @@ def write(extra=None, status=None):
         series[key] = [p for p in pts if p[1] is not None]
 
     last = rows[-1] if rows else {}
-    goal_views = sum(_num(last.get(k)) or 0 for k in ("fb_post_impressions_28d", "ig_views_28d", "yt_views_total"))
+    goal_keys = ("fb_post_impressions_28d", "ig_views_28d", "yt_views_28d")  # חשיפות 28 יום בלבד (תוקן 1.1.2027, אישר רם)
+    goal_views = sum(_num(last.get(k)) or 0 for k in goal_keys)
+    goal_daily = []  # התקדמות יומית לעבר המיליון, לגרף היומי בלוח (ביקש רם 30.12.2026)
+    for r in rows:
+        vals = [_num(r.get(k)) for k in goal_keys]
+        if vals[2] is not None and vals[0] is not None and vals[1] is not None:
+            goal_daily.append([r["date"], sum(vals)])
     data = {
         "updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "data_date": last.get("date", ""),
         "goal": {"name": "יעד המיליון", "value": goal_views, "target": 1_000_000,
-                 "note": "צפיות 28 יום בפייסבוק ובאינסטגרם + כל הצפיות ביוטיוב"},
+                 "note": "חשיפות ב-28 הימים האחרונים: פייסבוק + אינסטגרם + יוטיוב",
+                 "daily": goal_daily,
+                 "milestones": [["סוף מרץ 2027", "2027-03-31", 100_000], ["סוף יוני 2027", "2027-06-30", 300_000], ["סוף דצמבר 2027", "2027-12-31", 1_000_000]]},
         "metrics": [{"name": n, "key": k, "group": g} for n, k, g in METRICS],
         "series": series,
         "status": status if status is not None else old.get("status", {}),

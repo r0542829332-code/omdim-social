@@ -54,6 +54,8 @@
   .bars{display:flex;align-items:flex-end;gap:3px;height:120px;direction:ltr;margin-top:6px}
   .bars div{flex:1;background:linear-gradient(#3fd0c9,#2a8f8a);border-radius:3px 3px 0 0;min-height:2px;position:relative}
   .bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000c;padding:2px 6px;border-radius:6px;font-size:11px;white-space:nowrap;direction:rtl}
+  .dchart{width:100%;height:220px;display:block;direction:ltr}
+  .dchart text{fill:#9fb0cc;font-size:11px}
   footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 16px 30px;line-height:1.7}
   #err{display:none;text-align:center;color:var(--down);padding:30px}
 </style>
@@ -66,6 +68,7 @@
 <main>
   <div id="err">לא הצלחתי לטעון את הנתונים כרגע. נסו לרענן בעוד דקה.</div>
   <section class="goal" id="goal"></section>
+  <section class="box" id="daily" style="margin:0 0 26px"></section>
   <div id="groups"></div>
   <div id="hl"></div>
   <h2>🚦 נורות מצב</h2>
@@ -137,6 +140,34 @@ function valueAt(pts, daysBack){
   return best ? best[1] : null;
 }
 
+function dailyChart(g){
+  const pts=(g.daily||[]).slice(-90);
+  if(pts.length<2) return "";
+  const W=900,H=220,L=54,R=12,T=14,B=28, vs=pts.map(p=>p[1]);
+  const mx=Math.max(...vs)*1.15||1, mn=0;
+  const x=i=>L+(i/(pts.length-1))*(W-L-R), y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+  let grid="";
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4, yy=y(v).toFixed(1);
+    grid+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#2a3d5f"/><text x="${L-6}" y="${(+yy+4)}" text-anchor="end">${fmt(v)}</text>`;}
+  const step=Math.max(1,Math.ceil(pts.length/8));
+  let xl=""; pts.forEach((p,i)=>{ if(i%step===0||i===pts.length-1){ const dt=p[0].split("-").reverse().slice(0,2).join(".");
+    xl+=`<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle">${dt}</text>`;} });
+  const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+  const dots=pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3" fill="#f2b632"><title>${p[0].split("-").reverse().join(".")}: ${fmt(p[1])}</title></circle>`).join("");
+  const last=pts[pts.length-1], first=pts[0];
+  const ms=(g.milestones||[]).find(m=>m[2]>last[1]);
+  const need=ms?Math.max(0,ms[2]-last[1]):0;
+  const days=ms?Math.max(1,Math.round((new Date(ms[1])-new Date(last[0]))/864e5)):0;
+  return `<h3>📈 התקדמות יומית לעבר המיליון (חשיפות 28 יום)</h3>
+    <svg class="dchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="חשיפות 28 יום: ${fmt(first[1])} ב-${first[0]}, ${fmt(last[1])} ב-${last[0]}">
+      ${grid}<polygon points="${x(0)},${y(0)} ${line} ${x(pts.length-1)},${y(0)}" fill="#f2b63222"/>
+      <polyline points="${line}" fill="none" stroke="#f2b632" stroke-width="2.5" stroke-linejoin="round"/>${dots}${xl}
+    </svg>
+    <div class="row"><span>היום</span><b>${fmt(last[1])}</b></div>
+    <div class="row"><span>מאז ${first[0].split("-").reverse().slice(0,2).join(".")}</span><b>${last[1]>=first[1]?"+":""}${fmt(last[1]-first[1])}</b></div>
+    ${ms?`<div class="row"><span>אבן הדרך הבאה: ${fmt(ms[2])} עד ${ms[0]}</span><b>חסרים ${fmt(need)} · עלייה של כ-${fmt(need/days)} בכל יום</b></div>`:""}`;
+}
+
 function render(d){
   const dd=d.data_date ? d.data_date.split("-").reverse().join(".") : "";
   const up=new Date(d.updated);
@@ -150,6 +181,9 @@ function render(d){
      <div class="big">${pct.toFixed(2)}%</div>
      <div>${fmt(g.value)} מתוך ${fmt(g.target)}</div>
      <div class="note">${g.note}</div></div>`;
+
+  const dc=dailyChart(g); const del=document.getElementById("daily");
+  if(dc){ del.innerHTML=dc; } else { del.style.display="none"; }
 
   const groups={};
   for(const m of d.metrics){ (groups[m.group]=groups[m.group]||[]).push(m); }
