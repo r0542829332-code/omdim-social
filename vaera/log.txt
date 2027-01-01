@@ -1,1 +1,2 @@
-ERR align open() got an unexpected keyword argument 'metadata_errors'
+OK align voice1_clean.wav 172 words
+OK align voice2_clean.wav 148 words
