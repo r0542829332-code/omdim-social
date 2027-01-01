@@ -11,7 +11,7 @@ on:
       steps:
         description: "voice,images או images"
         required: false
-        default: "images"
+        default: "align"
 
 permissions:
   contents: write
@@ -26,13 +26,19 @@ jobs:
     timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      STEPS: ${{ inputs.steps || 'images' }}
+      STEPS: ${{ inputs.steps || 'align' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done
+      - name: קריינות קיימת וכלי סנכרון
+        if: contains(env.STEPS, 'align')
+        run: |
+          mkdir -p parasha_video/out
+          git fetch -q origin parasha-video-drafts && for f in voice1_clean.wav voice2_clean.wav; do git show origin/parasha-video-drafts:vaera/$f > parasha_video/out/$f; done
+          pip install -q faster-whisper
       - name: ציורים וקריינות
         run: python parasha_video/make.py
       - name: שמירה בענף טיוטות
@@ -42,5 +48,5 @@ jobs:
           git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
           git fetch -q origin parasha-video-drafts && git checkout -q parasha-video-drafts || git checkout -q --orphan parasha-video-drafts
           git rm -rq --cached . >/dev/null 2>&1 || true
-          mkdir -p vaera && cp /tmp/out/* vaera/ && git add vaera
+          mkdir -p vaera && cp -n /tmp/out/* vaera/ || true; cp /tmp/out/log.txt /tmp/out/words.json vaera/ 2>/dev/null || true; git add vaera
           git commit -q -m "פרשת וארא – ציורים וקריינות לסרטון ניסיון" && git push -q origin parasha-video-drafts

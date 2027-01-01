@@ -58,7 +58,7 @@ def images():
             except Exception as e:
                 log.append(f"ERR {out.name} {m} {err(e, 1800)}")
         if not out.exists() and not chosen:
-            log.append("no image model works - stopping images"); return
+            log.append("no Gemini image model works (free tier limit 0) - stopping images"); return
 
 # ---------- קריינות ----------
 TTS_MODEL, VOICE = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts"), os.environ.get("VOICE", "Charon")
@@ -74,19 +74,40 @@ def tts(text):
             if e.code != 429 or "day" in m.lower(): raise
             time.sleep(40 * (a + 1))
 
+def to_wav(b):
+    """Gemini TTS מחזיר לפעמים WAV שלם (כותרת + נתוני C2PA בסוף). קריאה שלו כ-PCM גולמי יצרה נקישה בהתחלה
+    ורעש חזק בסוף כל קטע (1.1.2027). כאן לוקחים רק את נתוני הקול עצמם."""
+    import io, struct, wave
+    if b[:4] == b"RIFF":
+        i = b.find(b"data"); n = struct.unpack("<I", b[i + 4:i + 8])[0]; f = b.find(b"fmt ")
+        ch, sr, _, _, bits = struct.unpack("<HIIHH", b[f + 10:f + 24]); pcm = b[i + 8:i + 8 + n]
+    else:
+        ch, sr, bits, pcm = 1, 24000, 16, b
+    o = io.BytesIO(); w = wave.open(o, "wb"); w.setnchannels(ch); w.setsampwidth(bits // 8); w.setframerate(sr)
+    w.writeframes(pcm); w.close(); return o.getvalue()
+
 def voice():
     halves = [S["scenes"][:4], S["scenes"][4:]]
     for n, h in enumerate(halves, 1):
         wav = OUT / f"voice{n}.wav"
         if wav.exists(): continue
         text = "\n\n".join(s["text"] for s in h)
-        pcm = tts(text)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-", str(wav)],
-                       input=pcm, check=True)
+        wav.write_bytes(to_wav(tts(text)))
         log.append(f"OK {wav.name} {TTS_MODEL} {VOICE}")
 
+def align():
+    """זמני מילים מהקריינות (faster-whisper) לסנכרון מדויק של הכתוביות."""
+    from faster_whisper import WhisperModel
+    m = WhisperModel(os.environ.get("WHISPER", "medium"), device="cpu", compute_type="int8")
+    res = {}
+    for f in sorted(OUT.glob("voice*_clean.wav")) or sorted(OUT.glob("voice[12].wav")):
+        segs, _ = m.transcribe(str(f), language="he", word_timestamps=True, beam_size=5)
+        res[f.name] = [[round(w.start, 3), round(w.end, 3), w.word] for sg in segs for w in sg.words]
+        log.append(f"OK align {f.name} {len(res[f.name])} words")
+    (OUT / "words.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+
 STEPS = os.environ.get("STEPS", "voice,images").split(",")
-for step in [f for f in (voice, images) if f.__name__ in STEPS]:
+for step in [f for f in (voice, images, align) if f.__name__ in STEPS]:
     try: step()
     except Exception as e: log.append(f"ERR {step.__name__} {err(e)}")
 (D / "log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
