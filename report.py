@@ -98,38 +98,36 @@ def main():
         if not row or any(row.get(k) in ("", None) for k in ks):
             return None
         return sum(n(row, k) for k in ks)
-    f_prev = back(1).get("followers", tot(prev))
-    f_week = back(7).get("followers", tot(week))
-    v_prev = n(prev, "fb_post_impressions_28d") + n(prev, "ig_views_28d") if prev else None
-    v_week = n(week, "fb_post_impressions_28d") + n(week, "ig_views_28d") if week else None
     yt_new = n(last, "yt_views_total") - n(prev, "yt_views_total") if prev else None
     hist[today.isoformat()] = {"followers": followers, "views28": views28}
     state["net_totals"] = dict(sorted(hist.items())[-30:])
-    summary = ["<b>📊 סיכום מספרי – כל הרשתות</b>",
-               f"• סה\"כ עוקבים ומנויים: {followers:,.0f} | מאתמול {growth(followers, f_prev)} | מהשבוע {growth(followers, f_week)}",
-               "  (" + ", ".join(f"{k} {v:,.0f}" for k, v in parts) + ")",
-               f"• סה\"כ צפיות 28 יום (פייסבוק + אינסטגרם): {views28:,.0f} | מאתמול {growth(views28, v_prev)} | מהשבוע {growth(views28, v_week)}"]
+    # סקירת הנכסים: 28 הימים האחרונים מול 28 הימים שלפניהם, לא "מאז ומעולם" (ביקש רם 1.1.2027)
+    try:
+        import window28
+        summary = window28.lines(html=True)
+        v28, v28_prev = window28.total_views()
+    except Exception as e:
+        print("סקירת 28 יום:", e)
+        summary, v28, v28_prev = ["<b>📊 סקירת הנכסים</b>", "• לא הצלחתי לחשב את 28 הימים היום"], views28, None
     if yt_new is not None:
         summary.append(f"• צפיות חדשות ביוטיוב מאתמול: {yt_new:+,.0f}")
-    summary.append(f"• תוכן שפורסם: {n(last, 'feed_episodes'):.0f} פרקים בפיד, {n(last, 'yt_videos'):.0f} סרטונים ביוטיוב, {n(last, 'ig_posts'):.0f} פוסטים באינסטגרם")
-    out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>",
-           f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון (חשיפות 28 יום: פייסבוק + אינסטגרם + יוטיוב)", ""]
+    goal = f"🎯 {views / 1_000_000 * 100:.2f}% מיעד המיליון: {views:,.0f} חשיפות ב-28 יום (פייסבוק + אינסטגרם + יוטיוב)"
+    if v28_prev:
+        goal += f" | 28 הימים שלפני כן: {v28_prev:,.0f} ({growth(v28, v28_prev)})"
+    out = [f"☀️ <b>דוח בוקר – {today.day}.{today.month}.{today.year}</b>", goal, ""]
     if last.get("date") != today.isoformat():
         out.append(f"(הנתונים מ-{last.get('date', '?')})")
     out += summary + [""]
 
-    out += ["<b>🎧 ספרי שמע ופודקאסט</b>", line("פרקים בפיד", "feed_episodes"),
-            line("מנויים ביוטיוב", "yt_subscribers"), line("צפיות ביוטיוב (סה\"כ)", "yt_views_total")]
+    out += ["<b>🎧 ספרי שמע ופודקאסט</b>"]
     za = json.loads((ROOT / "zchut" / "audio" / "status.json").read_text(encoding="utf-8")) if (ROOT / "zchut" / "audio" / "status.json").exists() else {"parts": {}}
     done = sum(1 for v in za["parts"].values() if v["status"] == "done")
     waiting = [k for k, v in za["parts"].items() if v["status"] == "emailed"]
     out.append(f"• \"זכות, לא בושה\" כספר שמע: {done} חלקים הוקראו" + (f" | חלק {', '.join(waiting)} מחכה לאישור שלך במייל" if waiting else ""))
 
-    out += ["", "<b>📱 רשתות</b>", line("עוקבים בפייסבוק", "fb_followers"), line("צפיות בפייסבוק 28 יום", "fb_post_impressions_28d"),
-            line("פוסטים שפורסמו בפייסבוק (7 ימים)", "fb_posts_7d"),
-            line("עוקבים באינסטגרם", "ig_followers"), line("צפיות באינסטגרם 28 יום", "ig_views_28d")]
-    if tg_count is not None:
-        out.append(f"• מנויים בערוץ הטלגרם: {tg_count}")
+    out += ["", "<b>📱 רשתות – כמה יש היום</b>",
+            "• עוקבים ומנויים: " + ", ".join(f"{k} {v:,.0f}" for k, v in parts),
+            line("פוסטים שפורסמו בפייסבוק (7 ימים)", "fb_posts_7d")]
     if bsky:
         out.append(f"• בלוסקיי (The Daughters of Dinah): {bsky.get('followersCount', 0)} עוקבים, {bsky.get('postsCount', 0)} פוסטים")
 

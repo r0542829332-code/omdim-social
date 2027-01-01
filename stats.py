@@ -37,7 +37,10 @@ FIELDS = [
     "ig_followers", "ig_posts", "ig_reach_28d", "ig_views_28d",
     "yt_subscribers", "yt_views_total", "yt_videos",
     "feed_episodes", "apple_listed", "fb_scheduled_14d", "fb_posts_7d",
-    "yt_views_28d", "yt_minutes_28d", "yt_subs_gained_28d", "errors",
+    "yt_views_28d", "yt_minutes_28d", "yt_subs_gained_28d",
+    # 28 הימים שלפני 28 האחרונים – להשוואה בסקירת הנכסים (ביקש רם 1.1.2027)
+    "yt_views_prev28", "yt_minutes_prev28", "yt_subs_gained_prev28",
+    "fb_impressions_prev28", "ig_reach_prev28", "ig_views_prev28", "errors",
 ]
 errors = []
 
@@ -66,9 +69,9 @@ def graph(path, **params):
     return get(f"{GRAPH}/{path}", params)
 
 
-def insight_sum(obj_id, metric, days=28, **extra):
-    """סכום של מדד יומי ב-28 הימים האחרונים."""
-    until = int(dt.datetime.now(dt.timezone.utc).timestamp())
+def insight_sum(obj_id, metric, days=28, offset=0, **extra):
+    """סכום של מדד יומי ב-28 הימים האחרונים (offset=28: ב-28 הימים שלפניהם)."""
+    until = int(dt.datetime.now(dt.timezone.utc).timestamp()) - offset * 86400
     since = until - days * 86400
     data = graph(f"{obj_id}/insights", metric=metric, period="day", since=since, until=until, **extra)
     total = 0
@@ -79,8 +82,8 @@ def insight_sum(obj_id, metric, days=28, **extra):
     return total
 
 
-def ig_total(metric):
-    until = int(dt.datetime.now(dt.timezone.utc).timestamp())
+def ig_total(metric, offset=0):
+    until = int(dt.datetime.now(dt.timezone.utc).timestamp()) - offset * 86400
     since = until - 28 * 86400
     data = graph(f"{IG_USER_ID}/insights", metric=metric, period="day", metric_type="total_value",
                  since=since, until=until)
@@ -145,7 +148,14 @@ def yt_analytics():
         v = get("https://www.googleapis.com/youtube/v3/videos",
                 {"part": "snippet", "id": ",".join(t[0] for t in top)}, headers=h)
         titles = {i["id"]: i["snippet"]["title"] for i in v.get("items", [])}
+    # 28 הימים שלפני כן – פנייה אחת נוספת ביום, להשוואה בסקירת הנכסים
+    p_end = start - dt.timedelta(days=1)
+    p = get("https://youtubeanalytics.googleapis.com/v2/reports",
+            {"ids": "channel==MINE", "startDate": (p_end - dt.timedelta(days=27)).isoformat(), "endDate": p_end.isoformat(),
+             "metrics": "views,estimatedMinutesWatched,subscribersGained"}, headers=h)
+    pr = (p.get("rows") or [[0, 0, 0]])[0]
     out = {"from": start.isoformat(), "to": end.isoformat(), "views": r[0], "minutes": r[1],
+           "prev28": {"views": pr[0], "minutes": pr[1], "subs_gained": pr[2]},
            "subs_gained": r[2], "avg_view_seconds": r[3],
            "top_videos": [{"title": titles.get(t[0], t[0]), "url": f"https://youtu.be/{t[0]}", "views": t[1], "minutes": t[2]} for t in top],
            "traffic_sources": [{"source": t[0], "views": t[1]} for t in src]}
@@ -163,6 +173,7 @@ def main():
         page = safe("fb_page", lambda: graph(FB_PAGE_ID, fields="followers_count,fan_count")) or {}
         row["fb_followers"] = page.get("followers_count", page.get("fan_count", ""))
         row["fb_post_impressions_28d"] = safe("fb_impressions", lambda: insight_sum(FB_PAGE_ID, "page_media_view"))
+        row["fb_impressions_prev28"] = safe("fb_impressions_prev28", lambda: insight_sum(FB_PAGE_ID, "page_media_view", offset=28))
         row["fb_video_views_28d"] = safe("fb_video_views", lambda: insight_sum(FB_PAGE_ID, "page_video_views"))
         row["fb_scheduled_14d"] = safe("fb_scheduled", scheduled_posts)
         since7 = int(dt.datetime.now(dt.timezone.utc).timestamp()) - 7 * 86400
@@ -176,6 +187,8 @@ def main():
         row["ig_posts"] = ig.get("media_count", "")
         row["ig_reach_28d"] = safe("ig_reach", lambda: ig_total("reach"))
         row["ig_views_28d"] = safe("ig_views", lambda: ig_total("views"))
+        row["ig_reach_prev28"] = safe("ig_reach_prev28", lambda: ig_total("reach", offset=28))
+        row["ig_views_prev28"] = safe("ig_views_prev28", lambda: ig_total("views", offset=28))
 
     if YT_API_KEY or (YT_CID and YT_REFRESH):
         s = safe("youtube", yt_stats) or {}
@@ -187,6 +200,10 @@ def main():
         row["yt_views_28d"] = a.get("views", "")
         row["yt_minutes_28d"] = a.get("minutes", "")
         row["yt_subs_gained_28d"] = a.get("subs_gained", "")
+        pv = a.get("prev28") or {}
+        row["yt_views_prev28"] = pv.get("views", "")
+        row["yt_minutes_prev28"] = pv.get("minutes", "")
+        row["yt_subs_gained_prev28"] = pv.get("subs_gained", "")
 
     if row["yt_videos"] in ("", None):
         # בלי הרשאת קריאה: הפיד הציבורי של הערוץ מראה עד 15 סרטונים אחרונים
@@ -226,7 +243,9 @@ def main():
           "עוקבים באינסטגרם", "פוסטים באינסטגרם", "חשיפה באינסטגרם 28 יום", "צפיות באינסטגרם 28 יום",
           "מנויים ביוטיוב", "צפיות ביוטיוב (סך הכול)", "סרטונים ביוטיוב",
           "פרקים בפיד", "מופיע באפל (1=כן)", "ימים עם פוסט מתוזמן (14 יום)", "פוסטים שפורסמו בפייסבוק (7 ימים)",
-          "צפיות ביוטיוב 28 יום", "דקות צפייה ביוטיוב 28 יום", "מנויים חדשים ביוטיוב 28 יום"]
+          "צפיות ביוטיוב 28 יום", "דקות צפייה ביוטיוב 28 יום", "מנויים חדשים ביוטיוב 28 יום",
+          "צפיות ביוטיוב 28 יום קודמים", "דקות צפייה ביוטיוב 28 יום קודמים", "מנויים חדשים ביוטיוב 28 יום קודמים",
+          "צפיות בפייסבוק 28 יום קודמים", "חשיפה באינסטגרם 28 יום קודמים", "צפיות באינסטגרם 28 יום קודמים"]
     with (OUT / "sheet.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(he)

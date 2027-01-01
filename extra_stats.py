@@ -185,6 +185,13 @@ def analytics():
               int(r["metricValues"][0]["value"])] for r in rows]
     hl["visitors_daily"] = daily
     nums["site_visitors_7d"] = sum(v for _, v in daily[-7:])
+    # מבקרים ייחודיים ב-28 הימים האחרונים ובשלפניהם – לסקירת הנכסים (ביקש רם 1.1.2027)
+    for key, rng in (("site_visitors_28d", ("28daysAgo", "yesterday")), ("site_visitors_prev28", ("56daysAgo", "29daysAgo"))):
+        try:
+            r = run({"dateRanges": [{"startDate": rng[0], "endDate": rng[1]}], "metrics": [{"name": "activeUsers"}]})
+            nums[key] = int(r[0]["metricValues"][0]["value"]) if r else 0
+        except Exception as ex:
+            print("מבקרים 28 יום:", str(ex)[:120])
     # מאיפה הגיעו (7 ימים)
     rows = run({"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensions": [{"name": "sessionSource"}],
                 "metrics": [{"name": "activeUsers"}], "limit": 50})

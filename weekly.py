@@ -68,7 +68,6 @@ def main():
     today = dt.date.today()
     week_ago = today - dt.timedelta(days=7)
     last = rows[-1] if rows else {}
-    base = next((r for r in rows if r["date"] >= week_ago.isoformat()), rows[0] if rows else {})
 
     db = json.loads((ROOT / "episodes.json").read_text(encoding="utf-8"))
     book = [i for i in db["items"] if i.get("book") == "omdim"]
@@ -79,11 +78,17 @@ def main():
     transcribed = sum((tr_dir / f"{i['guid']}.vtt").exists() for i in book)
     state = json.loads((ROOT / "state.json").read_text(encoding="utf-8")) if (ROOT / "state.json").exists() else {}
 
-    out = [f"# דוח שבועי – עומדים על הרגליים", "",
-           f"עודכן: {today.isoformat()} (השוואה מול {base.get('date', '—')} ועד {last.get('date', '—')})", "",
-           "## מספרים", "", "| מדד | לפני שבוע | עכשיו | שינוי |", "|---|---|---|---|"]
-    for k, label in LABELS:
-        out.append(f"| {label} | {fmt(base.get(k))} | {fmt(last.get(k))} | {delta(base.get(k), last.get(k))} |")
+    out = ["# דוח שבועי – הנכסים של רם", "", f"עודכן: {today.isoformat()}", ""]
+    # סקירת הנכסים לפי 28 יום מול 28 הימים שלפניהם, לא "מאז ומעולם" (ביקש רם 1.1.2027)
+    import window28
+    for ln in window28.lines(html=False):
+        out.append(ln if ln.startswith("•") else f"## {ln}" if ln[:1] in "📊👀👥📝" else f"- {ln}")
+    wk = window28.weeks("yt_views_total")
+    subs = window28.weeks("yt_subscribers")
+    if any(w is not None for w in wk):
+        out += ["", "## יוטיוב – שבוע אחר שבוע (מהישן לחדש)", "",
+                "- צפיות חדשות: " + " → ".join(window28.fmt(w) for w in wk),
+                "- מנויים חדשים: " + " → ".join(window28.fmt(w) for w in subs)]
     out += ["", "## הספר", "",
             f"- מפגשים שפורסמו בפיד: {len(sessions)} מתוך 48",
             f"- פרקים חדשים השבוע: {len(new_eps)}" + (f" ({', '.join(i['title'] for i in new_eps)})" if 0 < len(new_eps) <= 6 else ""),
@@ -99,7 +104,8 @@ def main():
         src = {"SHORTS": "גלילה בשורטס", "YT_SEARCH": "חיפוש ביוטיוב", "RELATED_VIDEO": "סרטונים מוצעים",
                "SUBSCRIBER": "מנויים", "EXT_URL": "קישורים מבחוץ", "YT_CHANNEL": "דף הערוץ", "PLAYLIST": "רשימות השמעה"}
         out += ["## יוטיוב – 28 הימים האחרונים", "",
-                f"- צפיות: {ya['views']} · דקות צפייה: {ya['minutes']} · מנויים חדשים: {ya['subs_gained']} · צפייה ממוצעת: {ya['avg_view_seconds']} שניות",
+                f"- צפיות: {ya['views']} · דקות צפייה: {ya['minutes']} · מנויים חדשים: {ya['subs_gained']} · צפייה ממוצעת: {ya['avg_view_seconds']} שניות"
+                + (f" (ב-28 הימים שלפני כן: {ya['prev28']['views']} צפיות, {ya['prev28']['minutes']} דקות, {ya['prev28']['subs_gained']} מנויים)" if ya.get("prev28") else ""),
                 "- הנצפים ביותר: " + "; ".join(f"{v['title'].split('|')[0].strip()} ({v['views']})" for v in ya["top_videos"][:3]),
                 "- מאיפה הגיעו: " + ", ".join(f"{src.get(s['source'], s['source'])} {s['views']}" for s in ya["traffic_sources"][:4]), ""]
         tot = sum(s["views"] for s in ya["traffic_sources"]) or 1

@@ -177,6 +177,18 @@ def build_docx(j, path):
     heading("יומן מדדים ופעולות – הנכסים של רם", 0)
     para(f"נכון ל־{heb(max(j))}. נרשם אוטומטית כל יום: המדדים, מה פורסם ואיפה, והשינויים שנעשו באתר ובבוטים.")
     para("הימים מסודרים מהחדש לישן. בסוף הקובץ יש טבלה של כל המדדים היומיים.")
+    # סקירת הנכסים לפי 28 יום מול 28 הימים שלפניהם (ביקש רם 1.1.2027) – בראש הקובץ; היומן היומי נשאר כמו שהוא
+    try:
+        import window28
+        for ln in window28.lines(html=False):
+            if ln.startswith("•"):
+                para(ln[1:].strip(), "List Bullet")
+            elif ln[:1] in "📊👀👥📝":
+                heading(ln, 1 if ln.startswith("📊") else 2)
+            else:
+                para(ln)
+    except Exception as e:
+        print("סקירת 28 יום:", e)
     for d in sorted(j, reverse=True):
         e = j[d]
         heading(heb(d), 2)
