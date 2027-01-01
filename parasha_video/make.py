@@ -101,7 +101,12 @@ def align():
     m = WhisperModel(os.environ.get("WHISPER", "medium"), device="cpu", compute_type="int8")
     res = {}
     for f in sorted(OUT.glob("voice*_clean.wav")) or sorted(OUT.glob("voice[12].wav")):
-        segs, _ = m.transcribe(str(f), language="he", word_timestamps=True, beam_size=5)
+        import numpy as np, wave  # קריאה ישירה של הקובץ (עוקף באג בספריית av)
+        w = wave.open(str(f)); sr = w.getframerate()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+        if sr != 16000:
+            a = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
+        segs, _ = m.transcribe(a, language="he", word_timestamps=True, beam_size=5)
         res[f.name] = [[round(w.start, 3), round(w.end, 3), w.word] for sg in segs for w in sg.words]
         log.append(f"OK align {f.name} {len(res[f.name])} words")
     (OUT / "words.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
