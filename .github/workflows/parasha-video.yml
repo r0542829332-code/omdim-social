@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths: ["parasha_video/script.json", "parasha_video/make.py", ".github/workflows/parasha-video.yml"]
   workflow_dispatch:
+    inputs:
+      steps:
+        description: "voice,images או images"
+        required: false
+        default: "images"
 
 permissions:
   contents: write
@@ -21,6 +26,7 @@ jobs:
     timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      STEPS: ${{ inputs.steps || 'images' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

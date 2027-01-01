@@ -16,8 +16,8 @@ def req(path, body=None, timeout=240):
                                headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
     return json.load(polite.urlopen(r, timeout=timeout, idempotent=True))
 
-def err(e):
-    return (e.read().decode()[:300] if hasattr(e, "read") else str(e)[:300]).replace("\n", " ")
+def err(e, n=300):
+    return (e.read().decode()[:n] if hasattr(e, "read") else str(e)[:300]).replace("\n", " ")
 
 # ---------- ציורים ----------
 def image_models():
@@ -56,7 +56,7 @@ def images():
                 out.write_bytes(gen(kind, m, S["style"] + s["prompt"], ref if kind == "gc" else None))
                 log.append(f"OK {out.name} {m}"); chosen = (kind, m); break
             except Exception as e:
-                log.append(f"ERR {out.name} {m} {err(e)}")
+                log.append(f"ERR {out.name} {m} {err(e, 1800)}")
         if not out.exists() and not chosen:
             log.append("no image model works - stopping images"); return
 
@@ -85,7 +85,8 @@ def voice():
                        input=pcm, check=True)
         log.append(f"OK {wav.name} {TTS_MODEL} {VOICE}")
 
-for step in (voice, images):
+STEPS = os.environ.get("STEPS", "voice,images").split(",")
+for step in [f for f in (voice, images) if f.__name__ in STEPS]:
     try: step()
     except Exception as e: log.append(f"ERR {step.__name__} {err(e)}")
 (D / "log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
