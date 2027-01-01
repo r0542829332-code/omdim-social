@@ -141,7 +141,8 @@
   "d14462c2-15dd-5a5e-8fc5-7002f82c3e2d",
   "837be64e-c7dc-541e-8895-88de7b7adeee",
   "4c5d0bf3-c563-5081-95f7-bbc028505742",
-  "f19c21ee-18d8-5bab-8f8b-e02206d948bc"
+  "f19c21ee-18d8-5bab-8f8b-e02206d948bc",
+  "71f1ef70-754d-5177-a8a2-d44e0dbfc5ac"
  ],
  "youtube_full": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
@@ -194,7 +195,8 @@
   "49dc5464-c960-54d7-8e85-a74e85b1f511",
   "a7b91911-ff15-52af-bade-71320a744c86",
   "73d05de9-4814-5664-ac34-ffda23ca5fb1",
-  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9"
+  "5384c190-94c6-5c62-8dcf-6ec5cdd843e9",
+  "90713452-4c55-5dfd-ba48-64aca6a35b82"
  ],
  "content_facebook": [
   0,
@@ -232,7 +234,7 @@
   48,
   49
  ],
- "last_post_date": "2026-12-31",
+ "last_post_date": "2027-01-01",
  "telegram": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81",
   "417e7d8e-0d0e-5b18-9b1d-c851b5bbe0ae",
@@ -771,10 +773,17 @@
      "telegram"
     ],
     "bad": []
+   },
+   "creation_youtube": {
+    "title": "החותם האנושי – פרק 7: הכיתה השותקת",
+    "ok": [
+     "youtube"
+    ],
+    "bad": []
    }
   }
  },
- "tiktok_sent": "2026-12-31",
+ "tiktok_sent": "2027-01-01",
  "weekly_qa_zchut": [
   "פרק 1: מה זה סל שיקום, ולמי מגיע",
   "פרק 2: כל מה שסל השיקום נותן"
