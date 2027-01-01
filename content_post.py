@@ -25,6 +25,7 @@ FONT = ROOT / "Heebo.ttf"
 BASE_TAGS = "#עומדים_על_הרגליים #שיווי_משקל #מניעת_נפילות #גיל_הזהב #צ׳יקונג #טאי_צ׳י #ספר_שמע #הליכה_בטוחה"
 PRODUCT_TAGS = "#איכות_חיים #פוראוור #אלוורה #טיפוח #שגרה_טובה"
 DISCLAIMER = "התרגול אינו מחליף ייעוץ רפואי."
+PODCAST = "https://open.spotify.com/show/5YQGBl2fxs1BerDIxUNZob"
 # גילוי נאות בכל פוסט של FOREVER (ביקש רם 20.12.2026): מי שמקבל עמלה על מכירה אומר את זה בפשטות.
 # מתאים לכללי התוכן המסחרי של Meta ולחוק הגנת הצרכן. בלי הבטחות לריפוי או לתוצאה בריאותית.
 FOREVER_NOTE = "גילוי נאות: אני מפיץ עצמאי של FOREVER ומקבל עמלה על רכישה דרך הקישור."
@@ -105,6 +106,8 @@ def _caption(p, network):
         cta = p.get("cta", "להאזנה חינם ולפרקים לדוגמה במתנה")
         icon = p.get("icon", "📖" if p["type"] == "book" else "🎧")
         link = f"{icon} {cta}: {utm.tag(p['link'], net, 'content')}" if net else f"{icon} {cta} – הקישור בפרופיל"
+        if net and p["type"] == "book" and "spotify.com" not in p["link"]:  # גם הפודקאסט ליד בוקפוד (ביקש רם 1.1.2027)
+            link += f"\n🎧 הפודקאסט בספוטיפיי: {PODCAST}"
         return f"{p['text']}\n\n{MARK}{link}\n{p.get('disclaimer', DISCLAIMER)}".rstrip() + f"\n\n{p.get('tags', BASE_TAGS)}".rstrip()
     if net:
         link = (f"🌱 אתגר 21 יום – תרגיל קצר כל יום, בחינם: {utm.tag(HOME + 'challenge/', net, 'content')}" if alt else
