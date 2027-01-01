@@ -61,6 +61,45 @@ def clean(t):
     t = re.sub(r"[,.]$", "", t.strip())
     return "\n".join(l + "\u200f" for l in wrap(t).split("\n"))
 
+def norm_chars(t):
+    return re.sub(r"[^א-ת]", "", re.sub(r"[ךםןףץ]", lambda m: "כמנפצ"["ךםןףץ".index(m.group())], t))
+
+def align_words(scenes, words, offset):
+    """מיפוי כל ביטוי בתסריט לזמני המילים שזוהו בקריינות (faster-whisper)"""
+    import difflib
+    ph, sc_idx = [], []
+    for i, s in enumerate(scenes):
+        for p in phrases(s["text"]): ph.append(p); sc_idx.append(i)
+    ref, spans = "", []
+    for p in ph:
+        a = len(ref); ref += norm_chars(p); spans.append((a, len(ref)))
+    hyp, ht = "", []
+    for st, en, w in words:
+        c = norm_chars(w)
+        for k in range(len(c)):
+            ht.append(st + (en - st) * k / max(len(c), 1)); hyp += c[k]
+    ht.append(words[-1][1]) if words else None
+    tmap = [None] * (len(ref) + 1)
+    for bl in difflib.SequenceMatcher(None, ref, hyp, autojunk=False).get_matching_blocks():
+        for k in range(bl.size): tmap[bl.a + k] = ht[bl.b + k]
+    known = [i for i, t in enumerate(tmap[:-1]) if t is not None]
+    def at(i):  # interpolate
+        if tmap[i] is not None: return tmap[i]
+        lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
+        if lo is None: return tmap[hi] if hi is not None else 0
+        if hi is None: return tmap[lo]
+        return tmap[lo] + (tmap[hi] - tmap[lo]) * (i - lo) / (hi - lo)
+    starts = [at(a) for a, b in spans]
+    subs = []
+    for k, p in enumerate(ph):
+        a = starts[k] - 0.08
+        b = starts[k + 1] - 0.1 if k + 1 < len(ph) else (words[-1][1] + 0.3)
+        subs.append((a + offset, max(b, a + 0.6) + offset, p))
+    scene_t = {}
+    for (a, b, _), i in zip(subs, sc_idx):
+        scene_t.setdefault(i, [a, b]); scene_t[i][1] = b
+    return subs, [scene_t[i] for i in sorted(scene_t)]
+
 def wrap(t, n=38):
     if len(t) <= n: return t
     words, best = t.split(), None
@@ -95,10 +134,17 @@ def placeholder(i, out):
     img.save(out)
 
 def main():
-    v1, v2 = WORK / "voice1.wav", WORK / "voice2.wav"
+    v1, v2 = WORK / "voice1_clean.wav", WORK / "voice2_clean.wav"
     d1, d2 = dur(v1), dur(v2)
-    s1, t1 = align(S["scenes"][:4], v1, LEAD)
-    s2, t2 = align(S["scenes"][4:], v2, LEAD + d1 + GAP)
+    wj = WORK / "words.json"
+    if wj.exists():
+        W_ = json.loads(wj.read_text(encoding="utf-8"))
+        s1, t1 = align_words(S["scenes"][:4], W_["voice1_clean.wav"], LEAD)
+        s2, t2 = align_words(S["scenes"][4:], W_["voice2_clean.wav"], LEAD + d1 + GAP)
+        print("subtitle timing: word timestamps")
+    else:
+        s1, t1 = align(S["scenes"][:4], v1, LEAD)
+        s2, t2 = align(S["scenes"][4:], v2, LEAD + d1 + GAP)
     subs, st = merge(s1) + merge(s2), t1 + t2
     total = LEAD + d1 + GAP + d2 + TAIL
     # scene cut points: midpoint between scenes
