@@ -3,6 +3,11 @@
  "to": "2027-01-01",
  "views": 2875,
  "minutes": 660,
+ "prev28": {
+  "views": 1080,
+  "minutes": 278,
+  "subs_gained": 4
+ },
  "subs_gained": 12,
  "avg_view_seconds": 37,
  "top_videos": [
