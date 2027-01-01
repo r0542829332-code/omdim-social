@@ -1,0 +1,31 @@
+{
+ "title": "פרשת וארא: מי ידבר בשבילנו?",
+ "week": "וארא תשפ\"ז – שבת ראש חודש שבט, 9.1.2027",
+ "style": "2D hand-drawn animated feature film frame, wide 16:9 cinematic composition, painterly backgrounds with visible brush texture, clean expressive ink outlines, muted teal shadows and warm amber highlights, soft volumetric light, emotional and atmospheric. Absolutely no text, no letters, no numbers, no captions, no logos, no watermark anywhere in the image. ",
+ "scenes": [
+  {"img": "p01.png",
+   "prompt": "Night. A vast futuristic technology exhibition hall glowing with hundreds of screens, floating holograms and sleek humanoid speaking devices. Tiny human silhouettes walk between the booths, looking up in wonder. Deep teal darkness with warm amber pools of light. A sense of awe and quiet question.",
+   "text": "השבוע, בלאס וגאס, נפתחת תערוכת הטכנולוגיה הגדולה בעולם. אלפי מכשירים חכמים מבטיחים לדבר בשבילנו, לכתוב בשבילנו, ולפעמים גם להחליט בשבילנו.\nובאותו שבוע בדיוק, בבתי הכנסת בכל העולם, קוראים על אדם אחד שאמר לבורא עולם: אני לא יודע לדבר.\nזו פרשת וארא."},
+  {"img": "p02.png",
+   "prompt": "Ancient Egypt at dusk. Two brothers seen only from behind, standing on a low dune: the younger-looking one holds a wooden shepherd's staff and rests his other hand on his chest, hesitant; the older brother stands close beside him, one hand on his shoulder, supportive. Far away across the Nile, a monumental palace glows in the last amber light. Simple robes, faces not visible.",
+   "text": "משה עומד מול המשימה הגדולה בהיסטוריה, להוציא עם שלם מעבדות לחירות, ואומר: הן אני ערל שפתיים. איך יקשיב לי פרעה?\nוהתשובה מפתיעה. הקדוש ברוך הוא לא מחליף את משה באדם רהוט יותר. הוא נותן לו שותף: ואהרן אחיך יהיה נביאך.\nהקול של אהרן, אבל השליחות והאמת של משה."},
+  {"img": "p03.png",
+   "prompt": "Ancient Egyptian brick pits at sunset, dust hanging in the air. Exhausted workers bent under heavy loads of mud bricks. In the foreground one tired young worker pauses, wipes his forehead and looks up toward the sky, too weary to hear a distant voice. Warm amber haze, long teal shadows, heavy and tender mood.",
+   "text": "ויש בפרשה משפט אחד שנשמע כאילו נכתב הבוקר: ולא שמעו אל משה, מקוצר רוח ומעבודה קשה.\nהבשורה הכי טובה בעולם לא נכנסת ללב עייף. מי שרץ כל היום בין משימות והתראות, לא נשאר לו אוויר לשמוע תקווה.\nאולי הצעד הראשון לגאולה קטנה, הוא פשוט לעצור, ולנשום."},
+  {"img": "p04.png",
+   "prompt": "The grand throne hall of Pharaoh, polished stone floor reflecting torchlight. In the center a wooden staff on the floor turns into a great serpent; around it, several robed court magicians throw down their own staffs, which also become serpents, mirrored in the glossy floor like perfect copies. Tense, mysterious, theatrical lighting. Figures seen from a distance, no faces in focus.",
+   "text": "בארמון פרעה מתחילה תחרות. אהרן משליך את המטה, והוא הופך לתנין. והחרטומים? עושים בדיוק אותו דבר. מים הופכים לדם, והם מחקים. צפרדעים, והם מחקים.\nגם היום כמעט הכול אפשר לחקות: קול, תמונה, סרטון שלם. נראה אמיתי לגמרי."},
+  {"img": "p05.png",
+   "prompt": "Extreme close-up of an open human palm covered in fine desert dust. In the middle of the palm a single fingerprint pattern glows softly with warm amber light, as if alive, while the dust around it drifts away. Dark teal background, sacred and quiet mood.",
+   "text": "ואז מגיעה מכת הכינים, והחרטומים נעצרים. הם לא מצליחים. והם אומרים משפט מדהים: אצבע אלוהים הוא.\nיש נקודה שבה החיקוי נגמר. מעבר לה יש משהו שאי אפשר להעתיק. חותם.\nולכל אחד מאיתנו יש חותם כזה: הכוונה, האמת, הלב."},
+  {"img": "p06.png",
+   "prompt": "A dramatic storm over ancient Egyptian fields: huge hailstones and streaks of fire falling from dark teal clouds. In the foreground a farmer in a simple robe leads his cow and a goat through the open door of a small mud-brick house, warm amber lamplight glowing inside. Safe shelter against the storm, just in time.",
+   "text": "ולפני מכת הברד, יש אזהרה. מי מעבדי פרעה שירא את דבר השם, הכניס את עבדיו ואת מקנהו הביתה, וניצל.\nהאזהרה הייתה לכולם. ההבדל היה במי שהקשיב בזמן."},
+  {"img": "p07.png",
+   "prompt": "Dawn over the wide plains of Moab by the Jordan river. An old man with long white hair, seen from behind, leaning on a wooden staff, stands on a rock and speaks to a vast crowd of thousands spread across the plain. A thin new crescent moon fades in the pale sky. Golden amber sunrise, teal mountains in the distance. Majestic, hopeful.",
+   "text": "והשבת הזאת היא גם ראש חודש שבט. ובאחד בשבט, ארבעים שנה אחרי פרשת וארא, קורה משהו מופלא. משה, האיש שאמר אני ערל שפתיים, עומד מול כל העם ומתחיל לדבר. ספר דברים כולו. הואיל משה באר את התורה הזאת.\nהאיש שלא ידע לדבר, הפך לקול של דורות."},
+  {"img": "p08.png",
+   "prompt": "Early morning in a small modern room. Close-up from above of a person's hands writing slowly with a pen in a thick brown notebook on a wooden desk, beside an open laptop whose screen glows softly teal. A warm desk lamp, a cup of coffee, and through the window a thin crescent moon in the dawn sky. Warm, hopeful, intimate.",
+   "text": "הכלים ימשיכו להשתכלל. הם יכולים להיות האהרן שלנו, שותף שעוזר לנו להגיד את מה שקשה לנו להגיד.\nאבל המילים, הכוונה והאמת, הם שלנו.\nאז השבוע, שווה לשאול: מה הדבר שרק אני יכול להגיד?\nשבת שלום, וחודש טוב."}
+ ]
+}

@@ -1,0 +1,40 @@
+name: פרשת השבוע – סרטון ניסיון
+
+# פרק ניסיון לסרטון שבועי של פרשת השבוע (ביקש רם 1.1.2027). ציורים וקריינות ב-Gemini.
+# לא מעלה ליוטיוב ולא מפרסם. התוצרים נשמרים בענף parasha-video-drafts בלבד.
+on:
+  push:
+    branches: [main]
+    paths: ["parasha_video/script.json", "parasha_video/make.py", ".github/workflows/parasha-video.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-rotation
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep $((i*20)); done
+      - name: ציורים וקריינות
+        run: python parasha_video/make.py
+      - name: שמירה בענף טיוטות
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp -r parasha_video/out/. /tmp/out/ 2>/dev/null; cp parasha_video/log.txt /tmp/out/ 2>/dev/null || true
+          git config user.name "social-bot"; git config user.email "social-bot@users.noreply.github.com"
+          git fetch -q origin parasha-video-drafts && git checkout -q parasha-video-drafts || git checkout -q --orphan parasha-video-drafts
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p vaera && cp /tmp/out/* vaera/ && git add vaera
+          git commit -q -m "פרשת וארא – ציורים וקריינות לסרטון ניסיון" && git push -q origin parasha-video-drafts
