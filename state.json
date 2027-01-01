@@ -381,9 +381,10 @@
   "https://www.srugim.co.il/101019240-השירות-המטאורולוגי-בעדכון-מדהים",
   "https://www.srugim.co.il/101019315-אמיר-בנאי-זכה-בפסטיגל-ומי-הגיע-למקום",
   "https://www.maariv.co.il/news/world/article-1401585",
-  "https://www.ynet.co.il/news/article/bkocu2awmg"
+  "https://www.ynet.co.il/news/article/bkocu2awmg",
+  "https://www.ynet.co.il/news/article/bk5ztzbmxe"
  ],
- "goodnews_last": "2026-12-28",
+ "goodnews_last": "2027-01-01",
  "weekly_qa": [
   "8c707a24-5761-46a5-9f0d-a9632d763f81:0",
   "8c707a24-5761-46a5-9f0d-a9632d763f81:1"
@@ -392,11 +393,11 @@
  "goodnews_spare": [],
  "goodnews_day": {
   "item": {
-   "title": "שלג בחרמון וגשמים חזקים בכל רחבי הארץ",
-   "summary": "החורף חזר במלוא עוצמתו עם גשמים שיומטרו בצפון ובמרכז ושלג שיורד במפלס התחתון של החרמון. מזג האוויר הסוער מביא עמו גם ירידה ניכרת בטמפרטורות ואזהרות מפני גלים גבוהים בים.",
+   "title": "חוזרים לשחק: מהפכת ההפסקות ללא מסכים בבתי הספר",
+   "summary": "בתי ספר בישראל מצטרפים ליוזמה שמעודדת להניח את הטלפונים הניידים בצד לטובת טורנירי טאקי ופינג-פונג. התלמידים הופתעו לטובה מהמהלך ומשתפים כי ההפסקות הפכו להזדמנות נפלאה ליצירת קשרים חברתיים חדשים.",
    "source": "ynet",
-   "url": "https://www.ynet.co.il/news/article/bkocu2awmg",
-   "date": "2026-12-28"
+   "url": "https://www.ynet.co.il/news/article/bk5ztzbmxe",
+   "date": "2027-01-01"
   },
   "done": [
    "telegram",
@@ -749,6 +750,17 @@
    "creation_youtube": {
     "title": "החותם האנושי – פרק 6: שלוש שניות במיון",
     "ok": [
+     "youtube"
+    ],
+    "bad": []
+   }
+  },
+  "2027-01-01": {
+   "goodnews": {
+    "title": "חוזרים לשחק: מהפכת ההפסקות ללא מסכים בבתי הספר",
+    "ok": [
+     "site",
+     "telegram",
      "youtube"
     ],
     "bad": []
