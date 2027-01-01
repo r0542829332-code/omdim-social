@@ -90,7 +90,7 @@ def frame(p, png):
         c = cover.resize((int(1000 * cover.width / cover.height), 1000))
     bg.paste(c, ((W - c.width) // 2, 560))
     d = ImageDraw.Draw(bg)
-    f1, f2, f3 = ImageFont.truetype(FONT, 72), ImageFont.truetype(FONT, 44), ImageFont.truetype(FONT, 34)
+    f1, f2, f3 = ImageFont.truetype(FONT, 72, layout_engine=ImageFont.Layout.BASIC), ImageFont.truetype(FONT, 44, layout_engine=ImageFont.Layout.BASIC), ImageFont.truetype(FONT, 34, layout_engine=ImageFont.Layout.BASIC)
     y = 150
     for ln in post.wrap_rtl(d, p.get("headline", ""), f1, W - 140)[:4]:
         v = get_display(ln)
