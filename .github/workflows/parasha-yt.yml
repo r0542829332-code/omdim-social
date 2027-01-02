@@ -1,0 +1,44 @@
+name: פרשת השבוע – העלאה ליוטיוב
+
+# מעלה ליוטיוב את סרטון פרשת השבוע. אישר רם 2.1.2027 ("להעלות עכשיו"). רץ כשקובץ parasha_video/yt_go.txt משתנה.
+on:
+  push:
+    branches: [main]
+    paths: ["parasha_video/yt_go.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parasha-yt
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      SRC: /tmp/pv
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: הקובץ מענף הטיוטות
+        run: |
+          mkdir -p /tmp/pv && git fetch -q origin parasha-video-drafts
+          for f in vaera_pilot.mp4 vaera_pilot.sha256 thumb.jpg; do git show origin/parasha-video-drafts:vaera/$f > /tmp/pv/$f; done
+      - name: העלאה
+        run: python parasha_video/yt_upload.py
+      - name: שמירה
+        if: always()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add parasha_video/yt_result.json
+          git diff --cached --quiet || (git commit -m "פרשת וארא עלתה ליוטיוב")
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
