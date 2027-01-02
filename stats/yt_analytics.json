@@ -1,15 +1,15 @@
 {
- "from": "2026-12-04",
- "to": "2027-01-01",
- "views": 2875,
- "minutes": 660,
+ "from": "2026-12-05",
+ "to": "2027-01-02",
+ "views": 2933,
+ "minutes": 689,
  "prev28": {
-  "views": 1080,
-  "minutes": 278,
-  "subs_gained": 4
+  "views": 1121,
+  "minutes": 279,
+  "subs_gained": 5
  },
- "subs_gained": 12,
- "avg_view_seconds": 37,
+ "subs_gained": 11,
+ "avg_view_seconds": 39,
  "top_videos": [
   {
    "title": "מה קורה בשנייה שבה משחררים בינה מלאכותית? | החותם האנושי, ספר שמע",
@@ -20,13 +20,13 @@
   {
    "title": "היכרות: על מה הספר ולמי הוא מתאים | רומן ישראלי – ספר שמע | היום שבו כולם יצאו לפנסיה #Shorts",
    "url": "https://youtu.be/bIXDv16MZzI",
-   "views": 161,
+   "views": 170,
    "minutes": 10
   },
   {
    "title": "אמיר בנאי זכה במקום הראשון בפסטיגל | החדשה הטובה של היום #Shorts",
    "url": "https://youtu.be/eg-KkdZJcBE",
-   "views": 142,
+   "views": 143,
    "minutes": 5
   },
   {
@@ -45,39 +45,39 @@
  "traffic_sources": [
   {
    "source": "SHORTS",
-   "views": 1860
+   "views": 1896
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 501
+   "views": 502
   },
   {
    "source": "YT_SEARCH",
-   "views": 294
+   "views": 319
   },
   {
    "source": "SUBSCRIBER",
-   "views": 73
+   "views": 65
   },
   {
    "source": "YT_CHANNEL",
-   "views": 64
+   "views": 56
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 28
+   "views": 30
   },
   {
    "source": "PLAYLIST",
-   "views": 22
+   "views": 23
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 15
+   "views": 17
   },
   {
    "source": "EXT_URL",
-   "views": 12
+   "views": 16
   },
   {
    "source": "NOTIFICATION",
