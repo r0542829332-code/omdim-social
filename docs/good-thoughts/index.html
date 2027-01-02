@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הופך מחשבות למחשבות טובות</title>
+<style>
+:root{--bg:#fdf8f1;--card:#ffffff;--text:#2b2620;--muted:#6f655a;--accent:#e0892b;--accent2:#3f9d78;--line:#eadfce;--soft:#fff3e3;--good:#eaf6ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1915;--card:#27231e;--text:#f3ece2;--muted:#b3a897;--accent:#f0a04b;--accent2:#5cc195;--line:#3a342c;--soft:#33291d;--good:#1f3329}}
+:root[data-theme="dark"]{--bg:#1c1915;--card:#27231e;--text:#f3ece2;--muted:#b3a897;--accent:#f0a04b;--accent2:#5cc195;--line:#3a342c;--soft:#33291d;--good:#1f3329}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div style="max-width:640px;margin:0 auto;padding:28px 16px 8px;text-align:center">
+    <div style="font-size:42px" aria-hidden="true">🌱</div>
+    <h1 style="margin:4px 0 6px;font-size:28px">הופך מחשבות למחשבות טובות</h1>
+    <p style="margin:0;color:var(--muted)">כתוב מחשבה שמעיקה עליך, ותקבל אותה בחזרה כמחשבה טובה, אמיתית ומחזקת.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:12px 16px 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+label{font-weight:600;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--bg);color:var(--text);resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.primary{background:var(--accent);color:#fff;width:100%;margin-top:12px;font-size:18px}
+.primary:disabled{opacity:.6;cursor:wait}
+.result{background:var(--good);border-radius:14px;padding:16px;font-size:19px;white-space:pre-wrap}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--soft);color:var(--text);border:1px solid var(--line);flex:1 1 130px}
+.invite{background:var(--accent2);color:#fff;width:100%;font-size:18px}
+#out{display:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+<main>
+  <section class="card">
+    <label for="thought">מה המחשבה שלך?</label>
+    <textarea id="thought" placeholder="לדוגמה: אני אף פעם לא מצליח לסיים מה שהתחלתי"></textarea>
+    <button class="btn primary" id="go">✨ הפוך למחשבה טובה</button>
+    <p class="hint">המחשבה שלך לא נשמרת בשום מקום.</p>
+  </section>
+
+  <section class="card" id="out" aria-live="polite">
+    <label>המחשבה הטובה שלך:</label>
+    <div class="result" id="result"></div>
+    <div class="row">
+      <button class="btn chip" id="again">🔄 נסח שוב</button>
+      <button class="btn chip" id="copy">📋 העתק</button>
+    </div>
+    <label style="margin-top:16px">📣 שתף ברשתות החברתיות</label>
+    <div class="row">
+      <button class="btn chip" data-net="native">📤 שתף</button>
+      <button class="btn chip" data-net="whatsapp">וואטסאפ</button>
+      <button class="btn chip" data-net="facebook">פייסבוק</button>
+      <button class="btn chip" data-net="telegram">טלגרם</button>
+      <button class="btn chip" data-net="x">X</button>
+    </div>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <label>💛 יש לך חברים שיכולים ליהנות מזה?</label>
+    <button class="btn invite" id="invite">👥 הזמן חברים</button>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <label>🤝 לטיפול – צור קשר</label>
+    <p style="margin:0 0 4px">רם שמריהו מנשה</p>
+    <div class="row">
+      <a class="btn chip" href="tel:+972542829332">📞 054-2829332</a>
+      <a class="btn chip" href="https://wa.me/972542829332" target="_blank" rel="noopener">💬 וואטסאפ</a>
+    </div>
+  </section>
+  <footer style="text-align:center;color:var(--muted);font-size:14px;margin-top:18px">נוצר על ידי רם שמריהו מנשה · 054-2829332</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_URL = "https://r0542829332-code.github.io/omdim-social/good-thoughts/";
+const appLink = APP_URL.startsWith("https://") ? APP_URL : location.href;
+const $ = id => document.getElementById(id);
+let lastGood = "";
+let sampleP = window.claude && window.claude.use ? window.claude.use("sample").catch(()=>null) : Promise.resolve(null);
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+
+const rules = [
+  {k:["אף פעם","לעולם לא","תמיד"], r:[
+    "גם אם זה קרה לא מעט פעמים, זה לא \"תמיד\". היו גם רגעים שהצלחתי, ואני יכול לבנות עליהם.",
+    "המילים \"תמיד\" ו\"אף פעם\" מגזימות. האמת היא שאני לומד, ובכל פעם אני מתקרב עוד קצת."]},
+  {k:["לא מסוגל","לא יכול","לא מצליח","לא אצליח"], r:[
+    "עוד לא הצלחתי, וזה בסדר. כל צעד קטן שאני עושה היום מקרב אותי לשם.",
+    "זה קשה לי כרגע, ולכן אני אתחיל מחלק קטן אחד שאני כן יכול לעשות."]},
+  {k:["נכשלתי","כישלון","טעיתי","טעות"], r:[
+    "טעות היא שיעור ולא תעודת זהות. אני לוקח ממנה מה שלמדתי וממשיך הלאה.",
+    "מי שמנסה גם טועה. עצם זה שניסיתי אומר שיש בי אומץ."]},
+  {k:["לבד","אף אחד","בודד","לא אוהבים"], r:[
+    "אני מרגיש לבד עכשיו, אבל יש אנשים שאכפת להם ממני. אני יכול לפנות היום לאחד מהם.",
+    "הבדידות היא רגש זמני. אני ראוי לקשר ואהבה, ואני פותח את הלב להם."]},
+  {k:["מפחד","פוחד","פחד","חושש","לחץ","לחוץ"], r:[
+    "הפחד מראה לי שזה חשוב לי. אני נושם עמוק ועושה צעד אחד, גם אם הוא קטן.",
+    "אני לא חייב לדעת הכול מראש. התמודדתי עם דברים קשים בעבר, ואתמודד גם עם זה."]},
+  {k:["עייף","מותש","אין כוח","אין לי כוח"], r:[
+    "הגוף שלי מבקש מנוחה, ומותר לי לתת לו אותה. אחרי מנוחה יבואו כוחות חדשים.",
+    "גם יום איטי הוא יום. אני עושה את מה שאפשר, וזה מספיק."]},
+  {k:["מכוער","שמן","לא שווה","טיפש","גרוע"], r:[
+    "אני יותר מהמחשבה הזאת. יש בי טוב, כישרונות ולב, ואני לומד לראות אותם.",
+    "הייתי מדבר אל חבר טוב ברכות, ואני בוחר לדבר גם אל עצמי כך."]},
+  {k:["כסף","חובות","פרנסה","עבודה"], r:[
+    "המצב הזה מאתגר, ואני מחפש בכל יום צעד אחד שיקדם אותי. פתרונות נבנים לאט.",
+    "יש לי יכולות וניסיון. אני פתוח להזדמנויות, והן יכולות להגיע גם מכיוון לא צפוי."]}
+];
+const generic = [
+  "המחשבה הזאת קשה, אבל היא לא כל האמת. יש בי כוח, ואני בוחר להתמקד במה שאני כן יכול לעשות היום.",
+  "אני מקבל את מה שאני מרגיש עכשיו, ובוחר להאמין שהדברים יכולים להשתפר, צעד אחר צעד.",
+  "כל יום הוא התחלה חדשה. אני נותן לעצמי סבלנות, חסד ואפשרות לצמוח."
+];
+function localReframe(t, skip){
+  let pool = [];
+  for(const g of rules){ if(g.k.some(w=>t.includes(w))) pool = pool.concat(g.r); }
+  if(!pool.length) pool = generic;
+  const opts = pool.filter(p=>p!==skip);
+  return (opts.length?opts:pool)[Math.floor(Math.random()*(opts.length||pool.length))];
+}
+
+async function transform(retry){
+  const t = $("thought").value.trim();
+  if(!t){ toast("כתוב קודם מחשבה"); $("thought").focus(); return; }
+  const b=$("go"); b.disabled=true; b.textContent="הופך את המחשבה...";
+  $("out").style.display="block"; $("result").textContent="…";
+  let good = "";
+  try{
+    const sample = await Promise.race([sampleP, new Promise(r=>setTimeout(()=>r(null),4000))]);
+    if(sample){
+      const prompt = "אתה עוזר שהופך מחשבה שלילית למחשבה טובה, בעברית פשוטה וחמה. " +
+        "כתוב 2 עד 3 משפטים בגוף ראשון, כאילו האדם אומר אותם לעצמו. " +
+        "שמור על אמת: אל תכחיש את הקושי ואל תבטיח דברים לא מציאותיים, אלא מצא זווית אמיתית, מחזקת ומעשית. " +
+        "אל תוסיף הקדמה, כותרת או מירכאות. " + (retry ? "תן ניסוח שונה מהקודם: \"" + lastGood + "\". " : "") +
+        "אם המחשבה מבטאת רצון לפגוע בעצמו או מצוקה קשה, כתוב במשפט חם שחשוב לדבר עכשיו עם מישהו קרוב או עם ער\"ן בטלפון 1201. " +
+        "המחשבה: " + t;
+      const res = await sample(prompt, {cache:false, onText:({text})=>{ $("result").textContent = text; }});
+      good = (res && res.text || "").trim();
+    }
+  }catch(e){ good = ""; }
+  if(!good) good = localReframe(t, retry ? lastGood : "");
+  lastGood = good; $("result").textContent = good;
+  b.disabled=false; b.textContent="✨ הפוך למחשבה טובה";
+}
+$("go").onclick=()=>transform(false);
+$("again").onclick=()=>transform(true);
+$("copy").onclick=async()=>{ try{await navigator.clipboard.writeText(lastGood);toast("הועתק");}catch(e){toast("לא הצלחתי להעתיק");} };
+
+function openShare(net, text){
+  const u = encodeURIComponent(appLink), tx = encodeURIComponent(text);
+  const map = {
+    whatsapp:"https://wa.me/?text="+encodeURIComponent(text+"\n"+appLink),
+    facebook:"https://www.facebook.com/sharer/sharer.php?u="+u+"&quote="+tx,
+    telegram:"https://t.me/share/url?url="+u+"&text="+tx,
+    x:"https://x.com/intent/tweet?text="+tx+"&url="+u
+  };
+  window.open(map[net], "_blank", "noopener");
+}
+async function nativeShare(text){
+  if(navigator.share){ try{ await navigator.share({title:"הופך מחשבות למחשבות טובות", text, url:appLink}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text+"\n"+appLink); toast("הטקסט והקישור הועתקו, אפשר להדביק בכל רשת"); }catch(e){ toast("לא הצלחתי לשתף"); }
+}
+document.querySelectorAll("[data-net]").forEach(btn=>btn.onclick=()=>{
+  const text = "🌱 המחשבה הטובה שלי היום:\n" + lastGood + "\n\nגם אתם יכולים להפוך מחשבות למחשבות טובות:";
+  btn.dataset.net==="native" ? nativeShare(text) : openShare(btn.dataset.net, text);
+});
+$("invite").onclick=()=>nativeShare("היי, מצאתי אפליקציה קטנה ונחמדה: כותבים מחשבה שמעיקה, והיא הופכת אותה למחשבה טובה. שווה לנסות 💛");
+</script>
+</body>
+</html>
