@@ -1,6 +1,6 @@
 name: פרשת השבוע – העלאה ליוטיוב
 
-# מעלה ליוטיוב את סרטון פרשת השבוע. אישר רם 2.1.2027 ("להעלות עכשיו"). רץ כשקובץ parasha_video/yt_go.txt משתנה.
+# מעלה ליוטיוב את סרטון פרשת השבוע ומוסיף אותו לפלייליסט "פרשת השבוע" (ביקש רם 2.1.2027). אישר רם 2.1.2027 ("להעלות עכשיו"). רץ כשקובץ parasha_video/yt_go.txt משתנה.
 on:
   push:
     branches: [main]
@@ -34,6 +34,8 @@ jobs:
           for f in vaera_pilot.mp4 vaera_pilot.sha256 thumb.jpg; do git show origin/parasha-video-drafts:vaera/$f > /tmp/pv/$f; done
       - name: העלאה
         run: python parasha_video/yt_upload.py
+      - name: פלייליסט פרשת השבוע
+        run: python parasha_video/yt_playlist.py
       - name: שמירה
         if: always()
         run: |
